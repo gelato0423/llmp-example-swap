@@ -1,0 +1,136 @@
+{
+ "status": "success",
+ "plan": [
+  "gotolocation agent1 loc_0 loc_3 cabinet_3",
+  "pickupobject agent1 loc_3 mug_1 cabinet_3",
+  "gotolocation agent1 loc_3 loc_13 fridge_1",
+  "coolobject agent1 loc_13 fridge_1 mug_1",
+  "gotolocation agent1 loc_13 loc_7 coffeemachine_1",
+  "putobject agent1 loc_7 mug_1 coffeemachine_1 mugtype coffeemachinetype"
+ ],
+ "time": 2.5973780155181885,
+ "search_time": 0.012005,
+ "nodes": 12,
+ "error": null,
+ "done": 6,
+ "sub": [
+  {
+   "goal": "(:goal (agent_at agent1 loc_3))",
+   "plan": [
+    "gotolocation agent1 loc_0 loc_3 cabinet_3"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_has_item agent1 mug_1))",
+   "plan": [
+    "pickupobject agent1 loc_3 mug_1 cabinet_3"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_13))",
+   "plan": [
+    "gotolocation agent1 loc_3 loc_13 fridge_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (item_cool mug_1))",
+   "plan": [
+    "coolobject agent1 loc_13 fridge_1 mug_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_7))",
+   "plan": [
+    "gotolocation agent1 loc_13 loc_7 coffeemachine_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (item_in_receptacle mug_1 coffeemachine_1))",
+   "plan": [
+    "putobject agent1 loc_7 mug_1 coffeemachine_1 mugtype coffeemachinetype"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  }
+ ],
+ "planner": "seq-opt-lmcut",
+ "log": [
+  {
+   "cmd": "go to cabinet 3",
+   "legal": true,
+   "obs": "You arrive at cabinet 3. On the cabinet 3, you see a mug 1."
+  },
+  {
+   "cmd": "take mug 1 from cabinet 3",
+   "legal": true,
+   "obs": "You pick up the mug 1 from the cabinet 3."
+  },
+  {
+   "cmd": "go to fridge 1",
+   "legal": true,
+   "obs": "You arrive at fridge 1. The fridge 1 is closed."
+  },
+  {
+   "cmd": "cool mug 1 with fridge 1",
+   "legal": true,
+   "obs": "You cool the mug 1 using the fridge 1."
+  },
+  {
+   "cmd": "go to coffeemachine 1",
+   "legal": true,
+   "obs": "You arrive at coffeemachine 1. On the coffeemachine 1, you see a mug 2."
+  },
+  {
+   "cmd": "move mug 1 to coffeemachine 1",
+   "legal": true,
+   "obs": "You move the mug 1 to the coffeemachine 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a cool mug in coffeemachine.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_183853_958104",
+ "steps": 6,
+ "plan_len": 6,
+ "keep": [
+  "mug_1",
+  "mug_2"
+ ],
+ "items_before": 48,
+ "whole": {
+  "status": "success",
+  "plan": [
+   "gotolocation agent1 loc_0 loc_7 coffeemachine_1",
+   "pickupobject agent1 loc_7 mug_2 countertop_1",
+   "gotolocation agent1 loc_7 loc_13 fridge_1",
+   "coolobject agent1 loc_13 fridge_1 mug_2"
+  ],
+  "plan_len": 4,
+  "time": 0.9003288745880127,
+  "search_time": 0.00405,
+  "nodes": 185,
+  "fail_step": null,
+  "error": null,
+  "planner": "blind"
+ },
+ "id": "85",
+ "goal_text": "put a cool mug in coffeemachine",
+ "llm_calls": 4,
+ "llm_time": 81.74394178390503,
+ "usage": {
+  "input_tokens": 47376,
+  "cached_input_tokens": 30146,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3151,
+  "reasoning_output_tokens": 148
+ }
+}

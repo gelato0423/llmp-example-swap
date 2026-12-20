@@ -1,0 +1,8 @@
+題目 110（pick_heat_then_place_in_recep）：heat some mug and put it in coffeemachine
+結果：syntax_error
+錯誤：exit 31: INFO     Planner time: 0.24s
+
+計畫：
+
+
+總步數：0

@@ -1,0 +1,5 @@
+175 distinct answers, 65 with exists/or
+original  0/65 {'planner_unsupported': 65} median s 0.868 max s 1.034 | longer than optimal: 0 extra steps: 0
+blind     65/65 {'success': 65} median s 0.942 max s 15.946 | longer than optimal: 0 extra steps: 0
+lama      65/65 {'success': 65} median s 0.795 max s 0.971 | longer than optimal: 59 extra steps: 82
+rewrite   65/65 {'success': 65} median s 6.29 max s 16.151 | longer than optimal: 7 extra steps: 7

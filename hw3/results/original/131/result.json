@@ -1,0 +1,76 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_5 countertop_1",
+  "pickupobject agent1 loc_5 soapbar_1 countertop_1",
+  "gotolocation agent1 loc_5 loc_6 garbagecan_1",
+  "putobject agent1 loc_6 soapbar_1 garbagecan_1 soapbartype garbagecantype",
+  "gotolocation agent1 loc_6 loc_5 countertop_1",
+  "pickupobject agent1 loc_5 soapbar_2 countertop_1",
+  "gotolocation agent1 loc_5 loc_6 garbagecan_1",
+  "putobject agent1 loc_6 soapbar_2 garbagecan_1 soapbartype garbagecantype"
+ ],
+ "time": 0.49870777130126953,
+ "search_time": 0.004003,
+ "nodes": 242,
+ "error": null,
+ "planner": "seq-opt-fdss-1",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to countertop 1",
+   "legal": true,
+   "obs": "You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbar 1, a soapbottle 1, and a spraybottle 3."
+  },
+  {
+   "cmd": "take soapbar 1 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the soapbar 1 from the countertop 1."
+  },
+  {
+   "cmd": "go to garbagecan 1",
+   "legal": true,
+   "obs": "You arrive at garbagecan 1. On the garbagecan 1, you see nothing."
+  },
+  {
+   "cmd": "move soapbar 1 to garbagecan 1",
+   "legal": true,
+   "obs": "You move the soapbar 1 to the garbagecan 1."
+  },
+  {
+   "cmd": "go to countertop 1",
+   "legal": true,
+   "obs": "You arrive at countertop 1. On the countertop 1, you see a candle 1, a soapbar 2, a soapbottle 1, and a spraybottle 3."
+  },
+  {
+   "cmd": "take soapbar 2 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the soapbar 2 from the countertop 1."
+  },
+  {
+   "cmd": "go to garbagecan 1",
+   "legal": true,
+   "obs": "You arrive at garbagecan 1. On the garbagecan 1, you see a soapbar 1."
+  },
+  {
+   "cmd": "move soapbar 2 to garbagecan 1",
+   "legal": true,
+   "obs": "You move the soapbar 2 to the garbagecan 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\n\nYour task is to: put two soapbar in garbagecan.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064053_839817",
+ "steps": 8,
+ "plan_len": 8,
+ "id": "131",
+ "goal_text": "put two soapbar in garbagecan",
+ "llm_calls": 1,
+ "llm_time": 39.626490116119385,
+ "usage": {
+  "input_tokens": 8024,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1674,
+  "reasoning_output_tokens": 19
+ }
+}

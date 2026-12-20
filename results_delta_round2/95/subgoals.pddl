@@ -1,0 +1,7 @@
+(:goal (agent_at agent1 loc_14))
+(:goal (agent_holds agent1 apple_1))
+(:goal (agent_at agent1 loc_15))
+(:goal (item_hot apple_1))
+(:goal (agent_at agent1 loc_13))
+(:goal (receptacle_opened fridge_1))
+(:goal (item_in_receptacle apple_1 fridge_1))

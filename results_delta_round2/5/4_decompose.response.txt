@@ -1,0 +1,19 @@
+1. Go to the book’s location.
+   ```pddl
+   (:goal (agent_at agent1 loc_1))
+   ```
+
+2. Pick up the book.
+   ```pddl
+   (:goal (agent_has_item agent1 book_1))
+   ```
+
+3. Carry the book to the desk lamp’s location.
+   ```pddl
+   (:goal (agent_at agent1 loc_2))
+   ```
+
+4. Toggle the desk lamp while holding the book.
+   ```pddl
+   (:goal (item_toggled desklamp_1))
+   ```

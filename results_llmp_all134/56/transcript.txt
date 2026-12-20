@@ -1,0 +1,32 @@
+題目 56（pick_clean_then_place_in_recep）：put a clean mug in coffeemachine
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_17 shelf_2)
+  2. (pickupobject agent1 loc_17 mug_4 shelf_2)
+  3. (gotolocation agent1 loc_17 loc_19 sinkbasin_1)
+  4. (cleanobject agent1 loc_19 sinkbasin_1 mug_4)
+  5. (gotolocation agent1 loc_19 loc_7 coffeemachine_1)
+  6. (putobject agent1 loc_7 mug_4 coffeemachine_1 mugtype coffeemachinetype)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_221208_560499'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+
+Your task is to: put a clean mug in coffeemachine.
+> go to shelf 2
+You arrive at shelf 2. On the shelf 2, you see a mug 4, and a peppershaker 2.
+> take mug 4 from shelf 2
+You pick up the mug 4 from the shelf 2.
+> go to sinkbasin 1
+You arrive at sinkbasin 1. On the sinkbasin 1, you see a plate 3, a spatula 2, and a spatula 1.
+> clean mug 4 with sinkbasin 1
+You clean the mug 4 using the sinkbasin 1.
+> go to coffeemachine 1
+You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing.
+> move mug 4 to coffeemachine 1
+You move the mug 4 to the coffeemachine 1.
+You won!
+
+總步數：6

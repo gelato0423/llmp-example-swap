@@ -1,0 +1,7 @@
+(:goal (agent_at agent1 loc_9))
+(:goal (agent_has_item agent1 spatula_1))
+(:goal (agent_at agent1 loc_19))
+(:goal (item_clean spatula_1))
+(:goal (agent_at agent1 loc_10))
+(:goal (receptacle_opened drawer_1))
+(:goal (item_in_receptacle spatula_1 drawer_1))

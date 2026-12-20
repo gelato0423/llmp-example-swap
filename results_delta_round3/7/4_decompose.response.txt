@@ -1,0 +1,24 @@
+1. Go to the bowl at `desk_2`.
+```
+(:goal (agent_at agent1 loc_3))
+```
+
+2. Pick up the bowl.
+```
+(:goal (holds agent1 bowl_1))
+```
+
+3. Go to the desklamp at `desk_1` while carrying the bowl.
+```
+(:goal (agent_at agent1 loc_2))
+```
+
+4. Toggle the desklamp.
+```
+(:goal (toggled desklamp_1))
+```
+
+5. Examine the bowl under the desklamp. This goal is satisfied once the lamp is toggled while the agent is there holding the bowl.
+```
+(:goal (examining_with_lamp agent1 bowl_1 desklamp_1))
+```

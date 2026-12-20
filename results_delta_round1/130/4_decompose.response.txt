@@ -1,0 +1,44 @@
+1. Go to `countertop_1`.
+```pddl
+(:goal (agent_at agent1 loc_5))
+```
+
+2. Pick up `soapbar_1`.
+```pddl
+(:goal (agent_has_item agent1 soapbar_1))
+```
+
+3. Carry `soapbar_1` to `cabinet_1`.
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+4. Open `cabinet_1`.
+```pddl
+(:goal (receptacle_opened cabinet_1))
+```
+
+5. Put `soapbar_1` in `cabinet_1`.
+```pddl
+(:goal (item_in_receptacle soapbar_1 cabinet_1))
+```
+
+6. Return to `countertop_1`.
+```pddl
+(:goal (agent_at agent1 loc_5))
+```
+
+7. Pick up `soapbar_2`.
+```pddl
+(:goal (agent_has_item agent1 soapbar_2))
+```
+
+8. Carry `soapbar_2` to `cabinet_1`.
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+9. Put `soapbar_2` in `cabinet_1`, leaving `soapbar_1` in place.
+```pddl
+(:goal (item_in_receptacle soapbar_2 cabinet_1))
+```

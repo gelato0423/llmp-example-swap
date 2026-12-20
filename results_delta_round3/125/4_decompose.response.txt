@@ -1,0 +1,44 @@
+1. Go to `cabinet_4`.
+```pddl
+(:goal (agent_at agent1 loc_4))
+```
+
+2. Pick up `peppershaker_1`.
+```pddl
+(:goal (agent_has_item agent1 peppershaker_1))
+```
+
+3. Carry it to `drawer_1`.
+```pddl
+(:goal (agent_at agent1 loc_10))
+```
+
+4. Open `drawer_1`.
+```pddl
+(:goal (receptacle_opened drawer_1))
+```
+
+5. Put `peppershaker_1` in `drawer_1`, freeing the robot’s hand.
+```pddl
+(:goal (item_in_receptacle peppershaker_1 drawer_1))
+```
+
+6. Go to `cabinet_1`.
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+7. Pick up `peppershaker_2`.
+```pddl
+(:goal (agent_has_item agent1 peppershaker_2))
+```
+
+8. Carry it back to `drawer_1`.
+```pddl
+(:goal (agent_at agent1 loc_10))
+```
+
+9. Put `peppershaker_2` in `drawer_1`, leaving the first shaker in place.
+```pddl
+(:goal (item_in_receptacle peppershaker_2 drawer_1))
+```

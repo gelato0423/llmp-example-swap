@@ -1,0 +1,27 @@
+```pddl
+(:goal (agent_at agent1 loc_9))
+```
+
+```pddl
+(:goal (agent_has_item agent1 spatula_1))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_19))
+```
+
+```pddl
+(:goal (item_clean spatula_1))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_10))
+```
+
+```pddl
+(:goal (receptacle_opened drawer_1))
+```
+
+```pddl
+(:goal (item_in_receptacle spatula_1 drawer_1))
+```

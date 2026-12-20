@@ -1,0 +1,364 @@
+[SYSTEM]
+You are a helpful assistant.
+
+[USER]
+I want you to solve planning problems. An example planning problem is: 
+ agent1 is at loc_0. The hand of agent1 is empty.
+The room has these receptacles:
+- bed_1 (type bedtype) is at loc_1. In/on it: book_1, cellphone_1, cellphone_2, cellphone_3, laptop_1, pillow_1.
+- desk_1 (type desktype) is at loc_2. In/on it: alarmclock_1, bowl_1, cd_1, cd_2, mug_1, mug_2, pencil_1.
+- drawer_1 (type drawertype) is at loc_3. It can be opened and is currently closed. It is empty.
+- drawer_2 (type drawertype) is at loc_4. It can be opened and is currently closed. It is empty.
+- drawer_3 (type drawertype) is at loc_5. In/on it: creditcard_1.
+- drawer_4 (type drawertype) is at loc_6. In/on it: tissuebox_2.
+- drawer_5 (type drawertype) is at loc_7. It can be opened and is currently closed. In/on it: tissuebox_1.
+- drawer_6 (type drawertype) is at loc_7. It can be opened and is currently closed. It is empty.
+- drawer_7 (type drawertype) is at loc_8. It can be opened and is currently closed. It is empty.
+- drawer_8 (type drawertype) is at loc_9. It can be opened and is currently closed. It is empty.
+- drawer_9 (type drawertype) is at loc_9. It can be opened and is currently closed. It is empty.
+- drawer_10 (type drawertype) is at loc_10. It is empty.
+- drawer_11 (type drawertype) is at loc_11. It is empty.
+- drawer_12 (type drawertype) is at loc_12. In/on it: cd_3.
+- drawer_13 (type drawertype) is at loc_13. In/on it: tissuebox_3.
+- drawer_14 (type drawertype) is at loc_12. It is empty.
+- drawer_15 (type drawertype) is at loc_13. It is empty.
+- drawer_16 (type drawertype) is at loc_12. In/on it: keychain_2.
+- drawer_17 (type drawertype) is at loc_13. In/on it: creditcard_3.
+- dresser_1 (type dressertype) is at loc_14. In/on it: alarmclock_2, desklamp_1, keychain_1, keychain_3, watch_1.
+- garbagecan_1 (type garbagecantype) is at loc_15. It is empty.
+- shelf_1 (type shelftype) is at loc_16. It is empty.
+- shelf_2 (type shelftype) is at loc_16. In/on it: pen_1.
+- shelf_3 (type shelftype) is at loc_17. It is empty.
+- shelf_4 (type shelftype) is at loc_18. It is empty.
+- shelf_5 (type shelftype) is at loc_19. In/on it: creditcard_2, statue_1.
+- shelf_6 (type shelftype) is at loc_20. In/on it: pencil_2.
+The objects have these properties:
+- alarmclock_1 (type alarmclocktype): pickupable
+- alarmclock_2 (type alarmclocktype): pickupable
+- book_1 (type booktype): pickupable
+- bowl_1 (type bowltype): pickupable, cleanable, coolable
+- cd_1 (type cdtype): pickupable
+- cd_2 (type cdtype): pickupable
+- cd_3 (type cdtype): pickupable
+- cellphone_1 (type cellphonetype): pickupable
+- cellphone_2 (type cellphonetype): pickupable
+- cellphone_3 (type cellphonetype): pickupable
+- creditcard_1 (type creditcardtype): pickupable
+- creditcard_2 (type creditcardtype): pickupable
+- creditcard_3 (type creditcardtype): pickupable
+- desklamp_1 (type desklamptype): toggleable
+- keychain_1 (type keychaintype): pickupable
+- keychain_2 (type keychaintype): pickupable
+- keychain_3 (type keychaintype): pickupable
+- laptop_1 (type laptoptype): pickupable
+- mug_1 (type mugtype): pickupable, cleanable, heatable, coolable
+- mug_2 (type mugtype): pickupable, cleanable, heatable, coolable
+- pen_1 (type pentype): pickupable
+- pencil_1 (type penciltype): pickupable
+- pencil_2 (type penciltype): pickupable
+- pillow_1 (type pillowtype): pickupable
+- statue_1 (type statuetype): pickupable
+- tissuebox_1 (type tissueboxtype): pickupable
+- tissuebox_2 (type tissueboxtype): pickupable
+- tissuebox_3 (type tissueboxtype): pickupable
+- watch_1 (type watchtype): pickupable
+Each type of receptacle can contain these types of objects:
+- bedtype: booktype, cellphonetype, laptoptype, pillowtype
+- desktype: alarmclocktype, booktype, bowltype, cdtype, cellphonetype, creditcardtype, keychaintype, laptoptype, mugtype, penciltype, pentype, statuetype, tissueboxtype, watchtype
+- drawertype: booktype, cdtype, cellphonetype, creditcardtype, keychaintype, penciltype, pentype, tissueboxtype, watchtype
+- dressertype: alarmclocktype, booktype, bowltype, cdtype, cellphonetype, creditcardtype, keychaintype, laptoptype, mugtype, penciltype, pentype, statuetype, tissueboxtype, watchtype
+- garbagecantype: cdtype, penciltype, pentype, tissueboxtype
+- shelftype: alarmclocktype, booktype, bowltype, cdtype, cellphonetype, creditcardtype, keychaintype, mugtype, penciltype, pentype, statuetype, tissueboxtype, watchtype
+Your goal is to: look at alarmclock under the desklamp. 
+The problem PDDL file to this problem is: 
+ (define (problem example)
+  (:domain alfred)
+  (:objects
+    agent1 - agent
+    loc_0 loc_1 loc_2 loc_3 loc_4 loc_5 loc_6 loc_7 loc_8 loc_9 loc_10 loc_11 loc_12 loc_13 loc_14 loc_15 loc_16 loc_17 loc_18 loc_19 loc_20 - location
+    bed_1 desk_1 drawer_1 drawer_2 drawer_3 drawer_4 drawer_5 drawer_6 drawer_7 drawer_8 drawer_9 drawer_10 drawer_11 drawer_12 drawer_13 drawer_14 drawer_15 drawer_16 drawer_17 dresser_1 garbagecan_1 shelf_1 shelf_2 shelf_3 shelf_4 shelf_5 shelf_6 - receptacle
+    alarmclock_1 alarmclock_2 book_1 bowl_1 cd_1 cd_2 cd_3 cellphone_1 cellphone_2 cellphone_3 creditcard_1 creditcard_2 creditcard_3 desklamp_1 keychain_1 keychain_2 keychain_3 laptop_1 mug_1 mug_2 pen_1 pencil_1 pencil_2 pillow_1 statue_1 tissuebox_1 tissuebox_2 tissuebox_3 watch_1 - object
+    bedtype desktype drawertype dressertype garbagecantype shelftype - rtype
+    alarmclocktype booktype bowltype cdtype cellphonetype creditcardtype desklamptype keychaintype laptoptype mugtype penciltype pentype pillowtype statuetype tissueboxtype watchtype - otype
+  )
+  (:init
+    (atLocation agent1 loc_0)
+    (receptacleAtLocation bed_1 loc_1)
+    (receptacleType bed_1 bedtype)
+    (receptacleAtLocation desk_1 loc_2)
+    (receptacleType desk_1 desktype)
+    (receptacleAtLocation drawer_1 loc_3)
+    (receptacleType drawer_1 drawertype)
+    (openable drawer_1)
+    (receptacleAtLocation drawer_2 loc_4)
+    (receptacleType drawer_2 drawertype)
+    (openable drawer_2)
+    (receptacleAtLocation drawer_3 loc_5)
+    (receptacleType drawer_3 drawertype)
+    (receptacleAtLocation drawer_4 loc_6)
+    (receptacleType drawer_4 drawertype)
+    (receptacleAtLocation drawer_5 loc_7)
+    (receptacleType drawer_5 drawertype)
+    (openable drawer_5)
+    (receptacleAtLocation drawer_6 loc_7)
+    (receptacleType drawer_6 drawertype)
+    (openable drawer_6)
+    (receptacleAtLocation drawer_7 loc_8)
+    (receptacleType drawer_7 drawertype)
+    (openable drawer_7)
+    (receptacleAtLocation drawer_8 loc_9)
+    (receptacleType drawer_8 drawertype)
+    (openable drawer_8)
+    (receptacleAtLocation drawer_9 loc_9)
+    (receptacleType drawer_9 drawertype)
+    (openable drawer_9)
+    (receptacleAtLocation drawer_10 loc_10)
+    (receptacleType drawer_10 drawertype)
+    (receptacleAtLocation drawer_11 loc_11)
+    (receptacleType drawer_11 drawertype)
+    (receptacleAtLocation drawer_12 loc_12)
+    (receptacleType drawer_12 drawertype)
+    (receptacleAtLocation drawer_13 loc_13)
+    (receptacleType drawer_13 drawertype)
+    (receptacleAtLocation drawer_14 loc_12)
+    (receptacleType drawer_14 drawertype)
+    (receptacleAtLocation drawer_15 loc_13)
+    (receptacleType drawer_15 drawertype)
+    (receptacleAtLocation drawer_16 loc_12)
+    (receptacleType drawer_16 drawertype)
+    (receptacleAtLocation drawer_17 loc_13)
+    (receptacleType drawer_17 drawertype)
+    (receptacleAtLocation dresser_1 loc_14)
+    (receptacleType dresser_1 dressertype)
+    (receptacleAtLocation garbagecan_1 loc_15)
+    (receptacleType garbagecan_1 garbagecantype)
+    (receptacleAtLocation shelf_1 loc_16)
+    (receptacleType shelf_1 shelftype)
+    (receptacleAtLocation shelf_2 loc_16)
+    (receptacleType shelf_2 shelftype)
+    (receptacleAtLocation shelf_3 loc_17)
+    (receptacleType shelf_3 shelftype)
+    (receptacleAtLocation shelf_4 loc_18)
+    (receptacleType shelf_4 shelftype)
+    (receptacleAtLocation shelf_5 loc_19)
+    (receptacleType shelf_5 shelftype)
+    (receptacleAtLocation shelf_6 loc_20)
+    (receptacleType shelf_6 shelftype)
+    (objectType alarmclock_1 alarmclocktype)
+    (pickupable alarmclock_1)
+    (objectType alarmclock_2 alarmclocktype)
+    (pickupable alarmclock_2)
+    (objectType book_1 booktype)
+    (pickupable book_1)
+    (objectType bowl_1 bowltype)
+    (pickupable bowl_1)
+    (cleanable bowl_1)
+    (coolable bowl_1)
+    (objectType cd_1 cdtype)
+    (pickupable cd_1)
+    (objectType cd_2 cdtype)
+    (pickupable cd_2)
+    (objectType cd_3 cdtype)
+    (pickupable cd_3)
+    (objectType cellphone_1 cellphonetype)
+    (pickupable cellphone_1)
+    (objectType cellphone_2 cellphonetype)
+    (pickupable cellphone_2)
+    (objectType cellphone_3 cellphonetype)
+    (pickupable cellphone_3)
+    (objectType creditcard_1 creditcardtype)
+    (pickupable creditcard_1)
+    (objectType creditcard_2 creditcardtype)
+    (pickupable creditcard_2)
+    (objectType creditcard_3 creditcardtype)
+    (pickupable creditcard_3)
+    (objectType desklamp_1 desklamptype)
+    (toggleable desklamp_1)
+    (objectType keychain_1 keychaintype)
+    (pickupable keychain_1)
+    (objectType keychain_2 keychaintype)
+    (pickupable keychain_2)
+    (objectType keychain_3 keychaintype)
+    (pickupable keychain_3)
+    (objectType laptop_1 laptoptype)
+    (pickupable laptop_1)
+    (objectType mug_1 mugtype)
+    (pickupable mug_1)
+    (cleanable mug_1)
+    (heatable mug_1)
+    (coolable mug_1)
+    (objectType mug_2 mugtype)
+    (pickupable mug_2)
+    (cleanable mug_2)
+    (heatable mug_2)
+    (coolable mug_2)
+    (objectType pen_1 pentype)
+    (pickupable pen_1)
+    (objectType pencil_1 penciltype)
+    (pickupable pencil_1)
+    (objectType pencil_2 penciltype)
+    (pickupable pencil_2)
+    (objectType pillow_1 pillowtype)
+    (pickupable pillow_1)
+    (objectType statue_1 statuetype)
+    (pickupable statue_1)
+    (objectType tissuebox_1 tissueboxtype)
+    (pickupable tissuebox_1)
+    (objectType tissuebox_2 tissueboxtype)
+    (pickupable tissuebox_2)
+    (objectType tissuebox_3 tissueboxtype)
+    (pickupable tissuebox_3)
+    (objectType watch_1 watchtype)
+    (pickupable watch_1)
+    (inReceptacle book_1 bed_1)
+    (inReceptacle cellphone_1 bed_1)
+    (inReceptacle cellphone_2 bed_1)
+    (inReceptacle cellphone_3 bed_1)
+    (inReceptacle laptop_1 bed_1)
+    (inReceptacle pillow_1 bed_1)
+    (inReceptacle alarmclock_1 desk_1)
+    (inReceptacle bowl_1 desk_1)
+    (inReceptacle cd_1 desk_1)
+    (inReceptacle cd_2 desk_1)
+    (inReceptacle mug_1 desk_1)
+    (inReceptacle mug_2 desk_1)
+    (inReceptacle pencil_1 desk_1)
+    (inReceptacle creditcard_1 drawer_3)
+    (inReceptacle tissuebox_2 drawer_4)
+    (inReceptacle tissuebox_1 drawer_5)
+    (inReceptacle cd_3 drawer_12)
+    (inReceptacle tissuebox_3 drawer_13)
+    (inReceptacle keychain_2 drawer_16)
+    (inReceptacle creditcard_3 drawer_17)
+    (inReceptacle alarmclock_2 dresser_1)
+    (inReceptacle desklamp_1 dresser_1)
+    (inReceptacle keychain_1 dresser_1)
+    (inReceptacle keychain_3 dresser_1)
+    (inReceptacle watch_1 dresser_1)
+    (inReceptacle pen_1 shelf_2)
+    (inReceptacle creditcard_2 shelf_5)
+    (inReceptacle statue_1 shelf_5)
+    (inReceptacle pencil_2 shelf_6)
+    (canContain bedtype booktype)
+    (canContain bedtype cellphonetype)
+    (canContain bedtype laptoptype)
+    (canContain bedtype pillowtype)
+    (canContain desktype alarmclocktype)
+    (canContain desktype booktype)
+    (canContain desktype bowltype)
+    (canContain desktype cdtype)
+    (canContain desktype cellphonetype)
+    (canContain desktype creditcardtype)
+    (canContain desktype keychaintype)
+    (canContain desktype laptoptype)
+    (canContain desktype mugtype)
+    (canContain desktype penciltype)
+    (canContain desktype pentype)
+    (canContain desktype statuetype)
+    (canContain desktype tissueboxtype)
+    (canContain desktype watchtype)
+    (canContain drawertype booktype)
+    (canContain drawertype cdtype)
+    (canContain drawertype cellphonetype)
+    (canContain drawertype creditcardtype)
+    (canContain drawertype keychaintype)
+    (canContain drawertype penciltype)
+    (canContain drawertype pentype)
+    (canContain drawertype tissueboxtype)
+    (canContain drawertype watchtype)
+    (canContain dressertype alarmclocktype)
+    (canContain dressertype booktype)
+    (canContain dressertype bowltype)
+    (canContain dressertype cdtype)
+    (canContain dressertype cellphonetype)
+    (canContain dressertype creditcardtype)
+    (canContain dressertype keychaintype)
+    (canContain dressertype laptoptype)
+    (canContain dressertype mugtype)
+    (canContain dressertype penciltype)
+    (canContain dressertype pentype)
+    (canContain dressertype statuetype)
+    (canContain dressertype tissueboxtype)
+    (canContain dressertype watchtype)
+    (canContain garbagecantype cdtype)
+    (canContain garbagecantype penciltype)
+    (canContain garbagecantype pentype)
+    (canContain garbagecantype tissueboxtype)
+    (canContain shelftype alarmclocktype)
+    (canContain shelftype booktype)
+    (canContain shelftype bowltype)
+    (canContain shelftype cdtype)
+    (canContain shelftype cellphonetype)
+    (canContain shelftype creditcardtype)
+    (canContain shelftype keychaintype)
+    (canContain shelftype mugtype)
+    (canContain shelftype penciltype)
+    (canContain shelftype pentype)
+    (canContain shelftype statuetype)
+    (canContain shelftype tissueboxtype)
+    (canContain shelftype watchtype)
+  )
+  (:goal (and
+    (holds agent1 alarmclock_1)
+    (isToggled desklamp_1)
+    (atLocation agent1 loc_14)
+  ))
+) 
+Now I have a new planning problem and its description is: 
+ agent1 is at loc_0. The hand of agent1 is empty.
+The room has these receptacles:
+- bed_1 (type bedtype) is at loc_1. In/on it: book_1, cellphone_1, pillow_1, pillow_2, pillow_3.
+- desk_1 (type desktype) is at loc_2. In/on it: creditcard_1, desklamp_1, laptop_1, pencil_1, pencil_2.
+- desk_2 (type desktype) is at loc_3. In/on it: alarmclock_1, book_2, bowl_1, cd_2, mug_3.
+- drawer_1 (type drawertype) is at loc_4. It can be opened and is currently closed. In/on it: creditcard_2.
+- drawer_2 (type drawertype) is at loc_5. In/on it: cd_1.
+- drawer_3 (type drawertype) is at loc_5. It is empty.
+- drawer_4 (type drawertype) is at loc_6. It can be opened and is currently closed. It is empty.
+- drawer_5 (type drawertype) is at loc_7. In/on it: cd_3, cellphone_3.
+- drawer_6 (type drawertype) is at loc_8. It can be opened and is currently closed. In/on it: creditcard_3, pencil_3.
+- garbagecan_1 (type garbagecantype) is at loc_9. In/on it: pen_2.
+- laundryhamper_1 (type laundryhampertype) is at loc_10. It is empty.
+- safe_1 (type safetype) is at loc_11. It can be opened and is currently closed. In/on it: cellphone_2, keychain_1.
+- shelf_1 (type shelftype) is at loc_12. In/on it: pen_1.
+- shelf_2 (type shelftype) is at loc_13. In/on it: mug_1.
+- shelf_3 (type shelftype) is at loc_14. In/on it: creditcard_1, desklamp_1.
+- shelf_4 (type shelftype) is at loc_15. In/on it: mug_2.
+- shelf_5 (type shelftype) is at loc_16. It is empty.
+- shelf_6 (type shelftype) is at loc_17. It is empty.
+The objects have these properties:
+- alarmclock_1 (type alarmclocktype): pickupable
+- book_1 (type booktype): pickupable
+- book_2 (type booktype): pickupable
+- bowl_1 (type bowltype): pickupable, cleanable, coolable
+- cd_1 (type cdtype): pickupable
+- cd_2 (type cdtype): pickupable
+- cd_3 (type cdtype): pickupable
+- cellphone_1 (type cellphonetype): pickupable
+- cellphone_2 (type cellphonetype): pickupable
+- cellphone_3 (type cellphonetype): pickupable
+- creditcard_1 (type creditcardtype): pickupable
+- creditcard_2 (type creditcardtype): pickupable
+- creditcard_3 (type creditcardtype): pickupable
+- desklamp_1 (type desklamptype): toggleable
+- keychain_1 (type keychaintype): pickupable
+- laptop_1 (type laptoptype): pickupable
+- mug_1 (type mugtype): pickupable, cleanable, heatable, coolable
+- mug_2 (type mugtype): pickupable, cleanable, heatable, coolable
+- mug_3 (type mugtype): pickupable, cleanable, heatable, coolable
+- pen_1 (type pentype): pickupable
+- pen_2 (type pentype): pickupable
+- pencil_1 (type penciltype): pickupable
+- pencil_2 (type penciltype): pickupable
+- pencil_3 (type penciltype): pickupable
+- pillow_1 (type pillowtype): pickupable
+- pillow_2 (type pillowtype): pickupable
+- pillow_3 (type pillowtype): pickupable
+Each type of receptacle can contain these types of objects:
+- bedtype: booktype, cellphonetype, laptoptype, pillowtype
+- desktype: alarmclocktype, booktype, bowltype, cdtype, cellphonetype, creditcardtype, keychaintype, laptoptype, mugtype, penciltype, pentype
+- drawertype: booktype, cdtype, cellphonetype, creditcardtype, keychaintype, penciltype, pentype
+- garbagecantype: cdtype, penciltype, pentype
+- safetype: cdtype, cellphonetype, creditcardtype, keychaintype
+- shelftype: alarmclocktype, booktype, bowltype, cdtype, cellphonetype, creditcardtype, keychaintype, mugtype, penciltype, pentype
+Your goal is to: look at mug under the desklamp. 
+Provide me with the problem PDDL file that describes the new planning problem directly without further explanations? Only return the PDDL file. Do not return anything else.

@@ -1,0 +1,114 @@
+{
+ "status": "success",
+ "plan": [
+  "gotolocation agent1 loc_0 loc_3 desk_2",
+  "pickupobject agent1 loc_3 bowl_1 desk_2",
+  "gotolocation agent1 loc_3 loc_2 desk_1",
+  "toggleobject agent1 loc_2 desklamp_1 desk_1"
+ ],
+ "time": 2.4042515754699707,
+ "search_time": 0.004,
+ "nodes": 9,
+ "error": null,
+ "done": 5,
+ "sub": [
+  {
+   "goal": "(:goal (agent_at agent1 loc_3))",
+   "plan": [
+    "gotolocation agent1 loc_0 loc_3 desk_2"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (holds agent1 bowl_1))",
+   "plan": [
+    "pickupobject agent1 loc_3 bowl_1 desk_2"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_2))",
+   "plan": [
+    "gotolocation agent1 loc_3 loc_2 desk_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (toggled desklamp_1))",
+   "plan": [
+    "toggleobject agent1 loc_2 desklamp_1 desk_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (examining_with_lamp agent1 bowl_1 desklamp_1))",
+   "plan": [],
+   "nodes": 1,
+   "planner": "blind"
+  }
+ ],
+ "planner": "blind",
+ "log": [
+  {
+   "cmd": "go to desk 2",
+   "legal": true,
+   "obs": "You arrive at desk 2. On the desk 2, you see a alarmclock 1, a bowl 1, and a cd 3."
+  },
+  {
+   "cmd": "take bowl 1 from desk 2",
+   "legal": true,
+   "obs": "You pick up the bowl 1 from the desk 2."
+  },
+  {
+   "cmd": "go to desk 1",
+   "legal": true,
+   "obs": "You arrive at desk 1. On the desk 1, you see a desklamp 1, a keychain 3, a mug 2, a pen 2, a pen 1, and a pencil 2."
+  },
+  {
+   "cmd": "use desklamp 1",
+   "legal": true,
+   "obs": "You turn on the desklamp 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\n\nYour task is to: look at bowl under the desklamp.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/look_at_obj_in_light-Bowl-None-DeskLamp-308/trial_T20190907_133919_856963",
+ "steps": 4,
+ "plan_len": 4,
+ "keep": [
+  "bowl_1",
+  "desklamp_1"
+ ],
+ "items_before": 28,
+ "whole": {
+  "status": "success",
+  "plan": [
+   "gotolocation agent1 loc_0 loc_3 desk_2",
+   "pickupobject agent1 loc_3 bowl_1 desk_2",
+   "gotolocation agent1 loc_3 loc_14 shelf_3",
+   "toggleobject agent1 loc_14 desklamp_1 shelf_3"
+  ],
+  "plan_len": 4,
+  "time": 0.8062245845794678,
+  "search_time": 0.004001,
+  "nodes": 43,
+  "fail_step": null,
+  "error": null,
+  "planner": "blind"
+ },
+ "id": "7",
+ "goal_text": "look at bowl under the desklamp",
+ "llm_calls": 4,
+ "llm_time": 77.31719708442688,
+ "usage": {
+  "input_tokens": 46021,
+  "cached_input_tokens": 29997,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2964,
+  "reasoning_output_tokens": 382
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "status": "success",
+ "plan": [
+  "gotolocation agent1 loc_0 loc_1 bed_1",
+  "pickupobject agent1 loc_1 book_1 bed_1",
+  "gotolocation agent1 loc_1 loc_2 desk_1",
+  "toggleobject agent1 loc_2 desklamp_1 desk_1"
+ ],
+ "time": 1.31919264793396,
+ "search_time": 0.003998,
+ "nodes": 7,
+ "error": null,
+ "done": 3,
+ "sub": [
+  {
+   "goal": "(:goal (agent_has_item agent1 book_1))",
+   "plan": [
+    "gotolocation agent1 loc_0 loc_1 bed_1",
+    "pickupobject agent1 loc_1 book_1 bed_1"
+   ],
+   "nodes": 3,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_2))",
+   "plan": [
+    "gotolocation agent1 loc_1 loc_2 desk_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (item_toggled desklamp_1))",
+   "plan": [
+    "toggleobject agent1 loc_2 desklamp_1 desk_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  }
+ ],
+ "planner": "seq-opt-lmcut",
+ "log": [
+  {
+   "cmd": "go to bed 1",
+   "legal": true,
+   "obs": "You arrive at bed 1. On the bed 1, you see a book 1, a laptop 1, a pillow 2, and a pillow 1."
+  },
+  {
+   "cmd": "take book 1 from bed 1",
+   "legal": true,
+   "obs": "You pick up the book 1 from the bed 1."
+  },
+  {
+   "cmd": "go to desk 1",
+   "legal": true,
+   "obs": "You arrive at desk 1. On the desk 1, you see a alarmclock 2, a creditcard 1, a desklamp 1, and a keychain 2."
+  },
+  {
+   "cmd": "use desklamp 1",
+   "legal": true,
+   "obs": "You turn on the desklamp 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\n\nYour task is to: examine the book with the desklamp.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020048_814402",
+ "steps": 4,
+ "plan_len": 4,
+ "keep": [
+  "book_1",
+  "desklamp_1"
+ ],
+ "items_before": 21,
+ "whole": {
+  "status": "success",
+  "plan": [
+   "gotolocation agent1 loc_0 loc_1 bed_1",
+   "pickupobject agent1 loc_1 book_1 bed_1",
+   "gotolocation agent1 loc_1 loc_2 desk_1",
+   "toggleobject agent1 loc_2 desklamp_1 desk_1"
+  ],
+  "plan_len": 4,
+  "time": 0.4872896671295166,
+  "search_time": 0.0,
+  "nodes": 5,
+  "fail_step": null,
+  "error": null,
+  "planner": "seq-opt-lmcut"
+ },
+ "id": "5",
+ "goal_text": "examine the book with the desklamp",
+ "llm_calls": 4,
+ "llm_time": 68.57895827293396,
+ "usage": {
+  "input_tokens": 45401,
+  "cached_input_tokens": 32715,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2647,
+  "reasoning_output_tokens": 183
+ }
+}

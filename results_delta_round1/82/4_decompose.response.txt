@@ -1,0 +1,29 @@
+1. Go to `mug_2` at `loc_7`.
+```pddl
+(:goal (agent_at agent1 loc_7))
+```
+
+2. Pick up `mug_2`.
+```pddl
+(:goal (agent_holds agent1 mug_2))
+```
+
+3. Go to `fridge_1` at `loc_13`.
+```pddl
+(:goal (agent_at agent1 loc_13))
+```
+
+4. Cool `mug_2`.
+```pddl
+(:goal (item_cool mug_2))
+```
+
+5. Go to `cabinet_1` at `loc_1`.
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+6. Put `mug_2` in `cabinet_1`.
+```pddl
+(:goal (item_in_receptacle mug_2 cabinet_1))
+```

@@ -1,0 +1,19 @@
+1. Go to the countertop.
+   ```pddl
+   (:goal (agent_at agent1 loc_5))
+   ```
+
+2. Pick up the soap bottle.
+   ```pddl
+   (:goal (agent_has_item agent1 soapbottle_1))
+   ```
+
+3. Go to the toilet while carrying the soap bottle.
+   ```pddl
+   (:goal (agent_at agent1 loc_11))
+   ```
+
+4. Put the soap bottle in the toilet.
+   ```pddl
+   (:goal (item_in_receptacle soapbottle_1 toilet_1))
+   ```

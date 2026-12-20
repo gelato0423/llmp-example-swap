@@ -1,0 +1,108 @@
+{
+ "status": "success",
+ "plan": [
+  "gotolocation agent1 loc_0 loc_13 shelf_2",
+  "pickupobject agent1 loc_13 mug_1 shelf_2",
+  "gotolocation agent1 loc_13 loc_2 desk_1",
+  "putobject agent1 loc_2 mug_1 desk_1 mugtype desktype"
+ ],
+ "time": 1.6315155029296875,
+ "search_time": 0.0,
+ "nodes": 8,
+ "error": null,
+ "done": 4,
+ "sub": [
+  {
+   "goal": "(:goal (agent_at agent1 loc_13))",
+   "plan": [
+    "gotolocation agent1 loc_0 loc_13 shelf_2"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_has_item agent1 mug_1))",
+   "plan": [
+    "pickupobject agent1 loc_13 mug_1 shelf_2"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_2))",
+   "plan": [
+    "gotolocation agent1 loc_13 loc_2 desk_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (item_in_receptacle mug_1 desk_1))",
+   "plan": [
+    "putobject agent1 loc_2 mug_1 desk_1 mugtype desktype"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  }
+ ],
+ "planner": "seq-opt-lmcut",
+ "log": [
+  {
+   "cmd": "go to shelf 2",
+   "legal": true,
+   "obs": "You arrive at shelf 2. On the shelf 2, you see a mug 1."
+  },
+  {
+   "cmd": "take mug 1 from shelf 2",
+   "legal": true,
+   "obs": "You pick up the mug 1 from the shelf 2."
+  },
+  {
+   "cmd": "go to desk 1",
+   "legal": true,
+   "obs": "You arrive at desk 1. On the desk 1, you see a bowl 1, a cd 2, a creditcard 2, a desklamp 1, a keychain 1, a laptop 2, a pen 2, and a pencil 2."
+  },
+  {
+   "cmd": "move mug 1 to desk 1",
+   "legal": true,
+   "obs": "You move the mug 1 to the desk 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\n\nYour task is to: put a mug in desk.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_and_place_simple-Mug-None-Desk-308/trial_T20190909_210238_431966",
+ "steps": 4,
+ "plan_len": 4,
+ "keep": [
+  "mug_1",
+  "mug_2"
+ ],
+ "items_before": 26,
+ "whole": {
+  "status": "success",
+  "plan": [
+   "gotolocation agent1 loc_0 loc_12 shelf_1",
+   "pickupobject agent1 loc_12 mug_2 shelf_1",
+   "gotolocation agent1 loc_12 loc_2 desk_1",
+   "putobject agent1 loc_2 mug_2 desk_1 mugtype desktype"
+  ],
+  "plan_len": 4,
+  "time": 0.8087174892425537,
+  "search_time": 0.0,
+  "nodes": 30,
+  "fail_step": null,
+  "error": null,
+  "planner": "blind"
+ },
+ "id": "21",
+ "goal_text": "put a mug in desk",
+ "llm_calls": 4,
+ "llm_time": 74.17195582389832,
+ "usage": {
+  "input_tokens": 45613,
+  "cached_input_tokens": 29579,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2814,
+  "reasoning_output_tokens": 258
+ }
+}

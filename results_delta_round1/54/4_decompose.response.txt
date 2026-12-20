@@ -1,0 +1,29 @@
+1. Go to `countertop_2`, where `knife_1` starts.
+```pddl
+(:goal (agent-at agent1 loc_8))
+```
+
+2. Pick up `knife_1`.
+```pddl
+(:goal (agent-holds agent1 knife_1))
+```
+
+3. Carry the knife to `sinkbasin_1`.
+```pddl
+(:goal (agent-at agent1 loc_19))
+```
+
+4. Clean `knife_1` at the sink.
+```pddl
+(:goal (item-clean knife_1))
+```
+
+5. Carry the clean knife to `countertop_1`.
+```pddl
+(:goal (agent-at agent1 loc_7))
+```
+
+6. Put the clean knife on `countertop_1`.
+```pddl
+(:goal (item-in-receptacle knife_1 countertop_1))
+```

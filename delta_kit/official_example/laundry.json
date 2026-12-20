@@ -1,0 +1,34 @@
+{
+ "scene": [
+  "kemblesville",
+  "parole"
+ ],
+ "add_obj": null,
+ "add_act": [
+  "launder(<agent>, <item_1>, <item_2>, <item_3>, <room>): For laundering, <item_1> must be clothes and pickable, <item_2> must be detergent and pickable, <item_3> must be wash machine and turnable, all items are accessible, <agent> and all items should be in <room>, clothes are not clean, and <agent> isn't loaded. As result, clothes will be clean."
+ ],
+ "goal": "Launder the clothes and bring them to bedroom_1.",
+ "gt_cost": {
+  "kemblesville": 27,
+  "parole": 0
+ },
+ "item_keep": [
+  "clothes",
+  "detergent",
+  "wash_machine"
+ ],
+ "subgoal": [
+  "launder the clothes",
+  "bring clothes to bedroom_1"
+ ],
+ "subgoal_pddl": [
+  "\n    (:goal\n        (cloth_clean clothes)\n    )\n",
+  "\n    (:goal\n        (and\n            (cloth_clean clothes)\n            (item_at clothes bedroom_1)\n        )\n    )\n"
+ ],
+ "env_state": [
+  "item_is_clothes(<item>): <item> is clothes.",
+  "item_is_detergent(<item>): <item> is detergent.",
+  "item_is_wash_machine(<item>): <item> is wash_machine.",
+  "clothes_clean(<item>): <item> is clothes and is clean."
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_7 coffeemachine_1",
+  "pickupobject agent1 loc_7 mug_3 coffeemachine_1",
+  "gotolocation agent1 loc_7 loc_15 microwave_1",
+  "heatobject agent1 loc_15 microwave_1 mug_3",
+  "gotolocation agent1 loc_15 loc_1 cabinet_1",
+  "putobject agent1 loc_1 mug_3 cabinet_1 mugtype cabinettype"
+ ],
+ "time": 12.503386974334717,
+ "search_time": 0.015986,
+ "nodes": 1153,
+ "error": null,
+ "planner": "seq-opt-fdss-1",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to coffeemachine 1",
+   "legal": true,
+   "obs": "You arrive at coffeemachine 1. On the coffeemachine 1, you see a mug 3."
+  },
+  {
+   "cmd": "take mug 3 from coffeemachine 1",
+   "legal": true,
+   "obs": "You pick up the mug 3 from the coffeemachine 1."
+  },
+  {
+   "cmd": "go to microwave 1",
+   "legal": true,
+   "obs": "You arrive at microwave 1. The microwave 1 is closed."
+  },
+  {
+   "cmd": "heat mug 3 with microwave 1",
+   "legal": true,
+   "obs": "You heat the mug 3 using the microwave 1."
+  },
+  {
+   "cmd": "go to cabinet 1",
+   "legal": true,
+   "obs": "You arrive at cabinet 1. On the cabinet 1, you see a dishsponge 1, a plate 1, and a soapbottle 1."
+  },
+  {
+   "cmd": "move mug 3 to cabinet 1",
+   "legal": true,
+   "obs": "You move the mug 3 to the cabinet 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a hot mug in cabinet.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021100_341887",
+ "steps": 6,
+ "plan_len": 6,
+ "id": "107",
+ "goal_text": "put a hot mug in cabinet",
+ "llm_calls": 1,
+ "llm_time": 105.88667130470276,
+ "usage": {
+  "input_tokens": 13996,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 5104,
+  "reasoning_output_tokens": 0
+ }
+}

@@ -1,0 +1,34 @@
+1. Go to the countertop holding the spatula.
+```
+(:goal (agent_at agent1 loc_9))
+```
+
+2. Pick up the spatula.
+```
+(:goal (agent_holds agent1 spatula_1))
+```
+
+3. Carry the spatula to the sink basin.
+```
+(:goal (agent_at agent1 loc_19))
+```
+
+4. Clean the spatula.
+```
+(:goal (item_clean spatula_1))
+```
+
+5. Carry the clean spatula to `drawer_1`.
+```
+(:goal (agent_at agent1 loc_10))
+```
+
+6. Open `drawer_1`.
+```
+(:goal (receptacle_opened drawer_1))
+```
+
+7. Put the clean spatula in `drawer_1`.
+```
+(:goal (item_in_receptacle spatula_1 drawer_1))
+```

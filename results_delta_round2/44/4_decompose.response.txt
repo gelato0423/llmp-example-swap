@@ -1,0 +1,29 @@
+1. Go to the cabinet containing the bowl.
+```
+(:goal (agent_at agent1 loc_1))
+```
+
+2. Pick up the bowl.
+```
+(:goal (agent_has_item agent1 bowl_1))
+```
+
+3. Carry the bowl to the sink basin.
+```
+(:goal (agent_at agent1 loc_19))
+```
+
+4. Clean the bowl.
+```
+(:goal (item_clean bowl_1))
+```
+
+5. Carry the clean bowl back to the cabinet.
+```
+(:goal (agent_at agent1 loc_1))
+```
+
+6. Put the clean bowl in the cabinet.
+```
+(:goal (item_in_receptacle bowl_1 cabinet_1))
+```

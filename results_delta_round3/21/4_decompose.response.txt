@@ -1,0 +1,19 @@
+1. Go to `shelf_2` to reach `mug_1`.
+```pddl
+(:goal (agent_at agent1 loc_13))
+```
+
+2. Pick up `mug_1`.
+```pddl
+(:goal (agent_has_item agent1 mug_1))
+```
+
+3. Carry `mug_1` to `desk_1`.
+```pddl
+(:goal (agent_at agent1 loc_2))
+```
+
+4. Put `mug_1` in `desk_1`.
+```pddl
+(:goal (item_in_receptacle mug_1 desk_1))
+```

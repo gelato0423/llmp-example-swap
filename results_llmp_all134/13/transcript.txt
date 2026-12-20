@@ -1,0 +1,26 @@
+題目 13（look_at_obj_in_light）：look at mug under the desklamp
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_13 shelf_2)
+  2. (pickupobject agent1 loc_13 mug_1 shelf_2)
+  3. (gotolocation agent1 loc_13 loc_2 desk_1)
+  4. (toggleobject agent1 loc_2 desklamp_1 desk_1)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_161733_213242'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.
+
+Your task is to: look at mug under the desklamp.
+> go to shelf 2
+You arrive at shelf 2. On the shelf 2, you see a mug 1.
+> take mug 1 from shelf 2
+You pick up the mug 1 from the shelf 2.
+> go to desk 1
+You arrive at desk 1. On the desk 1, you see a creditcard 1, a desklamp 1, a laptop 1, a pencil 2, and a pencil 1.
+> use desklamp 1
+You turn on the desklamp 1.
+You won!
+
+總步數：4

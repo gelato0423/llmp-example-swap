@@ -1,0 +1,1 @@
+['bowl_1', 'desklamp_1']

@@ -1,0 +1,64 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_8 countertop_2",
+  "pickupobject agent1 loc_8 potato_1 countertop_2",
+  "gotolocation agent1 loc_8 loc_15 microwave_1",
+  "heatobject agent1 loc_15 microwave_1 potato_1",
+  "gotolocation agent1 loc_15 loc_14 garbagecan_1",
+  "putobject agent1 loc_14 potato_1 garbagecan_1 potatotype garbagecantype"
+ ],
+ "time": 2.028240442276001,
+ "search_time": 0.403981,
+ "nodes": 14042,
+ "error": null,
+ "planner": "blind",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to countertop 2",
+   "legal": true,
+   "obs": "You arrive at countertop 2. On the countertop 2, you see a bowl 1, a bread 1, a butterknife 1, a cellphone 1, a glassbottle 1, a knife 1, a peppershaker 2, a potato 2, a potato 1, a spoon 2, and a statue 1."
+  },
+  {
+   "cmd": "take potato 1 from countertop 2",
+   "legal": true,
+   "obs": "You pick up the potato 1 from the countertop 2."
+  },
+  {
+   "cmd": "go to microwave 1",
+   "legal": true,
+   "obs": "You arrive at microwave 1. The microwave 1 is closed."
+  },
+  {
+   "cmd": "heat potato 1 with microwave 1",
+   "legal": true,
+   "obs": "You heat the potato 1 using the microwave 1."
+  },
+  {
+   "cmd": "go to garbagecan 1",
+   "legal": true,
+   "obs": "You arrive at garbagecan 1. On the garbagecan 1, you see a apple 3, a egg 1, and a soapbottle 2."
+  },
+  {
+   "cmd": "move potato 1 to garbagecan 1",
+   "legal": true,
+   "obs": "You move the potato 1 to the garbagecan 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a hot potato in garbagecan.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Potato-None-GarbageCan-10/trial_T20190907_161853_945788",
+ "steps": 6,
+ "plan_len": 6,
+ "id": "114",
+ "goal_text": "put a hot potato in garbagecan",
+ "llm_calls": 1,
+ "llm_time": 109.56234550476074,
+ "usage": {
+  "input_tokens": 13303,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 5298,
+  "reasoning_output_tokens": 120
+ }
+}

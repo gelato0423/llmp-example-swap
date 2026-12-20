@@ -1,0 +1,35 @@
+```pddl
+(:goal (agent_at agent1 loc_5))
+```
+
+```pddl
+(:goal (agent_has_item agent1 toiletpaper_1))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+```pddl
+(:goal (receptacle_opened cabinet_1))
+```
+
+```pddl
+(:goal (item_in_receptacle toiletpaper_1 cabinet_1))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_11))
+```
+
+```pddl
+(:goal (agent_has_item agent1 toiletpaper_3))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+```pddl
+(:goal (item_in_receptacle toiletpaper_3 cabinet_1))
+```

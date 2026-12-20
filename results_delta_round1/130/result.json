@@ -1,0 +1,183 @@
+{
+ "status": "success",
+ "plan": [
+  "gotolocation agent1 loc_0 loc_5 countertop_1",
+  "pickupobject agent1 loc_5 soapbar_1 countertop_1",
+  "gotolocation agent1 loc_5 loc_1 cabinet_1",
+  "openobject agent1 loc_1 cabinet_1",
+  "putobject agent1 loc_1 soapbar_1 cabinet_1 soapbartype cabinettype",
+  "gotolocation agent1 loc_1 loc_5 countertop_1",
+  "pickupobject agent1 loc_5 soapbar_2 countertop_1",
+  "gotolocation agent1 loc_5 loc_1 cabinet_1",
+  "putobject agent1 loc_1 soapbar_2 cabinet_1 soapbartype cabinettype"
+ ],
+ "time": 3.683649778366089,
+ "search_time": 0.0,
+ "nodes": 18,
+ "error": null,
+ "done": 9,
+ "sub": [
+  {
+   "goal": "(:goal (agent_at agent1 loc_5))",
+   "plan": [
+    "gotolocation agent1 loc_0 loc_5 countertop_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_has_item agent1 soapbar_1))",
+   "plan": [
+    "pickupobject agent1 loc_5 soapbar_1 countertop_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_1))",
+   "plan": [
+    "gotolocation agent1 loc_5 loc_1 cabinet_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (receptacle_opened cabinet_1))",
+   "plan": [
+    "openobject agent1 loc_1 cabinet_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (item_in_receptacle soapbar_1 cabinet_1))",
+   "plan": [
+    "putobject agent1 loc_1 soapbar_1 cabinet_1 soapbartype cabinettype"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_5))",
+   "plan": [
+    "gotolocation agent1 loc_1 loc_5 countertop_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_has_item agent1 soapbar_2))",
+   "plan": [
+    "pickupobject agent1 loc_5 soapbar_2 countertop_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_1))",
+   "plan": [
+    "gotolocation agent1 loc_5 loc_1 cabinet_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (item_in_receptacle soapbar_2 cabinet_1))",
+   "plan": [
+    "putobject agent1 loc_1 soapbar_2 cabinet_1 soapbartype cabinettype"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  }
+ ],
+ "planner": "seq-opt-lmcut",
+ "log": [
+  {
+   "cmd": "go to countertop 1",
+   "legal": true,
+   "obs": "You arrive at countertop 1. On the countertop 1, you see a soapbar 2, a soapbar 1, a soapbottle 2, a soapbottle 1, a spraybottle 2, a spraybottle 1, and a toiletpaper 2."
+  },
+  {
+   "cmd": "take soapbar 1 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the soapbar 1 from the countertop 1."
+  },
+  {
+   "cmd": "go to cabinet 1",
+   "legal": true,
+   "obs": "You arrive at cabinet 1. The cabinet 1 is closed."
+  },
+  {
+   "cmd": "open cabinet 1",
+   "legal": true,
+   "obs": "You open the cabinet 1. The cabinet 1 is open. In it, you see a cloth 1."
+  },
+  {
+   "cmd": "move soapbar 1 to cabinet 1",
+   "legal": true,
+   "obs": "You move the soapbar 1 to the cabinet 1."
+  },
+  {
+   "cmd": "go to countertop 1",
+   "legal": true,
+   "obs": "You arrive at countertop 1. On the countertop 1, you see a soapbar 2, a soapbottle 2, a soapbottle 1, a spraybottle 2, a spraybottle 1, and a toiletpaper 2."
+  },
+  {
+   "cmd": "take soapbar 2 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the soapbar 2 from the countertop 1."
+  },
+  {
+   "cmd": "go to cabinet 1",
+   "legal": true,
+   "obs": "You arrive at cabinet 1. The cabinet 1 is open. In it, you see a cloth 1, and a soapbar 1."
+  },
+  {
+   "cmd": "move soapbar 2 to cabinet 1",
+   "legal": true,
+   "obs": "You move the soapbar 2 to the cabinet 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\n\nYour task is to: find two soapbar and put them in cabinet.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+ "steps": 9,
+ "plan_len": 9,
+ "keep": [
+  "soapbar_1",
+  "soapbar_2"
+ ],
+ "items_before": 16,
+ "whole": {
+  "status": "success",
+  "plan": [
+   "gotolocation agent1 loc_0 loc_5 countertop_1",
+   "pickupobject agent1 loc_5 soapbar_1 countertop_1",
+   "gotolocation agent1 loc_5 loc_1 cabinet_1",
+   "openobject agent1 loc_1 cabinet_1",
+   "putobject agent1 loc_1 soapbar_1 cabinet_1 soapbartype cabinettype",
+   "gotolocation agent1 loc_1 loc_5 countertop_1",
+   "pickupobject agent1 loc_5 soapbar_2 countertop_1",
+   "gotolocation agent1 loc_5 loc_1 cabinet_1",
+   "putobject agent1 loc_1 soapbar_2 cabinet_1 soapbartype cabinettype"
+  ],
+  "plan_len": 9,
+  "time": 0.4241058826446533,
+  "search_time": 0.0,
+  "nodes": 30,
+  "fail_step": null,
+  "error": null,
+  "planner": "seq-opt-lmcut"
+ },
+ "id": "130",
+ "goal_text": "find two soapbar and put them in cabinet",
+ "llm_calls": 4,
+ "llm_time": 77.7397632598877,
+ "usage": {
+  "input_tokens": 45686,
+  "cached_input_tokens": 29882,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3030,
+  "reasoning_output_tokens": 358
+ }
+}

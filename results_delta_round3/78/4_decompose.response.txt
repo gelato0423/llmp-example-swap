@@ -1,0 +1,29 @@
+1. Go to the countertop holding `lettuce_1`.
+```pddl
+(:goal (agent_at agent1 loc_7))
+```
+
+2. Pick up `lettuce_1`.
+```pddl
+(:goal (agent_has_item agent1 lettuce_1))
+```
+
+3. Go to the refrigerator while holding `lettuce_1`.
+```pddl
+(:goal (agent_at agent1 loc_13))
+```
+
+4. Cool `lettuce_1`.
+```pddl
+(:goal (item_cool lettuce_1))
+```
+
+5. Go to `countertop_2` while holding the cooled lettuce.
+```pddl
+(:goal (agent_at agent1 loc_8))
+```
+
+6. Put `lettuce_1` on `countertop_2`. Putting it down preserves its cool state.
+```pddl
+(:goal (item_in_receptacle lettuce_1 countertop_2))
+```

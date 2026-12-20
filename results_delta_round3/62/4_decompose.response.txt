@@ -1,0 +1,29 @@
+1. Go to `cabinet_1`.
+   ```pddl
+   (:goal (agent_at agent1 loc_1))
+   ```
+
+2. Pick up `plate_1`.
+   ```pddl
+   (:goal (agent_holds agent1 plate_1))
+   ```
+
+3. Carry the plate to `sinkbasin_1`.
+   ```pddl
+   (:goal (agent_at agent1 loc_19))
+   ```
+
+4. Clean the plate.
+   ```pddl
+   (:goal (item_clean plate_1))
+   ```
+
+5. Carry the clean plate to `countertop_1`.
+   ```pddl
+   (:goal (agent_at agent1 loc_7))
+   ```
+
+6. Put the clean plate on `countertop_1`.
+   ```pddl
+   (:goal (item_in_receptacle plate_1 countertop_1))
+   ```

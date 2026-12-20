@@ -1,0 +1,34 @@
+1. **Reach the countertop.**
+   ```pddl
+   (:goal (agent_at agent1 loc_7))
+   ```
+
+2. **Pick up `tomato_1`.**
+   ```pddl
+   (:goal (agent_holds agent1 tomato_1))
+   ```
+
+3. **Reach the fridge while carrying the tomato.**
+   ```pddl
+   (:goal (agent_at agent1 loc_13))
+   ```
+
+4. **Cool the tomato with the fridge.**
+   ```pddl
+   (:goal (item_cool tomato_1))
+   ```
+
+5. **Reach the microwave while carrying the cooled tomato.**
+   ```pddl
+   (:goal (agent_at agent1 loc_15))
+   ```
+
+6. **Open the microwave.**
+   ```pddl
+   (:goal (receptacle_opened microwave_1))
+   ```
+
+7. **Put the tomato in the microwave. Putting it down preserves its cool state.**
+   ```pddl
+   (:goal (item_in_receptacle tomato_1 microwave_1))
+   ```

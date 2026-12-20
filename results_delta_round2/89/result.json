@@ -1,0 +1,153 @@
+{
+ "status": "success",
+ "plan": [
+  "gotolocation agent1 loc_0 loc_7 coffeemachine_1",
+  "pickupobject agent1 loc_7 potato_1 countertop_1",
+  "gotolocation agent1 loc_7 loc_13 fridge_1",
+  "coolobject agent1 loc_13 fridge_1 potato_1",
+  "gotolocation agent1 loc_13 loc_15 microwave_1",
+  "openobject agent1 loc_15 microwave_1",
+  "putobject agent1 loc_15 potato_1 microwave_1 potatotype microwavetype"
+ ],
+ "time": 3.0545449256896973,
+ "search_time": 0.012768000000000002,
+ "nodes": 14,
+ "error": null,
+ "done": 7,
+ "sub": [
+  {
+   "goal": "(:goal (agent-at agent1 loc_7))",
+   "plan": [
+    "gotolocation agent1 loc_0 loc_7 coffeemachine_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (holds agent1 potato_1))",
+   "plan": [
+    "pickupobject agent1 loc_7 potato_1 countertop_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent-at agent1 loc_13))",
+   "plan": [
+    "gotolocation agent1 loc_7 loc_13 fridge_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (cool potato_1))",
+   "plan": [
+    "coolobject agent1 loc_13 fridge_1 potato_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent-at agent1 loc_15))",
+   "plan": [
+    "gotolocation agent1 loc_13 loc_15 microwave_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (opened microwave_1))",
+   "plan": [
+    "openobject agent1 loc_15 microwave_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (in-receptacle potato_1 microwave_1))",
+   "plan": [
+    "putobject agent1 loc_15 potato_1 microwave_1 potatotype microwavetype"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  }
+ ],
+ "planner": "seq-opt-lmcut",
+ "log": [
+  {
+   "cmd": "go to coffeemachine 1",
+   "legal": true,
+   "obs": "You arrive at coffeemachine 1. On the coffeemachine 1, you see a mug 2."
+  },
+  {
+   "cmd": "take potato 1 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the potato 1 from the countertop 1."
+  },
+  {
+   "cmd": "go to fridge 1",
+   "legal": true,
+   "obs": "You arrive at fridge 1. The fridge 1 is closed."
+  },
+  {
+   "cmd": "cool potato 1 with fridge 1",
+   "legal": true,
+   "obs": "You cool the potato 1 using the fridge 1."
+  },
+  {
+   "cmd": "go to microwave 1",
+   "legal": true,
+   "obs": "You arrive at microwave 1. The microwave 1 is closed."
+  },
+  {
+   "cmd": "open microwave 1",
+   "legal": true,
+   "obs": "You open the microwave 1. The microwave 1 is open. In it, you see a apple 1, and a mug 1."
+  },
+  {
+   "cmd": "move potato 1 to microwave 1",
+   "legal": true,
+   "obs": "You move the potato 1 to the microwave 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: cool some potato and put it in microwave.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Potato-None-Microwave-10/trial_T20190907_033157_424297",
+ "steps": 7,
+ "plan_len": 7,
+ "keep": [
+  "potato_1",
+  "potato_2"
+ ],
+ "items_before": 50,
+ "whole": {
+  "status": "success",
+  "plan": [
+   "gotolocation agent1 loc_0 loc_7 coffeemachine_1",
+   "pickupobject agent1 loc_7 potato_1 countertop_1",
+   "gotolocation agent1 loc_7 loc_13 fridge_1",
+   "coolobject agent1 loc_13 fridge_1 potato_1",
+   "gotolocation agent1 loc_13 loc_15 microwave_1",
+   "openobject agent1 loc_15 microwave_1",
+   "putobject agent1 loc_15 potato_1 microwave_1 potatotype microwavetype"
+  ],
+  "plan_len": 7,
+  "time": 0.39791345596313477,
+  "search_time": 0.004024,
+  "nodes": 11,
+  "fail_step": null,
+  "error": null,
+  "planner": "seq-opt-lmcut"
+ },
+ "id": "89",
+ "goal_text": "cool some potato and put it in microwave",
+ "llm_calls": 4,
+ "llm_time": 78.73983407020569,
+ "usage": {
+  "input_tokens": 46870,
+  "cached_input_tokens": 30026,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2972,
+  "reasoning_output_tokens": 267
+ }
+}

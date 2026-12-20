@@ -1,0 +1,24 @@
+1. Go to the dresser.
+```pddl
+(:goal (agent_at agent1 loc_9))
+```
+
+2. Pick up the vase.
+```pddl
+(:goal (agent_holds agent1 vase_1))
+```
+
+3. Carry the vase to the safe.
+```pddl
+(:goal (agent_at agent1 loc_11))
+```
+
+4. Open the safe.
+```pddl
+(:goal (receptacle_opened safe_1))
+```
+
+5. Put the vase on the safe.
+```pddl
+(:goal (item_in_receptacle vase_1 safe_1))
+```

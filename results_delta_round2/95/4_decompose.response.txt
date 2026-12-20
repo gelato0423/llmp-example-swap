@@ -1,0 +1,27 @@
+```pddl
+(:goal (agent_at agent1 loc_14))
+```
+
+```pddl
+(:goal (agent_holds agent1 apple_1))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_15))
+```
+
+```pddl
+(:goal (item_hot apple_1))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_13))
+```
+
+```pddl
+(:goal (receptacle_opened fridge_1))
+```
+
+```pddl
+(:goal (item_in_receptacle apple_1 fridge_1))
+```

@@ -1,0 +1,26 @@
+題目 28（pick_and_place_simple）：put some saltshaker on cabinet
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_17 shelf_2)
+  2. (pickupobject agent1 loc_17 saltshaker_1 shelf_2)
+  3. (gotolocation agent1 loc_17 loc_1 cabinet_1)
+  4. (putobject agent1 loc_1 saltshaker_1 cabinet_1 saltshakertype cabinettype)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/pick_and_place_simple-SaltShaker-None-Cabinet-10/trial_T20190906_191429_743650'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+
+Your task is to: put some saltshaker on cabinet.
+> go to shelf 2
+You arrive at shelf 2. On the shelf 2, you see a glassbottle 3, and a saltshaker 1.
+> take saltshaker 1 from shelf 2
+You pick up the saltshaker 1 from the shelf 2.
+> go to cabinet 1
+You arrive at cabinet 1. On the cabinet 1, you see a glassbottle 2.
+> move saltshaker 1 to cabinet 1
+You move the saltshaker 1 to the cabinet 1.
+You won!
+
+總步數：4

@@ -1,0 +1,41 @@
+Use `mug_1` and `cabinet_5`. Complete these sub-goals in order, carrying each resulting state into the next step.
+
+1. Go to the cabinet containing `mug_1`.
+```
+(:goal (agent_at agent1 loc_2))
+```
+
+2. Open `cabinet_2`.
+```
+(:goal (receptacle_opened cabinet_2))
+```
+
+3. Pick up `mug_1`.
+```
+(:goal (agent_has_item agent1 mug_1))
+```
+
+4. Go to the microwave while holding `mug_1`.
+```
+(:goal (agent_at agent1 loc_15))
+```
+
+5. Heat `mug_1`.
+```
+(:goal (item_hot mug_1))
+```
+
+6. Carry the hot mug to `cabinet_5`.
+```
+(:goal (agent_at agent1 loc_5))
+```
+
+7. Open `cabinet_5`.
+```
+(:goal (receptacle_opened cabinet_5))
+```
+
+8. Put the hot mug in `cabinet_5`.
+```
+(:goal (item_in_receptacle mug_1 cabinet_5))
+```

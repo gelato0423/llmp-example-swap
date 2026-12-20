@@ -1,0 +1,19 @@
+1. Go to the bowl at `desk_2`.
+```pddl
+(:goal (agent_at agent1 loc_3))
+```
+
+2. Pick up the bowl.
+```pddl
+(:goal (agent_holds agent1 bowl_1))
+```
+
+3. Carry the bowl to the desklamp at `desk_1`.
+```pddl
+(:goal (agent_at agent1 loc_2))
+```
+
+4. Toggle the desklamp while still holding the bowl.
+```pddl
+(:goal (item_toggled desklamp_1))
+```

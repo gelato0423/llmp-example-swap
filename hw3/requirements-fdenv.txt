@@ -1,0 +1,2 @@
+up-fast-downward==1.0.0
+fast-downward.translate==26.6.0

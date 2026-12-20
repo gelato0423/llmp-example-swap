@@ -1,0 +1,34 @@
+1. Go to the toilet.
+   ```pddl
+   (:goal (agent_at agent1 loc_11))
+   ```
+
+2. Pick up the soap bar.
+   ```pddl
+   (:goal (agent_holds agent1 soapbar_1))
+   ```
+
+3. Go to the first sink basin.
+   ```pddl
+   (:goal (agent_at agent1 loc_9))
+   ```
+
+4. Clean the soap bar.
+   ```pddl
+   (:goal (item_clean soapbar_1))
+   ```
+
+5. Go to the first cabinet.
+   ```pddl
+   (:goal (agent_at agent1 loc_1))
+   ```
+
+6. Open the cabinet.
+   ```pddl
+   (:goal (receptacle_opened cabinet_1))
+   ```
+
+7. Put the clean soap bar in the cabinet.
+   ```pddl
+   (:goal (item_in_receptacle soapbar_1 cabinet_1))
+   ```

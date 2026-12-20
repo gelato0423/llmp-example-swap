@@ -1,0 +1,39 @@
+1. Reach the cabinet containing `mug_1`.
+```pddl
+(:goal (agent_at agent1 loc_2))
+```
+
+2. Open the source cabinet.
+```pddl
+(:goal (receptacle_opened cabinet_2))
+```
+
+3. Pick up `mug_1`.
+```pddl
+(:goal (agent_has_item agent1 mug_1))
+```
+
+4. Reach the microwave.
+```pddl
+(:goal (agent_at agent1 loc_15))
+```
+
+5. Heat `mug_1`.
+```pddl
+(:goal (item_hot mug_1))
+```
+
+6. Carry the hot mug to the destination cabinet.
+```pddl
+(:goal (agent_at agent1 loc_5))
+```
+
+7. Open the destination cabinet.
+```pddl
+(:goal (receptacle_opened cabinet_5))
+```
+
+8. Put the mug in the destination cabinet.
+```pddl
+(:goal (item_in_receptacle mug_1 cabinet_5))
+```

@@ -1,0 +1,36 @@
+Use `tomato_1` throughout. Achieve these sub-goals in order:
+
+1. Reach the countertop.
+```pddl
+(:goal (agent_at agent1 loc_7))
+```
+
+2. Pick up the tomato.
+```pddl
+(:goal (agent_has_item agent1 tomato_1))
+```
+
+3. Reach the fridge while carrying the tomato.
+```pddl
+(:goal (agent_at agent1 loc_13))
+```
+
+4. Cool the tomato.
+```pddl
+(:goal (item_cool tomato_1))
+```
+
+5. Reach the microwave while carrying the cool tomato.
+```pddl
+(:goal (agent_at agent1 loc_15))
+```
+
+6. Open the microwave.
+```pddl
+(:goal (receptacle_opened microwave_1))
+```
+
+7. Put the tomato in the microwave. Placing it does not change its temperature.
+```pddl
+(:goal (item_in_receptacle tomato_1 microwave_1))
+```

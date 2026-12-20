@@ -1,0 +1,64 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_14 garbagecan_1",
+  "pickupobject agent1 loc_14 apple_1 garbagecan_1",
+  "gotolocation agent1 loc_14 loc_15 microwave_1",
+  "heatobject agent1 loc_15 microwave_1 apple_1",
+  "gotolocation agent1 loc_15 loc_14 garbagecan_1",
+  "putobject agent1 loc_14 apple_1 garbagecan_1 appletype garbagecantype"
+ ],
+ "time": 2.2098758220672607,
+ "search_time": 0.291973,
+ "nodes": 7831,
+ "error": null,
+ "planner": "blind",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to garbagecan 1",
+   "legal": true,
+   "obs": "You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2, and a apple 1."
+  },
+  {
+   "cmd": "take apple 1 from garbagecan 1",
+   "legal": true,
+   "obs": "You pick up the apple 1 from the garbagecan 1."
+  },
+  {
+   "cmd": "go to microwave 1",
+   "legal": true,
+   "obs": "You arrive at microwave 1. The microwave 1 is closed."
+  },
+  {
+   "cmd": "heat apple 1 with microwave 1",
+   "legal": true,
+   "obs": "You heat the apple 1 using the microwave 1."
+  },
+  {
+   "cmd": "go to garbagecan 1",
+   "legal": true,
+   "obs": "You arrive at garbagecan 1. On the garbagecan 1, you see a apple 2."
+  },
+  {
+   "cmd": "move apple 1 to garbagecan 1",
+   "legal": true,
+   "obs": "You move the apple 1 to the garbagecan 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: heat some apple and put it in garbagecan.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528",
+ "steps": 6,
+ "plan_len": 6,
+ "id": "100",
+ "goal_text": "heat some apple and put it in garbagecan",
+ "llm_calls": 1,
+ "llm_time": 107.91676688194275,
+ "usage": {
+  "input_tokens": 13505,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 5220,
+  "reasoning_output_tokens": 70
+ }
+}

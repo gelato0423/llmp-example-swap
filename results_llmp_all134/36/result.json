@@ -1,0 +1,52 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_5 countertop_1",
+  "pickupobject agent1 loc_5 soapbottle_1 countertop_1",
+  "gotolocation agent1 loc_5 loc_11 toilet_1",
+  "putobject agent1 loc_11 soapbottle_1 toilet_1 soapbottletype toilettype"
+ ],
+ "time": 0.6002440452575684,
+ "search_time": 0.0,
+ "nodes": 19,
+ "error": null,
+ "planner": "seq-opt-fdss-1",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to countertop 1",
+   "legal": true,
+   "obs": "You arrive at countertop 1. On the countertop 1, you see a soapbottle 1, and a spraybottle 2."
+  },
+  {
+   "cmd": "take soapbottle 1 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the soapbottle 1 from the countertop 1."
+  },
+  {
+   "cmd": "go to toilet 1",
+   "legal": true,
+   "obs": "You arrive at toilet 1. On the toilet 1, you see a soapbar 2, and a toiletpaper 2."
+  },
+  {
+   "cmd": "move soapbottle 1 to toilet 1",
+   "legal": true,
+   "obs": "You move the soapbottle 1 to the toilet 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\n\nYour task is to: put a soapbottle in toilet.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004404_604165",
+ "steps": 4,
+ "plan_len": 4,
+ "id": "36",
+ "goal_text": "put a soapbottle in toilet",
+ "llm_calls": 1,
+ "llm_time": 35.50973057746887,
+ "usage": {
+  "input_tokens": 8030,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1586,
+  "reasoning_output_tokens": 0
+ }
+}

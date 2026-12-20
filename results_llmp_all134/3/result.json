@@ -1,0 +1,46 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_2 desk_1",
+  "toggleobject agent1 loc_2 desklamp_1 desk_1",
+  "pickupobject agent1 loc_2 alarmclock_1 desk_1"
+ ],
+ "time": 1.2372710704803467,
+ "search_time": 0.0,
+ "nodes": 30,
+ "error": null,
+ "planner": "blind",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to desk 1",
+   "legal": true,
+   "obs": "You arrive at desk 1. On the desk 1, you see a alarmclock 1, a cd 3, a desklamp 1, a laptop 1, and a pencil 1."
+  },
+  {
+   "cmd": "use desklamp 1",
+   "legal": true,
+   "obs": "You turn on the desklamp 1."
+  },
+  {
+   "cmd": "take alarmclock 1 from desk 1",
+   "legal": true,
+   "obs": "You pick up the alarmclock 1 from the desk 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\n\nYour task is to: look at alarmclock under the desklamp.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/look_at_obj_in_light-AlarmClock-None-DeskLamp-308/trial_T20190908_222951_616606",
+ "steps": 3,
+ "plan_len": 3,
+ "id": "3",
+ "goal_text": "look at alarmclock under the desklamp",
+ "llm_calls": 1,
+ "llm_time": 52.995598793029785,
+ "usage": {
+  "input_tokens": 9649,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2390,
+  "reasoning_output_tokens": 258
+ }
+}

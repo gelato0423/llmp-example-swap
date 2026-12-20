@@ -1,0 +1,137 @@
+[SYSTEM]
+You are an excellent PDDL domain file generator. Given a description of object types, predicates, and action knowledge, you can use it to generate a PDDL domain description file.
+
+[USER]
+
+    For example, a domain has the following object types: agent, room, item. 
+    The agent can perform the following basic actions:
+    goto(<agent>, <room_1>, <room_2>): <agent> goes from <room_1> to <room_2>, where <room_1> and <room_2> should be neighbors. As result, <agent> will leave <room_1> and locates in <room_2>.
+    pick(<agent>, <item>, <room>): <agent> picks up an <item> at <room>. <item> must be accessible and located in <room>, the pick action is in <item>'s affordance, and <agent> state is hand-free. As result, <agent> state will change to loaded, and <item> left <room>.
+    drop(<agent>, <item>, <room>): <agent> drops an <item> at <room>. <item> is accessible, the drop action is in <item>'s affordance, <agent> is in <room> and has <item> in hand, and <agent> state is loaded. As result, <item> will locate in <room>, <agent> state will change to hand-free.
+    and the following additional action(s): 
+launder(<agent>, <item_1>, <item_2>, <item_3>, <room>): For laundering, <item_1> must be clothes and pickable, <item_2> must be detergent and pickable, <item_3> must be wash machine and turnable, all items are accessible, <agent> and all items should be in <room>, clothes are not clean, and <agent> isn't loaded. As result, clothes will be clean.
+    
+    A PDDL domain file describes the object types, the predicates, and the action knowledge (the preconditions and effects of an action).
+    The corresponding PDDL domain file with respect to the previous actions looks like: 
+```
+;Header and description
+(define (domain laundry)
+
+    (:requirements :strips :typing :adl)
+
+    ; Begin types
+    (:types
+        agent room item
+    )
+    ; End types
+
+    ; Begin predicates
+    (:predicates
+        (neighbor ?r1 - room ?r2 - room)
+        (agent_at ?a - agent ?r - room)
+        (item_at ?i - item ?r - room)
+        (item_pickable ?i - item)
+        (item_turnable ?i - item)
+        (item_accessible ?i - item)
+        (agent_loaded ?a - agent)
+        (agent_has_item ?a - agent ?i - item)
+        (item_is_cloth ?i - item)
+        (item_is_detergent ?i - item)
+        (item_is_wash_machine ?i - item)
+        (cloth_clean ?i - item)
+    )
+    ; End predicates
+
+    ; Begin actions
+    (:action goto
+        :parameters (?a - agent ?r1 - room ?r2 - room)
+        :precondition (and
+            (agent_at ?a ?r1)
+            (neighbor ?r1 ?r2)
+        )
+        :effect (and
+            (not(agent_at ?a ?r1))
+            (agent_at ?a ?r2)
+        )
+    )
+
+    (:action pick
+        :parameters (?a - agent ?i - item ?r - room)
+        :precondition (and
+            (agent_at ?a ?r)
+            (item_at ?i ?r)
+            (item_accessible ?i)
+            (item_pickable ?i)
+            (not(agent_loaded ?a))
+            (not(agent_has_item ?a ?i))
+        )
+        :effect (and
+            (agent_at ?a ?r)
+            (not(item_at ?i ?r))
+            (agent_loaded ?a)
+            (agent_has_item ?a ?i)
+        )
+    )
+
+    (:action drop
+        :parameters (?a - agent ?i - item ?r - room)
+        :precondition (and
+            (agent_at ?a ?r)
+            (not(item_at ?i ?r))
+            (item_accessible ?i)
+            (item_pickable ?i)
+            (agent_loaded ?a)
+            (agent_has_item ?a ?i)
+        )
+        :effect (and
+            (agent_at ?a ?r)
+            (item_at ?i ?r)
+            (not(agent_loaded ?a))
+            (not(agent_has_item ?a ?i))
+        )
+    )
+
+    (:action launder
+        :parameters (?a - agent ?i1 - item ?i2 - item ?i3 - item ?r - room)
+        :precondition (and
+            (agent_at ?a ?r)
+            (item_at ?i1 ?r)
+            (item_at ?i2 ?r)
+            (item_at ?i3 ?r)
+            (item_accessible ?i1)
+            (item_accessible ?i2)
+            (item_accessible ?i3)
+            (item_is_cloth ?i1)
+            (item_is_detergent ?i2)
+            (item_is_wash_machine ?i3)
+            (item_pickable ?i1)
+            (item_pickable ?i2)
+            (item_turnable ?i3)
+            (not(cloth_clean ?i1))
+            (not(agent_loaded ?a))
+            (not(agent_has_item ?a ?i1))
+        )
+        :effect (and
+            (cloth_clean ?i1)
+        )
+    )
+    ; End actions
+
+)
+```
+    with the first line of code defining the name of the domain.
+    
+    Now in a new domain named "alfworld", instead of room, there are the following new object type(s): location, receptacle (a piece of furniture or appliance which is at a location), rtype (the type of a receptacle), otype (the type of an item). 
+Instead of the basic actions (goto, pick, drop), there are the following action(s): 
+GotoLocation(<agent>, <location_1>, <location_2>, <receptacle>): <agent> goes from <location_1> to <location_2>, where <receptacle> is. <agent> must be at <location_1>, and <receptacle> must be at <location_2>. As result, <agent> is at <location_2> and no longer at <location_1>. Every location can be reached directly from every other location.
+OpenObject(<agent>, <location>, <receptacle>): <agent> opens <receptacle>. <agent> and <receptacle> must be at <location>, <receptacle> must be openable and not opened. As result, <receptacle> is opened.
+CloseObject(<agent>, <location>, <receptacle>): <agent> closes <receptacle>. <agent> and <receptacle> must be at <location>, <receptacle> must be openable and opened. As result, <receptacle> is not opened.
+PickupObject(<agent>, <location>, <item>, <receptacle>): <agent> picks up <item> from <receptacle>. <agent> and <receptacle> must be at <location>, <item> must be pickupable and in/on <receptacle>, <agent> state must be hand-free, and <receptacle> must be either not openable or opened. As result, <agent> holds <item>, <agent> state changes to loaded, and <item> is no longer in/on <receptacle>.
+PutObject(<agent>, <location>, <item>, <receptacle>, <otype>, <rtype>): <agent> puts <item> in/on <receptacle>. <agent> must hold <item>, <agent> and <receptacle> must be at <location>, <receptacle> must be either not openable or opened, <item> must be of type <otype>, <receptacle> must be of type <rtype>, and <rtype> must be able to contain <otype>. As result, <item> is in/on <receptacle>, <agent> no longer holds <item>, and <agent> state changes to hand-free.
+CleanObject(<agent>, <location>, <receptacle>, <item>): <agent> cleans <item> with <receptacle>. <item> must be cleanable, <receptacle> must be of type sinkbasintype, <agent> and <receptacle> must be at <location>, and <agent> must hold <item>. As result, <item> is clean. <agent> still holds <item>.
+HeatObject(<agent>, <location>, <receptacle>, <item>): <agent> heats <item> with <receptacle>. <item> must be heatable, <receptacle> must be of type microwavetype (it does not need to be opened), <agent> and <receptacle> must be at <location>, and <agent> must hold <item>. As result, <item> is hot and not cool. <agent> still holds <item>.
+CoolObject(<agent>, <location>, <receptacle>, <item>): <agent> cools <item> with <receptacle>. <item> must be coolable, <receptacle> must be of type fridgetype (it does not need to be opened), <agent> and <receptacle> must be at <location>, and <agent> must hold <item>. As result, <item> is cool and not hot. <agent> still holds <item>.
+ToggleObject(<agent>, <location>, <item>, <receptacle>): <agent> toggles <item>, e.g. a lamp. <item> must be toggleable and in/on <receptacle>, <agent> and <receptacle> must be at <location>. <agent> may hold another item. As result, <item> changes from off to on or from on to off, and <item> is marked as toggled. Looking at or examining an object with a lamp means that <agent> holds the object, the lamp is toggled, and <agent> is at the location of the lamp.
+
+    Please provide a new PDDL domain file with respect to this new domain and define the domain name as "alfworld" directly without further explanations. Please also keep the comments such as "; Begin actions", "; End actions" etc. in the domain file.
+    

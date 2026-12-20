@@ -1,0 +1,29 @@
+1. Go to the cabinet.
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+2. Pick up the bowl.
+```pddl
+(:goal (agent_holds agent1 bowl_1))
+```
+
+3. Carry the bowl to the sink basin.
+```pddl
+(:goal (agent_at agent1 loc_19))
+```
+
+4. Clean the bowl.
+```pddl
+(:goal (item_clean bowl_1))
+```
+
+5. Carry the clean bowl back to the cabinet.
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+6. Put the bowl in the cabinet.
+```pddl
+(:goal (item_in_receptacle bowl_1 cabinet_1))
+```

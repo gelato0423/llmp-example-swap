@@ -1,0 +1,39 @@
+1. Go to the toilet.
+```
+(:goal (agent_at agent1 loc_11))
+```
+
+2. Pick up the first soap bar.
+```
+(:goal (agent_has_item agent1 soapbar_1))
+```
+
+3. Go to the garbage can.
+```
+(:goal (agent_at agent1 loc_6))
+```
+
+4. Put the first soap bar in the garbage can.
+```
+(:goal (item_in_receptacle soapbar_1 garbagecan_1))
+```
+
+5. Return to the toilet.
+```
+(:goal (agent_at agent1 loc_11))
+```
+
+6. Pick up the second soap bar.
+```
+(:goal (agent_has_item agent1 soapbar_2))
+```
+
+7. Return to the garbage can.
+```
+(:goal (agent_at agent1 loc_6))
+```
+
+8. Put the second soap bar in the garbage can, leaving the first one there.
+```
+(:goal (item_in_receptacle soapbar_2 garbagecan_1))
+```

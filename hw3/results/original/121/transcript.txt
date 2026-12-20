@@ -1,0 +1,41 @@
+題目 121（pick_two_obj_and_place）：put two keychain in safe
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_23 sidetable_1)
+  2. (pickupobject agent1 loc_23 keychain_1 sidetable_1)
+  3. (gotolocation agent1 loc_23 loc_11 safe_1)
+  4. (openobject agent1 loc_11 safe_1)
+  5. (putobject agent1 loc_11 keychain_1 safe_1 keychaintype safetype)
+  6. (gotolocation agent1 loc_11 loc_24 sofa_1)
+  7. (pickupobject agent1 loc_24 keychain_2 sofa_1)
+  8. (gotolocation agent1 loc_24 loc_11 safe_1)
+  9. (putobject agent1 loc_11 keychain_2 safe_1 keychaintype safetype)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_011803_423115'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a armchair 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a dresser 1, a garbagecan 1, a safe 1, a shelf 12, a shelf 11, a shelf 10, a shelf 9, a shelf 8, a shelf 7, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sidetable 1, and a sofa 1.
+
+Your task is to: put two keychain in safe.
+> go to sidetable 1
+You arrive at sidetable 1. On the sidetable 1, you see a keychain 1, and a watch 1.
+> take keychain 1 from sidetable 1
+You pick up the keychain 1 from the sidetable 1.
+> go to safe 1
+You arrive at safe 1. The safe 1 is closed.
+> open safe 1
+You open the safe 1. The safe 1 is open. In it, you see a watch 3, and a watch 2.
+> move keychain 1 to safe 1
+You move the keychain 1 to the safe 1.
+> go to sofa 1
+You arrive at sofa 1. On the sofa 1, you see a box 1, a keychain 2, and a remotecontrol 1.
+> take keychain 2 from sofa 1
+You pick up the keychain 2 from the sofa 1.
+> go to safe 1
+You arrive at safe 1. The safe 1 is open. In it, you see a keychain 1, a watch 3, and a watch 2.
+> move keychain 2 to safe 1
+You move the keychain 2 to the safe 1.
+You won!
+
+總步數：9

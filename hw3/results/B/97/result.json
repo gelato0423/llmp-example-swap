@@ -1,0 +1,26 @@
+{
+ "plan": [],
+ "time": 0.37561631202697754,
+ "search_time": null,
+ "nodes": 0,
+ "error": "exit 31: INFO     Planner time: 0.22s",
+ "planner": "seq-opt-fdss-1",
+ "status": "syntax_error",
+ "log": [],
+ "intro": "",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182435_622538",
+ "steps": 0,
+ "plan_len": 0,
+ "id": "97",
+ "goal_text": "heat some apple and put it in fridge",
+ "llm_calls": 1,
+ "llm_time": 104.92745471000671,
+ "usage": {
+  "input_tokens": 13219,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 5063,
+  "reasoning_output_tokens": 63
+ }
+}

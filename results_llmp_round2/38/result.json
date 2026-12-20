@@ -1,0 +1,58 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_9 dresser_1",
+  "pickupobject agent1 loc_9 vase_1 dresser_1",
+  "gotolocation agent1 loc_9 loc_11 safe_1",
+  "openobject agent1 loc_11 safe_1",
+  "putobject agent1 loc_11 vase_1 safe_1 vasetype safetype"
+ ],
+ "time": 1.0552687644958496,
+ "search_time": 0.0,
+ "nodes": 79,
+ "error": null,
+ "planner": "seq-opt-fdss-1",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to dresser 1",
+   "legal": true,
+   "obs": "You arrive at dresser 1. On the dresser 1, you see a laptop 1, a newspaper 2, a newspaper 1, a remotecontrol 1, a statue 2, and a vase 1."
+  },
+  {
+   "cmd": "take vase 1 from dresser 1",
+   "legal": true,
+   "obs": "You pick up the vase 1 from the dresser 1."
+  },
+  {
+   "cmd": "go to safe 1",
+   "legal": true,
+   "obs": "You arrive at safe 1. The safe 1 is closed."
+  },
+  {
+   "cmd": "open safe 1",
+   "legal": true,
+   "obs": "You open the safe 1. The safe 1 is open. In it, you see a watch 2, and a watch 1."
+  },
+  {
+   "cmd": "move vase 1 to safe 1",
+   "legal": true,
+   "obs": "You move the vase 1 to the safe 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a armchair 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a dresser 1, a garbagecan 1, a safe 1, a shelf 12, a shelf 11, a shelf 10, a shelf 9, a shelf 8, a shelf 7, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sidetable 1, and a sofa 1.\n\nYour task is to: put some vase on safe.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205221_748352",
+ "steps": 5,
+ "plan_len": 5,
+ "id": "38",
+ "goal_text": "put some vase on safe",
+ "llm_calls": 1,
+ "llm_time": 58.822651863098145,
+ "usage": {
+  "input_tokens": 8587,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2698,
+  "reasoning_output_tokens": 0
+ }
+}

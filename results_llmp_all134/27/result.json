@@ -1,0 +1,64 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_2 cabinet_2",
+  "openobject agent1 loc_2 cabinet_2",
+  "pickupobject agent1 loc_2 peppershaker_1 cabinet_2",
+  "gotolocation agent1 loc_2 loc_10 drawer_1",
+  "openobject agent1 loc_10 drawer_1",
+  "putobject agent1 loc_10 peppershaker_1 drawer_1 peppershakertype drawertype"
+ ],
+ "time": 7.835662603378296,
+ "search_time": 0.015985,
+ "nodes": 1031,
+ "error": null,
+ "planner": "seq-opt-fdss-1",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to cabinet 2",
+   "legal": true,
+   "obs": "You arrive at cabinet 2. The cabinet 2 is closed."
+  },
+  {
+   "cmd": "open cabinet 2",
+   "legal": true,
+   "obs": "You open the cabinet 2. The cabinet 2 is open. In it, you see a dishsponge 1, a glassbottle 2, and a peppershaker 1."
+  },
+  {
+   "cmd": "take peppershaker 1 from cabinet 2",
+   "legal": true,
+   "obs": "You pick up the peppershaker 1 from the cabinet 2."
+  },
+  {
+   "cmd": "go to drawer 1",
+   "legal": true,
+   "obs": "You arrive at drawer 1. The drawer 1 is closed."
+  },
+  {
+   "cmd": "open drawer 1",
+   "legal": true,
+   "obs": "You open the drawer 1. The drawer 1 is open. In it, you see a cellphone 1."
+  },
+  {
+   "cmd": "move peppershaker 1 to drawer 1",
+   "legal": true,
+   "obs": "You move the peppershaker 1 to the drawer 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put some peppershaker on drawer.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_and_place_simple-PepperShaker-None-Drawer-10/trial_T20190918_154424_844749",
+ "steps": 6,
+ "plan_len": 6,
+ "id": "27",
+ "goal_text": "put some peppershaker on drawer",
+ "llm_calls": 1,
+ "llm_time": 97.68477153778076,
+ "usage": {
+  "input_tokens": 9366,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 4649,
+  "reasoning_output_tokens": 33
+ }
+}

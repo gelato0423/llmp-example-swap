@@ -1,0 +1,5 @@
+(:goal (agent_at agent1 loc_7))
+(:goal (agent_has_item agent1 peppershaker_1))
+(:goal (agent_at agent1 loc_10))
+(:goal (receptacle_opened drawer_1))
+(:goal (item_in_receptacle peppershaker_1 drawer_1))

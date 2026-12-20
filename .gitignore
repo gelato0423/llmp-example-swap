@@ -1,0 +1,8 @@
+alfenv/
+fdenv/
+alfdata/
+codex_cli/
+__pycache__/
+*.pyc
+*Zone.Identifier
+.env

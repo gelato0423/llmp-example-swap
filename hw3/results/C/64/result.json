@@ -1,0 +1,64 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_3 cabinet_3",
+  "pickupobject agent1 loc_3 plate_1 cabinet_3",
+  "gotolocation agent1 loc_3 loc_19 sinkbasin_1",
+  "cleanobject agent1 loc_19 sinkbasin_1 plate_1",
+  "gotolocation agent1 loc_19 loc_7 coffeemachine_1",
+  "putobject agent1 loc_7 plate_1 countertop_1 platetype countertoptype"
+ ],
+ "time": 7.9192492961883545,
+ "search_time": 0.008003,
+ "nodes": 106,
+ "error": null,
+ "planner": "seq-opt-fdss-1",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to cabinet 3",
+   "legal": true,
+   "obs": "You arrive at cabinet 3. On the cabinet 3, you see a plate 1, and a vase 2."
+  },
+  {
+   "cmd": "take plate 1 from cabinet 3",
+   "legal": true,
+   "obs": "You pick up the plate 1 from the cabinet 3."
+  },
+  {
+   "cmd": "go to sinkbasin 1",
+   "legal": true,
+   "obs": "You arrive at sinkbasin 1. On the sinkbasin 1, you see nothing."
+  },
+  {
+   "cmd": "clean plate 1 with sinkbasin 1",
+   "legal": true,
+   "obs": "You clean the plate 1 using the sinkbasin 1."
+  },
+  {
+   "cmd": "go to coffeemachine 1",
+   "legal": true,
+   "obs": "You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing."
+  },
+  {
+   "cmd": "move plate 1 to countertop 1",
+   "legal": true,
+   "obs": "You move the plate 1 to the countertop 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: clean some plate and put it in countertop.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Plate-None-CounterTop-10/trial_T20190908_213533_897289",
+ "steps": 6,
+ "plan_len": 6,
+ "id": "64",
+ "goal_text": "clean some plate and put it in countertop",
+ "llm_calls": 1,
+ "llm_time": 108.01500487327576,
+ "usage": {
+  "input_tokens": 14082,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 5190,
+  "reasoning_output_tokens": 92
+ }
+}

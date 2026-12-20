@@ -1,0 +1,195 @@
+{
+ "name": "kemblesville",
+ "rooms": {
+  "bathroom": {
+   "items": {
+    "sink_1": {
+     "accessible": false,
+     "affordance": [],
+     "state": "free"
+    },
+    "toilet": {
+     "accessible": false,
+     "affordance": [],
+     "state": "free"
+    },
+    "detergent": {
+     "accessible": true,
+     "affordance": [
+      "pick",
+      "drop"
+     ],
+     "state": "free"
+    }
+   },
+   "neighbor": [
+    "corridor_1",
+    "closet_1"
+   ]
+  },
+  "closet_1": {
+   "items": {
+    "clothes": {
+     "accessible": true,
+     "affordance": [
+      "pick",
+      "drop"
+     ],
+     "state": "free"
+    }
+   },
+   "neighbor": [
+    "bathroom",
+    "bedroom_1"
+   ]
+  },
+  "closet_2": {
+   "items": {
+    "fridge_1": {
+     "accessible": true,
+     "affordance": [
+      "open",
+      "close"
+     ],
+     "state": "closed, off"
+    },
+    "fridge_2": {
+     "accessible": true,
+     "affordance": [
+      "open",
+      "close"
+     ],
+     "state": "closed, off"
+    }
+   },
+   "neighbor": [
+    "corridor_2",
+    "kitchen"
+   ]
+  },
+  "corridor_1": {
+   "items": {},
+   "neighbor": [
+    "bedroom_1",
+    "bedroom_2",
+    "bathroom",
+    "living_room"
+   ]
+  },
+  "corridor_2": {
+   "items": {},
+   "neighbor": [
+    "closet_2",
+    "kitchen",
+    "living_room"
+   ]
+  },
+  "bedroom_1": {
+   "items": {
+    "bed_1": {
+     "accessible": false,
+     "affordance": [],
+     "state": "free"
+    }
+   },
+   "neighbor": [
+    "corridor_1",
+    "closet_1"
+   ]
+  },
+  "bedroom_2": {
+   "items": {
+    "bed_2": {
+     "accessible": false,
+     "affordance": [],
+     "state": "free"
+    },
+    "book": {
+     "accessible": true,
+     "affordance": [
+      "pick",
+      "drop"
+     ],
+     "state": "free"
+    }
+   },
+   "neighbor": [
+    "corridor_1"
+   ]
+  },
+  "kitchen": {
+   "items": {
+    "wash_machine": {
+     "accessible": true,
+     "affordance": [
+      "open",
+      "close",
+      "turnon",
+      "turnoff"
+     ],
+     "state": "closed, off"
+    },
+    "microwave": {
+     "accessible": true,
+     "affordance": [
+      "open",
+      "close",
+      "turnon",
+      "turnoff"
+     ],
+     "state": "closed, off"
+    },
+    "oven": {
+     "accessible": true,
+     "affordance": [
+      "turnon",
+      "turnoff"
+     ],
+     "state": "closed, off"
+    },
+    "sink_2": {
+     "accessible": false,
+     "affordance": [],
+     "state": "free"
+    },
+    "fridge_3": {
+     "accessible": true,
+     "affordance": [
+      "open",
+      "close"
+     ],
+     "state": "closed, off"
+    }
+   },
+   "neighbor": [
+    "corridor_2",
+    "closet_2"
+   ]
+  },
+  "living_room": {
+   "items": {
+    "tv": {
+     "accessible": true,
+     "affordance": [
+      "turnon",
+      "turnoff"
+     ],
+     "state": "free"
+    },
+    "couch": {
+     "accessible": false,
+     "affordance": [],
+     "state": "free"
+    }
+   },
+   "neighbor": [
+    "corridor_1",
+    "corridor_2"
+   ]
+  }
+ },
+ "agent": {
+  "position": "living_room",
+  "state": "hand-free"
+ }
+}

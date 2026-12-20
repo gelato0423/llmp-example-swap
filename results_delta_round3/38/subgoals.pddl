@@ -1,0 +1,5 @@
+(:goal (agent_at agent1 loc_9))
+(:goal (agent_has_item agent1 vase_1))
+(:goal (agent_at agent1 loc_11))
+(:goal (receptacle_opened safe_1))
+(:goal (item_in_receptacle vase_1 safe_1))

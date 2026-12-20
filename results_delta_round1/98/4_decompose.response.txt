@@ -1,0 +1,31 @@
+Use `apple_1` for all six sub-goals.
+
+1. Go to the countertop.
+```pddl
+(:goal (agent_at agent1 loc_7))
+```
+
+2. Pick up the apple.
+```pddl
+(:goal (agent_holds agent1 apple_1))
+```
+
+3. Go to the microwave.
+```pddl
+(:goal (agent_at agent1 loc_15))
+```
+
+4. Heat the apple.
+```pddl
+(:goal (item_hot apple_1))
+```
+
+5. Go to the garbage can.
+```pddl
+(:goal (agent_at agent1 loc_14))
+```
+
+6. Put the heated apple in the garbage can.
+```pddl
+(:goal (item_in_receptacle apple_1 garbagecan_1))
+```

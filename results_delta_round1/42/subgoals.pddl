@@ -1,0 +1,6 @@
+(:goal (agent_at agent1 loc_8))
+(:goal (receptacle_opened drawer_5))
+(:goal (agent_holds agent1 watch_1))
+(:goal (agent_at agent1 loc_11))
+(:goal (receptacle_opened safe_1))
+(:goal (item_in_receptacle watch_1 safe_1))

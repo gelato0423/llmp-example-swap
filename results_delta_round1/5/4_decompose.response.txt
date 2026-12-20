@@ -1,0 +1,11 @@
+```pddl
+(:goal (agent_has_item agent1 book_1))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_2))
+```
+
+```pddl
+(:goal (item_toggled desklamp_1))
+```

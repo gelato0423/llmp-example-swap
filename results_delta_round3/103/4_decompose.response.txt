@@ -1,0 +1,29 @@
+1. Go to `cabinet_3`, where `cup_2` is stored.
+```pddl
+(:goal (agent_at agent1 loc_3))
+```
+
+2. Pick up `cup_2`.
+```pddl
+(:goal (agent_has_item agent1 cup_2))
+```
+
+3. Carry `cup_2` to `microwave_1`.
+```pddl
+(:goal (agent_at agent1 loc_15))
+```
+
+4. Heat `cup_2`.
+```pddl
+(:goal (item_hot cup_2))
+```
+
+5. Carry the hot `cup_2` to `cabinet_1`.
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+6. Put `cup_2` in `cabinet_1` without changing its temperature.
+```pddl
+(:goal (item_in_receptacle cup_2 cabinet_1))
+```

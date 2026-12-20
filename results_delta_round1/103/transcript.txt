@@ -1,0 +1,32 @@
+題目 103（pick_heat_then_place_in_recep）：put a hot cup in cabinet
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_3 cabinet_3)
+  2. (pickupobject agent1 loc_3 cup_2 cabinet_3)
+  3. (gotolocation agent1 loc_3 loc_15 microwave_1)
+  4. (heatobject agent1 loc_15 microwave_1 cup_2)
+  5. (gotolocation agent1 loc_15 loc_3 cabinet_3)
+  6. (putobject agent1 loc_3 cup_2 cabinet_3 cuptype cabinettype)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083507_594820'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+
+Your task is to: put a hot cup in cabinet.
+> go to cabinet 3
+You arrive at cabinet 3. On the cabinet 3, you see a cup 2, and a peppershaker 1.
+> take cup 2 from cabinet 3
+You pick up the cup 2 from the cabinet 3.
+> go to microwave 1
+You arrive at microwave 1. The microwave 1 is closed.
+> heat cup 2 with microwave 1
+You heat the cup 2 using the microwave 1.
+> go to cabinet 3
+You arrive at cabinet 3. On the cabinet 3, you see a peppershaker 1.
+> move cup 2 to cabinet 3
+You move the cup 2 to the cabinet 3.
+You won!
+
+總步數：6

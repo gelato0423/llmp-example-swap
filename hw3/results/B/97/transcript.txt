@@ -1,0 +1,8 @@
+題目 97（pick_heat_then_place_in_recep）：heat some apple and put it in fridge
+結果：syntax_error
+錯誤：exit 31: INFO     Planner time: 0.22s
+
+計畫：
+
+
+總步數：0

@@ -1,0 +1,96 @@
+agent1 is at loc_0. The hand of agent1 is empty.
+The room has these receptacles:
+- cabinet_1 (type cabinettype) is at loc_1. It can be opened and is currently closed. It is empty.
+- cabinet_2 (type cabinettype) is at loc_1. It can be opened and is currently closed. It is empty.
+- cabinet_3 (type cabinettype) is at loc_2. It can be opened and is currently closed. It is empty.
+- cabinet_4 (type cabinettype) is at loc_2. It can be opened and is currently closed. It is empty.
+- cabinet_5 (type cabinettype) is at loc_3. It can be opened and is currently closed. It is empty.
+- cabinet_6 (type cabinettype) is at loc_4. It can be opened and is currently closed. It is empty.
+- cabinet_7 (type cabinettype) is at loc_5. It can be opened and is currently closed. It is empty.
+- cabinet_8 (type cabinettype) is at loc_6. It can be opened and is currently closed. It is empty.
+- cabinet_9 (type cabinettype) is at loc_5. It can be opened and is currently closed. It is empty.
+- coffeemachine_1 (type coffeemachinetype) is at loc_7. It is empty.
+- countertop_1 (type countertoptype) is at loc_8. In/on it: butterknife_2, dishsponge_1, knife_1, pan_1, peppershaker_1, potato_2, potato_3, soapbottle_1, spatula_3, window_1, window_3.
+- countertop_2 (type countertoptype) is at loc_9. In/on it: bread_1, bread_2, bread_3, butterknife_3, cup_2, dishsponge_3, fork_3, knife_2, lettuce_1, mug_2, peppershaker_2, plate_1, plate_2, pot_2, tomato_1.
+- drawer_1 (type drawertype) is at loc_10. It can be opened and is currently closed. In/on it: ladle_1, spatula_2.
+- drawer_2 (type drawertype) is at loc_11. It can be opened and is currently closed. It is empty.
+- drawer_3 (type drawertype) is at loc_12. It can be opened and is currently closed. In/on it: butterknife_1.
+- drawer_4 (type drawertype) is at loc_13. It can be opened and is currently closed. In/on it: fork_2.
+- drawer_5 (type drawertype) is at loc_14. It is empty.
+- drawer_6 (type drawertype) is at loc_15. It can be opened and is currently closed. In/on it: fork_1, spatula_1.
+- drawer_7 (type drawertype) is at loc_16. In/on it: dishsponge_2.
+- drawer_8 (type drawertype) is at loc_14. In/on it: cellphone_1.
+- drawer_9 (type drawertype) is at loc_17. It can be opened and is currently closed. In/on it: spoon_1.
+- drawer_10 (type drawertype) is at loc_16. It is empty.
+- drawer_11 (type drawertype) is at loc_18. It can be opened and is currently closed. It is empty.
+- drawer_12 (type drawertype) is at loc_19. It can be opened and is currently closed. It is empty.
+- drawer_13 (type drawertype) is at loc_20. It can be opened and is currently closed. In/on it: saltshaker_1.
+- fridge_1 (type fridgetype) is at loc_21. It can be opened and is currently closed. In/on it: apple_1, bowl_1, cup_3, egg_2.
+- garbagecan_1 (type garbagecantype) is at loc_22. In/on it: egg_1.
+- microwave_1 (type microwavetype) is at loc_23. It can be opened and is currently closed. In/on it: cup_1, potato_1.
+- sinkbasin_1 (type sinkbasintype) is at loc_24. It is empty.
+- stoveburner_1 (type stoveburnertype) is at loc_25. In/on it: pot_1.
+- stoveburner_2 (type stoveburnertype) is at loc_26. In/on it: pot_1.
+- stoveburner_3 (type stoveburnertype) is at loc_26. It is empty.
+- stoveburner_4 (type stoveburnertype) is at loc_27. In/on it: pot_1.
+- stoveburner_5 (type stoveburnertype) is at loc_14. In/on it: kettle_1.
+- stoveburner_6 (type stoveburnertype) is at loc_14. In/on it: kettle_2.
+- toaster_1 (type toastertype) is at loc_28. It is empty.
+The objects have these properties:
+- apple_1 (type appletype): pickupable, cleanable, heatable, coolable
+- bowl_1 (type bowltype): pickupable, cleanable, coolable
+- bread_1 (type breadtype): pickupable, heatable, coolable
+- bread_2 (type breadtype): pickupable, heatable, coolable
+- bread_3 (type breadtype): pickupable, heatable, coolable
+- butterknife_1 (type butterknifetype): pickupable, cleanable
+- butterknife_2 (type butterknifetype): pickupable, cleanable
+- butterknife_3 (type butterknifetype): pickupable, cleanable
+- cellphone_1 (type cellphonetype): pickupable
+- cup_1 (type cuptype): pickupable, cleanable, heatable, coolable
+- cup_2 (type cuptype): pickupable, cleanable, heatable, coolable
+- cup_3 (type cuptype): pickupable, cleanable, heatable, coolable
+- dishsponge_1 (type dishspongetype): pickupable, cleanable
+- dishsponge_2 (type dishspongetype): pickupable, cleanable
+- dishsponge_3 (type dishspongetype): pickupable, cleanable
+- egg_1 (type eggtype): pickupable, cleanable, heatable, coolable
+- egg_2 (type eggtype): pickupable, cleanable, heatable, coolable
+- fork_1 (type forktype): pickupable, cleanable
+- fork_2 (type forktype): pickupable, cleanable
+- fork_3 (type forktype): pickupable, cleanable
+- kettle_1 (type kettletype): pickupable, cleanable
+- kettle_2 (type kettletype): pickupable, cleanable
+- knife_1 (type knifetype): pickupable, cleanable
+- knife_2 (type knifetype): pickupable, cleanable
+- ladle_1 (type ladletype): pickupable, cleanable
+- lettuce_1 (type lettucetype): pickupable, cleanable, coolable
+- mug_2 (type mugtype): pickupable, cleanable, heatable, coolable
+- pan_1 (type pantype): pickupable, cleanable, coolable
+- peppershaker_1 (type peppershakertype): pickupable
+- peppershaker_2 (type peppershakertype): pickupable
+- plate_1 (type platetype): pickupable, cleanable, heatable, coolable
+- plate_2 (type platetype): pickupable, cleanable, heatable, coolable
+- pot_1 (type pottype): pickupable, cleanable, coolable
+- pot_2 (type pottype): pickupable, cleanable, coolable
+- potato_1 (type potatotype): pickupable, cleanable, heatable, coolable
+- potato_2 (type potatotype): pickupable, cleanable, heatable, coolable
+- potato_3 (type potatotype): pickupable, cleanable, heatable, coolable
+- saltshaker_1 (type saltshakertype): pickupable
+- soapbottle_1 (type soapbottletype): pickupable
+- spatula_1 (type spatulatype): pickupable, cleanable
+- spatula_2 (type spatulatype): pickupable, cleanable
+- spatula_3 (type spatulatype): pickupable, cleanable
+- spoon_1 (type spoontype): pickupable, cleanable
+- tomato_1 (type tomatotype): pickupable, cleanable, heatable, coolable
+- window_1 (type windowtype): none
+- window_3 (type windowtype): none
+Each type of receptacle can contain these types of objects:
+- cabinettype: bowltype, cuptype, dishspongetype, kettletype, ladletype, mugtype, pantype, peppershakertype, platetype, pottype, saltshakertype, soapbottletype
+- coffeemachinetype: mugtype
+- countertoptype: appletype, bowltype, breadtype, butterknifetype, cellphonetype, cuptype, dishspongetype, eggtype, forktype, kettletype, knifetype, ladletype, lettucetype, mugtype, pantype, peppershakertype, platetype, potatotype, pottype, saltshakertype, soapbottletype, spatulatype, spoontype, tomatotype
+- drawertype: butterknifetype, cellphonetype, dishspongetype, forktype, knifetype, ladletype, peppershakertype, saltshakertype, soapbottletype, spatulatype, spoontype
+- fridgetype: appletype, bowltype, breadtype, cuptype, eggtype, lettucetype, mugtype, pantype, platetype, potatotype, pottype, tomatotype
+- garbagecantype: appletype, breadtype, dishspongetype, eggtype, lettucetype, potatotype, soapbottletype, tomatotype
+- microwavetype: appletype, bowltype, breadtype, cuptype, eggtype, mugtype, platetype, potatotype, tomatotype
+- sinkbasintype: appletype, bowltype, butterknifetype, cuptype, dishspongetype, eggtype, forktype, kettletype, knifetype, ladletype, lettucetype, mugtype, pantype, platetype, potatotype, pottype, spatulatype, spoontype, tomatotype
+- stoveburnertype: kettletype, pantype, pottype
+Your goal is to: clean some kettle and put it in cabinet.

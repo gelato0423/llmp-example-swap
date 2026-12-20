@@ -1,0 +1,215 @@
+[SYSTEM]
+You are an excellent assistant in pruning items. Given a list of items and a goal description, you can prune the item list by only keeping the relevant items.
+
+[USER]
+
+    Here is an example of a list of items: ['detergent', 'clothes', 'fridge_1', 'fridge_2', 'book', 'wash_machine', 'microwave', 'oven', 'fridge_3', 'tv']
+    
+    Given an example of a goal description: Launder the clothes and bring them to bedroom_1., and the corresponding action knowledge
+    (:action goto
+        :parameters (?a - agent ?r1 - room ?r2 - room)
+        :precondition (and
+            (agent_at ?a ?r1)
+            (neighbor ?r1 ?r2)
+        )
+        :effect (and
+            (not(agent_at ?a ?r1))
+            (agent_at ?a ?r2)
+        )
+    )
+
+    (:action pick
+        :parameters (?a - agent ?i - item ?r - room)
+        :precondition (and
+            (agent_at ?a ?r)
+            (item_at ?i ?r)
+            (item_accessible ?i)
+            (item_pickable ?i)
+            (not(agent_loaded ?a))
+            (not(agent_has_item ?a ?i))
+        )
+        :effect (and
+            (agent_at ?a ?r)
+            (not(item_at ?i ?r))
+            (agent_loaded ?a)
+            (agent_has_item ?a ?i)
+        )
+    )
+
+    (:action drop
+        :parameters (?a - agent ?i - item ?r - room)
+        :precondition (and
+            (agent_at ?a ?r)
+            (not(item_at ?i ?r))
+            (item_accessible ?i)
+            (item_pickable ?i)
+            (agent_loaded ?a)
+            (agent_has_item ?a ?i)
+        )
+        :effect (and
+            (agent_at ?a ?r)
+            (item_at ?i ?r)
+            (not(agent_loaded ?a))
+            (not(agent_has_item ?a ?i))
+        )
+    )
+
+    (:action launder
+        :parameters (?a - agent ?i1 - item ?i2 - item ?i3 - item ?r - room)
+        :precondition (and
+            (agent_at ?a ?r)
+            (item_at ?i1 ?r)
+            (item_at ?i2 ?r)
+            (item_at ?i3 ?r)
+            (item_accessible ?i1)
+            (item_accessible ?i2)
+            (item_accessible ?i3)
+            (item_is_cloth ?i1)
+            (item_is_detergent ?i2)
+            (item_is_wash_machine ?i3)
+            (item_pickable ?i1)
+            (item_pickable ?i2)
+            (item_turnable ?i3)
+            (not(cloth_clean ?i1))
+            (not(agent_loaded ?a))
+            (not(agent_has_item ?a ?i1))
+        )
+        :effect (and
+            (cloth_clean ?i1)
+        )
+    ) 
+    the relevant items for accomplishing the goal are ['clothes', 'detergent', 'wash_machine'].
+    
+    Now given a new list of items: ['apple_1', 'bowl_1', 'bowl_2', 'bread_1', 'butterknife_1', 'cellphone_1', 'cellphone_2', 'cellphone_3', 'creditcard_1', 'creditcard_2', 'cup_1', 'dishsponge_1', 'dishsponge_2', 'egg_1', 'egg_2', 'fork_1', 'fork_2', 'glassbottle_1', 'houseplant_1', 'knife_1', 'lettuce_1', 'lettuce_2', 'lettuce_3', 'mug_1', 'mug_2', 'pan_1', 'papertowelroll_1', 'peppershaker_1', 'peppershaker_2', 'plate_1', 'plate_2', 'pot_1', 'pot_2', 'potato_1', 'potato_2', 'saltshaker_1', 'saltshaker_2', 'soapbottle_1', 'spatula_1', 'spatula_2', 'spoon_1', 'spoon_2', 'spoon_3', 'statue_1', 'statue_2', 'tomato_1', 'vase_1', 'vase_2']
+    and a new goal description: put a cool mug in coffeemachine, and the new action knowledge
+    (:action GotoLocation
+        :parameters (?a - agent ?from ?to - location ?r - receptacle)
+        :precondition (and
+            (agent_at ?a ?from)
+            (receptacle_at ?r ?to)
+            (not (= ?from ?to))
+        )
+        :effect (and
+            (not (agent_at ?a ?from))
+            (agent_at ?a ?to)
+        )
+    )
+
+    (:action OpenObject
+        :parameters (?a - agent ?l - location ?r - receptacle)
+        :precondition (and
+            (agent_at ?a ?l)
+            (receptacle_at ?r ?l)
+            (receptacle_openable ?r)
+            (not (receptacle_opened ?r))
+        )
+        :effect (receptacle_opened ?r)
+    )
+
+    (:action CloseObject
+        :parameters (?a - agent ?l - location ?r - receptacle)
+        :precondition (and
+            (agent_at ?a ?l)
+            (receptacle_at ?r ?l)
+            (receptacle_openable ?r)
+            (receptacle_opened ?r)
+        )
+        :effect (not (receptacle_opened ?r))
+    )
+
+    (:action PickupObject
+        :parameters (?a - agent ?l - location ?i - item ?r - receptacle)
+        :precondition (and
+            (agent_at ?a ?l)
+            (receptacle_at ?r ?l)
+            (item_pickupable ?i)
+            (item_in_receptacle ?i ?r)
+            (not (agent_loaded ?a))
+            (or (not (receptacle_openable ?r))
+                (receptacle_opened ?r))
+        )
+        :effect (and
+            (agent_holds ?a ?i)
+            (agent_loaded ?a)
+            (not (item_in_receptacle ?i ?r))
+        )
+    )
+
+    (:action PutObject
+        :parameters (?a - agent ?l - location ?i - item ?r - receptacle
+                     ?ot - otype ?rt - rtype)
+        :precondition (and
+            (agent_holds ?a ?i)
+            (agent_at ?a ?l)
+            (receptacle_at ?r ?l)
+            (or (not (receptacle_openable ?r))
+                (receptacle_opened ?r))
+            (item_type ?i ?ot)
+            (receptacle_type ?r ?rt)
+            (can_contain ?rt ?ot)
+        )
+        :effect (and
+            (item_in_receptacle ?i ?r)
+            (not (agent_holds ?a ?i))
+            (not (agent_loaded ?a))
+        )
+    )
+
+    (:action CleanObject
+        :parameters (?a - agent ?l - location ?r - receptacle ?i - item)
+        :precondition (and
+            (item_cleanable ?i)
+            (receptacle_type ?r sinkbasintype)
+            (agent_at ?a ?l)
+            (receptacle_at ?r ?l)
+            (agent_holds ?a ?i)
+        )
+        :effect (item_clean ?i)
+    )
+
+    (:action HeatObject
+        :parameters (?a - agent ?l - location ?r - receptacle ?i - item)
+        :precondition (and
+            (item_heatable ?i)
+            (receptacle_type ?r microwavetype)
+            (agent_at ?a ?l)
+            (receptacle_at ?r ?l)
+            (agent_holds ?a ?i)
+        )
+        :effect (and
+            (item_hot ?i)
+            (not (item_cool ?i))
+        )
+    )
+
+    (:action CoolObject
+        :parameters (?a - agent ?l - location ?r - receptacle ?i - item)
+        :precondition (and
+            (item_coolable ?i)
+            (receptacle_type ?r fridgetype)
+            (agent_at ?a ?l)
+            (receptacle_at ?r ?l)
+            (agent_holds ?a ?i)
+        )
+        :effect (and
+            (item_cool ?i)
+            (not (item_hot ?i))
+        )
+    )
+
+    (:action ToggleObject
+        :parameters (?a - agent ?l - location ?i - item ?r - receptacle)
+        :precondition (and
+            (item_toggleable ?i)
+            (item_in_receptacle ?i ?r)
+            (agent_at ?a ?l)
+            (receptacle_at ?r ?l)
+        )
+        :effect (and
+            (when (item_on ?i) (not (item_on ?i)))
+            (when (not (item_on ?i)) (item_on ?i))
+            (item_toggled ?i)
+        )
+    )
+    please provide a list of the relevent items from the new item list for accomplishing the new goal directly without further explanations, and keep the same data structure.
+    

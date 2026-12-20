@@ -1,0 +1,37 @@
+Apply these sub-goals in order, carrying the resulting state forward after each one.
+
+```pddl
+(:goal (agent_at agent1 loc_9))
+```
+
+```pddl
+(:goal (agent_holds agent1 keychain_1))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_11))
+```
+
+```pddl
+(:goal (receptacle_opened safe_1))
+```
+
+```pddl
+(:goal (item_in_receptacle keychain_1 safe_1))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_9))
+```
+
+```pddl
+(:goal (agent_holds agent1 keychain_2))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_11))
+```
+
+```pddl
+(:goal (item_in_receptacle keychain_2 safe_1))
+```

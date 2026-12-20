@@ -1,0 +1,137 @@
+{
+ "status": "success",
+ "plan": [
+  "gotolocation agent1 loc_0 loc_8 drawer_5",
+  "openobject agent1 loc_8 drawer_5",
+  "pickupobject agent1 loc_8 watch_1 drawer_5",
+  "gotolocation agent1 loc_8 loc_11 safe_1",
+  "openobject agent1 loc_11 safe_1",
+  "putobject agent1 loc_11 watch_1 safe_1 watchtype safetype"
+ ],
+ "time": 2.474928379058838,
+ "search_time": 0.0,
+ "nodes": 12,
+ "error": null,
+ "done": 6,
+ "sub": [
+  {
+   "goal": "(:goal (agent_at agent1 loc_8))",
+   "plan": [
+    "gotolocation agent1 loc_0 loc_8 drawer_5"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (receptacle_opened drawer_5))",
+   "plan": [
+    "openobject agent1 loc_8 drawer_5"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_has_item agent1 watch_1))",
+   "plan": [
+    "pickupobject agent1 loc_8 watch_1 drawer_5"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_11))",
+   "plan": [
+    "gotolocation agent1 loc_8 loc_11 safe_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (receptacle_opened safe_1))",
+   "plan": [
+    "openobject agent1 loc_11 safe_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (item_in_receptacle watch_1 safe_1))",
+   "plan": [
+    "putobject agent1 loc_11 watch_1 safe_1 watchtype safetype"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  }
+ ],
+ "planner": "seq-opt-lmcut",
+ "log": [
+  {
+   "cmd": "go to drawer 5",
+   "legal": true,
+   "obs": "You arrive at drawer 5. The drawer 5 is closed."
+  },
+  {
+   "cmd": "open drawer 5",
+   "legal": true,
+   "obs": "You open the drawer 5. The drawer 5 is open. In it, you see a watch 1."
+  },
+  {
+   "cmd": "take watch 1 from drawer 5",
+   "legal": true,
+   "obs": "You pick up the watch 1 from the drawer 5."
+  },
+  {
+   "cmd": "go to safe 1",
+   "legal": true,
+   "obs": "You arrive at safe 1. The safe 1 is closed."
+  },
+  {
+   "cmd": "open safe 1",
+   "legal": true,
+   "obs": "You open the safe 1. The safe 1 is open. In it, you see a vase 2."
+  },
+  {
+   "cmd": "move watch 1 to safe 1",
+   "legal": true,
+   "obs": "You move the watch 1 to the safe 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a armchair 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a dresser 1, a garbagecan 1, a safe 1, a shelf 12, a shelf 11, a shelf 10, a shelf 9, a shelf 8, a shelf 7, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sidetable 1, and a sofa 1.\n\nYour task is to: put some watch on safe.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_and_place_simple-Watch-None-Safe-219/trial_T20190907_074643_810052",
+ "steps": 6,
+ "plan_len": 6,
+ "keep": [
+  "watch_1"
+ ],
+ "items_before": 23,
+ "whole": {
+  "status": "success",
+  "plan": [
+   "gotolocation agent1 loc_0 loc_8 drawer_5",
+   "openobject agent1 loc_8 drawer_5",
+   "pickupobject agent1 loc_8 watch_1 drawer_5",
+   "gotolocation agent1 loc_8 loc_11 safe_1",
+   "openobject agent1 loc_11 safe_1",
+   "putobject agent1 loc_11 watch_1 safe_1 watchtype safetype"
+  ],
+  "plan_len": 6,
+  "time": 0.40567946434020996,
+  "search_time": 0.003997,
+  "nodes": 9,
+  "fail_step": null,
+  "error": null,
+  "planner": "seq-opt-lmcut"
+ },
+ "id": "42",
+ "goal_text": "put some watch on safe",
+ "llm_calls": 4,
+ "llm_time": 80.53948044776917,
+ "usage": {
+  "input_tokens": 47437,
+  "cached_input_tokens": 30418,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3157,
+  "reasoning_output_tokens": 224
+ }
+}

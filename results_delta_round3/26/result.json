@@ -1,0 +1,123 @@
+{
+ "status": "success",
+ "plan": [
+  "gotolocation agent1 loc_0 loc_7 coffeemachine_1",
+  "pickupobject agent1 loc_7 peppershaker_1 countertop_1",
+  "gotolocation agent1 loc_7 loc_10 drawer_1",
+  "openobject agent1 loc_10 drawer_1",
+  "putobject agent1 loc_10 peppershaker_1 drawer_1 peppershakertype drawertype"
+ ],
+ "time": 2.124544620513916,
+ "search_time": 0.0,
+ "nodes": 10,
+ "error": null,
+ "done": 5,
+ "sub": [
+  {
+   "goal": "(:goal (agent_at agent1 loc_7))",
+   "plan": [
+    "gotolocation agent1 loc_0 loc_7 coffeemachine_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_has_item agent1 peppershaker_1))",
+   "plan": [
+    "pickupobject agent1 loc_7 peppershaker_1 countertop_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_10))",
+   "plan": [
+    "gotolocation agent1 loc_7 loc_10 drawer_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (receptacle_opened drawer_1))",
+   "plan": [
+    "openobject agent1 loc_10 drawer_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (item_in_receptacle peppershaker_1 drawer_1))",
+   "plan": [
+    "putobject agent1 loc_10 peppershaker_1 drawer_1 peppershakertype drawertype"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  }
+ ],
+ "planner": "seq-opt-lmcut",
+ "log": [
+  {
+   "cmd": "go to coffeemachine 1",
+   "legal": true,
+   "obs": "You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing."
+  },
+  {
+   "cmd": "take peppershaker 1 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the peppershaker 1 from the countertop 1."
+  },
+  {
+   "cmd": "go to drawer 1",
+   "legal": true,
+   "obs": "You arrive at drawer 1. The drawer 1 is closed."
+  },
+  {
+   "cmd": "open drawer 1",
+   "legal": true,
+   "obs": "You open the drawer 1. The drawer 1 is open. In it, you see a knife 1, and a saltshaker 2."
+  },
+  {
+   "cmd": "move peppershaker 1 to drawer 1",
+   "legal": true,
+   "obs": "You move the peppershaker 1 to the drawer 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a peppershaker in drawer.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_and_place_simple-PepperShaker-None-Drawer-10/trial_T20190918_154326_823501",
+ "steps": 5,
+ "plan_len": 5,
+ "keep": [
+  "peppershaker_1",
+  "peppershaker_2"
+ ],
+ "items_before": 53,
+ "whole": {
+  "status": "success",
+  "plan": [
+   "gotolocation agent1 loc_0 loc_17 shelf_2",
+   "pickupobject agent1 loc_17 peppershaker_2 shelf_2",
+   "gotolocation agent1 loc_17 loc_10 drawer_1",
+   "openobject agent1 loc_10 drawer_1",
+   "putobject agent1 loc_10 peppershaker_2 drawer_1 peppershakertype drawertype"
+  ],
+  "plan_len": 5,
+  "time": 0.944359540939331,
+  "search_time": 0.004015,
+  "nodes": 223,
+  "fail_step": null,
+  "error": null,
+  "planner": "blind"
+ },
+ "id": "26",
+ "goal_text": "put a peppershaker in drawer",
+ "llm_calls": 4,
+ "llm_time": 86.01443457603455,
+ "usage": {
+  "input_tokens": 48355,
+  "cached_input_tokens": 30829,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3455,
+  "reasoning_output_tokens": 406
+ }
+}

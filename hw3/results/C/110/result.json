@@ -1,0 +1,26 @@
+{
+ "plan": [],
+ "time": 0.4035675525665283,
+ "search_time": null,
+ "nodes": 0,
+ "error": "exit 31: INFO     Planner time: 0.24s",
+ "planner": "seq-opt-fdss-1",
+ "status": "syntax_error",
+ "log": [],
+ "intro": "",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_171806_406231",
+ "steps": 0,
+ "plan_len": 0,
+ "id": "110",
+ "goal_text": "heat some mug and put it in coffeemachine",
+ "llm_calls": 1,
+ "llm_time": 105.31160736083984,
+ "usage": {
+  "input_tokens": 13450,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 5091,
+  "reasoning_output_tokens": 65
+ }
+}

@@ -1,0 +1,5 @@
+(:goal (agent_at agent1 loc_3))
+(:goal (holds agent1 bowl_1))
+(:goal (agent_at agent1 loc_2))
+(:goal (toggled desklamp_1))
+(:goal (examining_with_lamp agent1 bowl_1 desklamp_1))

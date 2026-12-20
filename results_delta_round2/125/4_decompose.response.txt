@@ -1,0 +1,44 @@
+1. Go to `cabinet_4`, where `peppershaker_1` is.
+```pddl
+(:goal (agent_at agent1 loc_4))
+```
+
+2. Pick up `peppershaker_1`.
+```pddl
+(:goal (agent_has_item agent1 peppershaker_1))
+```
+
+3. Go to `drawer_1`.
+```pddl
+(:goal (agent_at agent1 loc_10))
+```
+
+4. Open `drawer_1`.
+```pddl
+(:goal (receptacle_opened drawer_1))
+```
+
+5. Put `peppershaker_1` in `drawer_1`.
+```pddl
+(:goal (item_in_receptacle peppershaker_1 drawer_1))
+```
+
+6. Go to `cabinet_1`, where `peppershaker_2` is.
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+7. Pick up `peppershaker_2`.
+```pddl
+(:goal (agent_has_item agent1 peppershaker_2))
+```
+
+8. Return to `drawer_1`.
+```pddl
+(:goal (agent_at agent1 loc_10))
+```
+
+9. Put `peppershaker_2` in `drawer_1`, leaving `peppershaker_1` there.
+```pddl
+(:goal (item_in_receptacle peppershaker_2 drawer_1))
+```

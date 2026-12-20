@@ -1,0 +1,6 @@
+(:goal (agent_at agent1 loc_3))
+(:goal (agent_has_item agent1 alarmclock_1))
+(:goal (item_in_receptacle desklamp_1 desk_1))
+(:goal (receptacle_at desk_1 loc_2))
+(:goal (agent_at agent1 loc_2))
+(:goal (toggled desklamp_1))

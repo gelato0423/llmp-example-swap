@@ -1,0 +1,6 @@
+(:goal (agent_at agent1 loc_8))
+(:goal (agent_holds agent1 knife_1))
+(:goal (agent_at agent1 loc_19))
+(:goal (item_clean knife_1))
+(:goal (agent_at agent1 loc_7))
+(:goal (item_in_receptacle knife_1 countertop_1))

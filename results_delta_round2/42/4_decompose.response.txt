@@ -1,0 +1,29 @@
+1. Go to the drawer.
+```
+(:goal (agent_at agent1 loc_8))
+```
+
+2. Open the drawer.
+```
+(:goal (receptacle_opened drawer_5))
+```
+
+3. Pick up the watch.
+```
+(:goal (agent_holds agent1 watch_1))
+```
+
+4. Go to the safe.
+```
+(:goal (agent_at agent1 loc_11))
+```
+
+5. Open the safe.
+```
+(:goal (receptacle_opened safe_1))
+```
+
+6. Put the watch on the safe.
+```
+(:goal (item_in_receptacle watch_1 safe_1))
+```

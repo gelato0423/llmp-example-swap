@@ -1,0 +1,150 @@
+[SYSTEM]
+You are an excellent PDDL problem file generator. Given a scene graph representation of an environment, a PDDL domain file and a goal description, you can generate a PDDL problem file.
+
+[USER]
+
+    Here is an example of a scene graph in the form of a nested dictionary in Python:
+    ```
+{'name': 'kemblesville', 'rooms': {'bathroom': {'items': {'detergent': {'accessible': True, 'affordance': ['pick', 'drop'], 'state': 'free'}}, 'neighbor': ['corridor_1', 'closet_1']}, 'closet_1': {'items': {'clothes': {'accessible': True, 'affordance': ['pick', 'drop'], 'state': 'free'}}, 'neighbor': ['bathroom', 'bedroom_1']}, 'closet_2': {'items': {}, 'neighbor': ['corridor_2', 'kitchen']}, 'corridor_1': {'items': {}, 'neighbor': ['bedroom_1', 'bedroom_2', 'bathroom', 'living_room']}, 'corridor_2': {'items': {}, 'neighbor': ['closet_2', 'kitchen', 'living_room']}, 'bedroom_1': {'items': {}, 'neighbor': ['corridor_1', 'closet_1']}, 'bedroom_2': {'items': {}, 'neighbor': ['corridor_1']}, 'kitchen': {'items': {'wash_machine': {'accessible': True, 'affordance': ['open', 'close', 'turnon', 'turnoff'], 'state': 'closed, off'}}, 'neighbor': ['corridor_2', 'closet_2']}, 'living_room': {'items': {}, 'neighbor': ['corridor_1', 'corridor_2']}}, 'agent': {'position': 'living_room', 'state': 'hand-free'}}
+```
+
+    The top level keys are the name of the scene, the rooms, the agents, and possibly the humans.
+    Each room contains a dictionary of 'items' inside the rooms, and a list of 'neighbor' (connected) rooms. The 'neighbor' relation is bidirectional, i.e. if kitchen is neighbor of corridor, then corridor is also neighbor of kitchen.
+    Each item has three attributes, 'accessible' means if the item can be accessed or not, 'affordance' indicates the affordable actions of this item, 'state' infers whether the item is free, or occupied, e.g. being picked by an agent.
+    Each agent has two attributes, the current position and the state.
+
+    Given a goal description e.g., Launder the clothes and bring them to bedroom_1., and using the pre-defined object types, predicated in the PDDL domain example named laundry:
+    ```
+    (:types
+        agent room item
+    )
+    (:predicates
+        (neighbor ?r1 - room ?r2 - room)
+        (agent_at ?a - agent ?r - room)
+        (item_at ?i - item ?r - room)
+        (item_pickable ?i - item)
+        (item_turnable ?i - item)
+        (item_accessible ?i - item)
+        (agent_loaded ?a - agent)
+        (agent_has_item ?a - agent ?i - item)
+        (item_is_cloth ?i - item)
+        (item_is_detergent ?i - item)
+        (item_is_wash_machine ?i - item)
+        (cloth_clean ?i - item)
+    )
+```
+    A corresponding PDDL problem file can be formulated as follows:
+    ```
+(define (problem kemblesville)
+    (:domain laundry)
+
+    ; Begin objects
+    (:objects
+        robot - agent
+        bathroom closet_1 closet_2 corridor_1 corridor_2 bedroom_1 bedroom_2 living_room kitchen - room
+        detergent clothes wash_machine - item
+    )
+    ; End objects
+
+    ; Begin init
+    (:init
+        ; Connections
+        (neighbor bathroom corridor_1)
+        (neighbor bathroom closet_1)
+        (neighbor closet_1 bathroom)
+        (neighbor closet_1 bedroom_1)
+        (neighbor closet_2 corridor_2)
+        (neighbor closet_2 kitchen)
+        (neighbor corridor_1 bedroom_1)
+        (neighbor corridor_1 bedroom_2)
+        (neighbor corridor_1 bathroom)
+        (neighbor corridor_1 living_room)
+        (neighbor corridor_2 closet_2)
+        (neighbor corridor_2 kitchen)
+        (neighbor corridor_2 living_room)
+        (neighbor bedroom_1 corridor_1)
+        (neighbor bedroom_1 closet_1)
+        (neighbor bedroom_2 corridor_1)
+        (neighbor living_room corridor_1)
+        (neighbor living_room corridor_2)
+        (neighbor kitchen corridor_2)
+        (neighbor kitchen closet_2)
+
+        ; Positions
+        (agent_at robot living_room)
+        (item_at detergent bathroom)
+        (item_at clothes closet_1)
+        (item_at wash_machine kitchen)
+
+        ; Attributes
+        (item_is_cloth clothes)
+        (item_is_detergent detergent)
+        (item_is_wash_machine wash_machine)
+        (item_pickable clothes)
+        (item_accessible clothes)
+        (item_turnable wash_machine)
+        (item_accessible wash_machine)
+        (item_pickable detergent)
+        (item_accessible detergent)
+        (not(cloth_clean clothes))
+    )
+    ; End init
+
+    ; Begin goal
+    (:goal
+        (and
+            (cloth_clean clothes)
+            (item_at clothes bedroom_1)
+        )
+    )
+    ; End goal
+)
+```
+    The first line defines the name of the problem, usually the scene graph's name.
+    The second line refers to the domain it based on.
+    The "(:objects )" section lists all the items included in the scene graph with corresponding object types. Remember to distinguish the additional object types from the other items.
+    The "(:init )" section lists the connections (neighbors) of the rooms in the scene graph, the positions of the items and the agent, and the attributes of all listed items (e.g. accessible, pickable, turnable etc.).
+    The ; Connections part lists the neighbor rooms of all rooms in the scene graph. Note that the connection of each two neighbor rooms always exists as a pair, e.g. if there is a "(neighbor corridor kitchen)", there should always exist a "(neighbor kitchen corridor)".
+    The ; Positions part lists the positions of all items and the agent in the scene graph. 
+    The ; Attributes part lists the attributes of all items in the scene graph.
+    The "(:goal )" section defines the goal using the goal description given above.
+
+    Now given a new scene graph: 
+```
+{'name': 'scene_103', 'receptacles': {'cabinet_1': {'type': 'cabinettype', 'location': 'loc_1', 'openable': False, 'state': None, 'items': {}}, 'cabinet_2': {'type': 'cabinettype', 'location': 'loc_2', 'openable': True, 'state': 'closed', 'items': {'cup_1': {'type': 'cuptype', 'attributes': ['pickupable', 'cleanable', 'heatable', 'coolable']}}}, 'cabinet_3': {'type': 'cabinettype', 'location': 'loc_3', 'openable': False, 'state': None, 'items': {'cup_2': {'type': 'cuptype', 'attributes': ['pickupable', 'cleanable', 'heatable', 'coolable']}}}, 'cabinet_4': {'type': 'cabinettype', 'location': 'loc_4', 'openable': False, 'state': None, 'items': {}}, 'cabinet_5': {'type': 'cabinettype', 'location': 'loc_5', 'openable': True, 'state': 'closed', 'items': {}}, 'cabinet_6': {'type': 'cabinettype', 'location': 'loc_6', 'openable': True, 'state': 'closed', 'items': {}}, 'coffeemachine_1': {'type': 'coffeemachinetype', 'location': 'loc_7', 'openable': False, 'state': None, 'items': {}}, 'countertop_1': {'type': 'countertoptype', 'location': 'loc_7', 'openable': False, 'state': None, 'items': {}}, 'countertop_2': {'type': 'countertoptype', 'location': 'loc_8', 'openable': False, 'state': None, 'items': {}}, 'countertop_3': {'type': 'countertoptype', 'location': 'loc_9', 'openable': False, 'state': None, 'items': {}}, 'drawer_1': {'type': 'drawertype', 'location': 'loc_10', 'openable': True, 'state': 'closed', 'items': {}}, 'drawer_2': {'type': 'drawertype', 'location': 'loc_11', 'openable': True, 'state': 'closed', 'items': {}}, 'drawer_3': {'type': 'drawertype', 'location': 'loc_12', 'openable': True, 'state': 'closed', 'items': {}}, 'fridge_1': {'type': 'fridgetype', 'location': 'loc_13', 'openable': True, 'state': 'closed', 'items': {'cup_3': {'type': 'cuptype', 'attributes': ['pickupable', 'cleanable', 'heatable', 'coolable']}}}, 'garbagecan_1': {'type': 'garbagecantype', 'location': 'loc_14', 'openable': False, 'state': None, 'items': {}}, 'microwave_1': {'type': 'microwavetype', 'location': 'loc_15', 'openable': True, 'state': 'closed', 'items': {}}, 'shelf_1': {'type': 'shelftype', 'location': 'loc_16', 'openable': False, 'state': None, 'items': {}}, 'shelf_2': {'type': 'shelftype', 'location': 'loc_17', 'openable': False, 'state': None, 'items': {}}, 'shelf_3': {'type': 'shelftype', 'location': 'loc_18', 'openable': False, 'state': None, 'items': {}}, 'sinkbasin_1': {'type': 'sinkbasintype', 'location': 'loc_19', 'openable': False, 'state': None, 'items': {}}, 'stoveburner_1': {'type': 'stoveburnertype', 'location': 'loc_20', 'openable': False, 'state': None, 'items': {}}, 'stoveburner_2': {'type': 'stoveburnertype', 'location': 'loc_21', 'openable': False, 'state': None, 'items': {}}, 'stoveburner_3': {'type': 'stoveburnertype', 'location': 'loc_20', 'openable': False, 'state': None, 'items': {}}, 'stoveburner_4': {'type': 'stoveburnertype', 'location': 'loc_21', 'openable': False, 'state': None, 'items': {}}, 'toaster_1': {'type': 'toastertype', 'location': 'loc_22', 'openable': False, 'state': None, 'items': {}}}, 'can_contain': {'cabinettype': ['cuptype'], 'coffeemachinetype': [], 'countertoptype': ['cuptype'], 'drawertype': [], 'fridgetype': ['cuptype'], 'garbagecantype': [], 'microwavetype': ['cuptype'], 'shelftype': ['cuptype'], 'sinkbasintype': ['cuptype'], 'stoveburnertype': []}, 'agent': {'name': 'agent1', 'position': 'loc_0', 'state': 'hand-free'}}
+```
+    The top level keys are the name of the scene, the receptacles, 'can_contain', and the agent.
+    Each receptacle has a 'type' (rtype), a 'location', 'openable' means if the receptacle can be opened and closed, 'state' infers whether it is open or closed, and a dictionary of 'items' in/on the receptacle.
+    Each item has a 'type' (otype) and 'attributes'. 'can_contain' lists which item types (otype) a receptacle type (rtype) can contain.
+    and a new goal description: put a hot cup in cabinet
+    and using the object types, predicates from the new PDDL domain file named alfworld:
+    ```
+    (:types
+        agent location item receptacle rtype otype
+    )
+    (:predicates
+        (agent_at ?a - agent ?l - location)
+        (receptacle_at ?r - receptacle ?l - location)
+        (item_in_receptacle ?i - item ?r - receptacle)
+        (receptacle_openable ?r - receptacle)
+        (receptacle_opened ?r - receptacle)
+        (item_pickupable ?i - item)
+        (agent_loaded ?a - agent)
+        (agent_has_item ?a - agent ?i - item)
+        (item_type ?i - item ?ot - otype)
+        (receptacle_type ?r - receptacle ?rt - rtype)
+        (can_contain ?rt - rtype ?ot - otype)
+        (item_cleanable ?i - item)
+        (item_heatable ?i - item)
+        (item_coolable ?i - item)
+        (item_clean ?i - item)
+        (item_hot ?i - item)
+        (item_cool ?i - item)
+        (item_toggleable ?i - item)
+        (item_on ?i - item)
+        (item_toggled ?i - item)
+    )
+```
+    Please provide a new problem file in PDDL with respect to the new scene graph and goal specification directly without further explanations. Please also keep the comments such as "; Begin goal", "; End goal" etc. in the problem file.
+    The goal should only consist of the previously defined predicates without any further keyword which not appear in the examples such as "forall" etc.
+    

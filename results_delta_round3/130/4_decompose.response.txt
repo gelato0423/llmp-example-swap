@@ -1,0 +1,46 @@
+Use `cabinet_1` for both soap bars and complete the sub-goals in order.
+
+1. Go to the countertop.
+   ```pddl
+   (:goal (agent_at agent1 loc_5))
+   ```
+
+2. Pick up the first soap bar.
+   ```pddl
+   (:goal (agent_holds agent1 soapbar_1))
+   ```
+
+3. Carry the first soap bar to the cabinet.
+   ```pddl
+   (:goal (agent_at agent1 loc_1))
+   ```
+
+4. Open the cabinet.
+   ```pddl
+   (:goal (receptacle_opened cabinet_1))
+   ```
+
+5. Put the first soap bar in the cabinet.
+   ```pddl
+   (:goal (item_in_receptacle soapbar_1 cabinet_1))
+   ```
+
+6. Return to the countertop.
+   ```pddl
+   (:goal (agent_at agent1 loc_5))
+   ```
+
+7. Pick up the second soap bar.
+   ```pddl
+   (:goal (agent_holds agent1 soapbar_2))
+   ```
+
+8. Carry the second soap bar to the cabinet.
+   ```pddl
+   (:goal (agent_at agent1 loc_1))
+   ```
+
+9. Put the second soap bar in the same cabinet.
+   ```pddl
+   (:goal (item_in_receptacle soapbar_2 cabinet_1))
+   ```

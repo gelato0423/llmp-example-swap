@@ -1,0 +1,13 @@
+task_type,example_set,n,own_success,quantified,mismatch,final_success,gained,lost,p_mcnemar
+clean,original,31,3,28,0,31,0,0,1
+clean,A,31,26,5,0,31,23,0,2.4e-07
+clean,B,31,31,0,0,31,28,0,7.5e-09
+clean,C,31,31,0,0,31,28,0,7.5e-09
+cool,original,21,21,0,0,21,0,0,1
+cool,A,21,3,18,0,21,0,18,7.6e-06
+cool,B,21,4,17,0,21,0,17,1.5e-05
+cool,C,21,3,18,0,21,0,18,7.6e-06
+heat,original,23,22,1,0,23,0,0,1
+heat,A,23,5,18,0,23,0,17,1.5e-05
+heat,B,23,6,17,0,22,0,16,3.1e-05
+heat,C,23,5,18,0,22,0,17,1.5e-05

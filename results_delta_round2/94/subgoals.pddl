@@ -1,0 +1,7 @@
+(:goal (agent_at agent1 loc_7))
+(:goal (agent_has_item agent1 tomato_1))
+(:goal (agent_at agent1 loc_13))
+(:goal (item_cool tomato_1))
+(:goal (agent_at agent1 loc_15))
+(:goal (receptacle_opened microwave_1))
+(:goal (item_in_receptacle tomato_1 microwave_1))

@@ -1,0 +1,38 @@
+題目 133（pick_two_obj_and_place）：put two soapbar in garbagecan
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_11 toilet_1)
+  2. (pickupobject agent1 loc_11 soapbar_1 toilet_1)
+  3. (gotolocation agent1 loc_11 loc_6 garbagecan_1)
+  4. (putobject agent1 loc_6 soapbar_1 garbagecan_1 soapbartype garbagecantype)
+  5. (gotolocation agent1 loc_6 loc_11 toilet_1)
+  6. (pickupobject agent1 loc_11 soapbar_2 toilet_1)
+  7. (gotolocation agent1 loc_11 loc_6 garbagecan_1)
+  8. (putobject agent1 loc_6 soapbar_2 garbagecan_1 soapbartype garbagecantype)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064309_357168'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.
+
+Your task is to: put two soapbar in garbagecan.
+> go to toilet 1
+You arrive at toilet 1. On the toilet 1, you see a soapbar 2, and a soapbar 1.
+> take soapbar 1 from toilet 1
+You pick up the soapbar 1 from the toilet 1.
+> go to garbagecan 1
+You arrive at garbagecan 1. On the garbagecan 1, you see nothing.
+> move soapbar 1 to garbagecan 1
+You move the soapbar 1 to the garbagecan 1.
+> go to toilet 1
+You arrive at toilet 1. On the toilet 1, you see a soapbar 2.
+> take soapbar 2 from toilet 1
+You pick up the soapbar 2 from the toilet 1.
+> go to garbagecan 1
+You arrive at garbagecan 1. On the garbagecan 1, you see a soapbar 1.
+> move soapbar 2 to garbagecan 1
+You move the soapbar 2 to the garbagecan 1.
+You won!
+
+總步數：8

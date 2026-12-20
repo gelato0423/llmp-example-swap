@@ -1,0 +1,24 @@
+1. Confirm `desk_1` is at `loc_2`.
+```
+(:goal (receptacle_at desk_1 loc_2))
+```
+
+2. Confirm `desklamp_1` is on `desk_1`.
+```
+(:goal (item_in_receptacle desklamp_1 desk_1))
+```
+
+3. Move `agent1` to `loc_2`.
+```
+(:goal (agent_at agent1 loc_2))
+```
+
+4. Pick up `pencil_3`.
+```
+(:goal (agent_has_item agent1 pencil_3))
+```
+
+5. Toggle `desklamp_1` while holding the pencil.
+```
+(:goal (item_toggled desklamp_1))
+```

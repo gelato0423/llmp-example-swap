@@ -1,0 +1,11 @@
+[1/7] 111 pick_heat_then_place_in_recep own=success final=success
+[2/7] 112 pick_heat_then_place_in_recep own=success final=success
+[3/7] 114 pick_heat_then_place_in_recep own=success final=success
+[4/7] 113 pick_heat_then_place_in_recep own=success final=success
+[5/7] 115 pick_heat_then_place_in_recep own=success final=success
+[6/7] 116 pick_heat_then_place_in_recep own=success final=success
+[7/7] 117 pick_heat_then_place_in_recep own=success final=success
+
+llmp  指令=template  gpt-6.2-sol（medium）  seq-opt-fdss-1 200s（不支援時改用 blind）
+pick_heat_then_place_in_recep        7/7   success=7   只用自己的規劃器 7/7
+全部                                   7/7   success=7   只用自己的規劃器 7/7

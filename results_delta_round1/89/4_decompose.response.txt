@@ -1,0 +1,36 @@
+Use `potato_1` throughout; the goal requires only one potato.
+
+1. Go to the countertop holding `potato_1`.
+```pddl
+(:goal (agent_at agent1 loc_7))
+```
+
+2. Pick up `potato_1`.
+```pddl
+(:goal (agent_holds agent1 potato_1))
+```
+
+3. Go to the fridge.
+```pddl
+(:goal (agent_at agent1 loc_13))
+```
+
+4. Cool `potato_1` while holding it.
+```pddl
+(:goal (item_cool potato_1))
+```
+
+5. Go to the microwave.
+```pddl
+(:goal (agent_at agent1 loc_15))
+```
+
+6. Open the microwave.
+```pddl
+(:goal (receptacle_opened microwave_1))
+```
+
+7. Put the cooled `potato_1` in the microwave.
+```pddl
+(:goal (item_in potato_1 microwave_1))
+```

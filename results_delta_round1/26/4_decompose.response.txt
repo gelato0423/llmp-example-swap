@@ -1,0 +1,24 @@
+1. Go to the countertop.
+```pddl
+(:goal (agent_at agent1 loc_7))
+```
+
+2. Pick up the peppershaker.
+```pddl
+(:goal (agent_holds agent1 peppershaker_1))
+```
+
+3. Carry the peppershaker to the drawer.
+```pddl
+(:goal (agent_at agent1 loc_10))
+```
+
+4. Open the drawer.
+```pddl
+(:goal (opened drawer_1))
+```
+
+5. Put the peppershaker in the drawer.
+```pddl
+(:goal (item_in peppershaker_1 drawer_1))
+```

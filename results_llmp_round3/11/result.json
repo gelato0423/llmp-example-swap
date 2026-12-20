@@ -1,0 +1,52 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_3 desk_2",
+  "pickupobject agent1 loc_3 cd_3 desk_2",
+  "gotolocation agent1 loc_3 loc_14 shelf_3",
+  "toggleobject agent1 loc_14 desklamp_1 shelf_3"
+ ],
+ "time": 1.1852426528930664,
+ "search_time": 0.004001,
+ "nodes": 238,
+ "error": null,
+ "planner": "blind",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to desk 2",
+   "legal": true,
+   "obs": "You arrive at desk 2. On the desk 2, you see a bowl 1, a cd 3, and a mug 1."
+  },
+  {
+   "cmd": "take cd 3 from desk 2",
+   "legal": true,
+   "obs": "You pick up the cd 3 from the desk 2."
+  },
+  {
+   "cmd": "go to shelf 3",
+   "legal": true,
+   "obs": "You arrive at shelf 3. On the shelf 3, you see a desklamp 1."
+  },
+  {
+   "cmd": "use desklamp 1",
+   "legal": true,
+   "obs": "You turn on the desklamp 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\n\nYour task is to: examine the cd with the desklamp.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/look_at_obj_in_light-CD-None-DeskLamp-308/trial_T20190908_141958_463362",
+ "steps": 4,
+ "plan_len": 4,
+ "id": "11",
+ "goal_text": "examine the cd with the desklamp",
+ "llm_calls": 1,
+ "llm_time": 51.19591450691223,
+ "usage": {
+  "input_tokens": 9548,
+  "cached_input_tokens": 3200,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2327,
+  "reasoning_output_tokens": 400
+ }
+}

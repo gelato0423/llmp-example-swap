@@ -1,0 +1,35 @@
+```pddl
+(:goal (agent_at agent1 loc_5))
+```
+
+```pddl
+(:goal (agent_holds agent1 soapbar_1))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+```pddl
+(:goal (receptacle_opened cabinet_1))
+```
+
+```pddl
+(:goal (item_in_receptacle soapbar_1 cabinet_1))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_5))
+```
+
+```pddl
+(:goal (agent_holds agent1 soapbar_2))
+```
+
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+```pddl
+(:goal (item_in_receptacle soapbar_2 cabinet_1))
+```

@@ -1,0 +1,6 @@
+(:goal (agent_at agent1 loc_3))
+(:goal (agent_has_item agent1 cup_2))
+(:goal (agent_at agent1 loc_15))
+(:goal (item_hot cup_2))
+(:goal (agent_at agent1 loc_1))
+(:goal (item_in_receptacle cup_2 cabinet_1))

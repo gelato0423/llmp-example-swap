@@ -1,0 +1,67 @@
+agent1 is at loc_0. The hand of agent1 is empty.
+The room has these receptacles:
+- bed_1 (type bedtype) is at loc_1. In/on it: book_1, cellphone_1, cellphone_2, cellphone_3, laptop_1, pillow_1.
+- desk_1 (type desktype) is at loc_2. In/on it: alarmclock_1, bowl_1, cd_1, cd_2, mug_1, mug_2, pencil_1.
+- drawer_1 (type drawertype) is at loc_3. It can be opened and is currently closed. It is empty.
+- drawer_2 (type drawertype) is at loc_4. It can be opened and is currently closed. It is empty.
+- drawer_3 (type drawertype) is at loc_5. In/on it: creditcard_1.
+- drawer_4 (type drawertype) is at loc_6. In/on it: tissuebox_2.
+- drawer_5 (type drawertype) is at loc_7. It can be opened and is currently closed. In/on it: tissuebox_1.
+- drawer_6 (type drawertype) is at loc_7. It can be opened and is currently closed. It is empty.
+- drawer_7 (type drawertype) is at loc_8. It can be opened and is currently closed. It is empty.
+- drawer_8 (type drawertype) is at loc_9. It can be opened and is currently closed. It is empty.
+- drawer_9 (type drawertype) is at loc_9. It can be opened and is currently closed. It is empty.
+- drawer_10 (type drawertype) is at loc_10. It is empty.
+- drawer_11 (type drawertype) is at loc_11. It is empty.
+- drawer_12 (type drawertype) is at loc_12. In/on it: cd_3.
+- drawer_13 (type drawertype) is at loc_13. In/on it: tissuebox_3.
+- drawer_14 (type drawertype) is at loc_12. It is empty.
+- drawer_15 (type drawertype) is at loc_13. It is empty.
+- drawer_16 (type drawertype) is at loc_12. In/on it: keychain_2.
+- drawer_17 (type drawertype) is at loc_13. In/on it: creditcard_3.
+- dresser_1 (type dressertype) is at loc_14. In/on it: alarmclock_2, desklamp_1, keychain_1, keychain_3, watch_1.
+- garbagecan_1 (type garbagecantype) is at loc_15. It is empty.
+- shelf_1 (type shelftype) is at loc_16. It is empty.
+- shelf_2 (type shelftype) is at loc_16. In/on it: pen_1.
+- shelf_3 (type shelftype) is at loc_17. It is empty.
+- shelf_4 (type shelftype) is at loc_18. It is empty.
+- shelf_5 (type shelftype) is at loc_19. In/on it: creditcard_2, statue_1.
+- shelf_6 (type shelftype) is at loc_20. In/on it: pencil_2.
+The objects have these properties:
+- alarmclock_1 (type alarmclocktype): pickupable
+- alarmclock_2 (type alarmclocktype): pickupable
+- book_1 (type booktype): pickupable
+- bowl_1 (type bowltype): pickupable, cleanable, coolable
+- cd_1 (type cdtype): pickupable
+- cd_2 (type cdtype): pickupable
+- cd_3 (type cdtype): pickupable
+- cellphone_1 (type cellphonetype): pickupable
+- cellphone_2 (type cellphonetype): pickupable
+- cellphone_3 (type cellphonetype): pickupable
+- creditcard_1 (type creditcardtype): pickupable
+- creditcard_2 (type creditcardtype): pickupable
+- creditcard_3 (type creditcardtype): pickupable
+- desklamp_1 (type desklamptype): toggleable
+- keychain_1 (type keychaintype): pickupable
+- keychain_2 (type keychaintype): pickupable
+- keychain_3 (type keychaintype): pickupable
+- laptop_1 (type laptoptype): pickupable
+- mug_1 (type mugtype): pickupable, cleanable, heatable, coolable
+- mug_2 (type mugtype): pickupable, cleanable, heatable, coolable
+- pen_1 (type pentype): pickupable
+- pencil_1 (type penciltype): pickupable
+- pencil_2 (type penciltype): pickupable
+- pillow_1 (type pillowtype): pickupable
+- statue_1 (type statuetype): pickupable
+- tissuebox_1 (type tissueboxtype): pickupable
+- tissuebox_2 (type tissueboxtype): pickupable
+- tissuebox_3 (type tissueboxtype): pickupable
+- watch_1 (type watchtype): pickupable
+Each type of receptacle can contain these types of objects:
+- bedtype: booktype, cellphonetype, laptoptype, pillowtype
+- desktype: alarmclocktype, booktype, bowltype, cdtype, cellphonetype, creditcardtype, keychaintype, laptoptype, mugtype, penciltype, pentype, statuetype, tissueboxtype, watchtype
+- drawertype: booktype, cdtype, cellphonetype, creditcardtype, keychaintype, penciltype, pentype, tissueboxtype, watchtype
+- dressertype: alarmclocktype, booktype, bowltype, cdtype, cellphonetype, creditcardtype, keychaintype, laptoptype, mugtype, penciltype, pentype, statuetype, tissueboxtype, watchtype
+- garbagecantype: cdtype, penciltype, pentype, tissueboxtype
+- shelftype: alarmclocktype, booktype, bowltype, cdtype, cellphonetype, creditcardtype, keychaintype, mugtype, penciltype, pentype, statuetype, tissueboxtype, watchtype
+Your goal is to: look at alarmclock under the desklamp.

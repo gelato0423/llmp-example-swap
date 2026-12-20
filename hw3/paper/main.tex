@@ -1,0 +1,175 @@
+\documentclass{article}
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[numbers]{natbib}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\input{generated/numbers}
+
+\title{How the In-Context Example Shapes Planner-Compatible PDDL Goals in LLM+P}
+\author{Yung-Han Kuo \\
+  Department of Computer Science and Information Engineering \\
+  National Central University \\
+  Taoyuan, Taiwan \\
+  \texttt{angela930423@gmail.com}}
+\date{December 2026}
+\renewcommand{\shorttitle}{In-Context Examples and Planner-Compatible Goals}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+LLM+P asks a large language model (LLM) to translate a task into a PDDL problem and leaves the search to a classical planner. We study a failure in which the translation is adequate but the planner still rejects it. We collected \NAnswers{} baseline answers for \NTasks{} household tasks from ALFWorld. Every goal that named concrete objects was solved (\NGround{} of \NGround), and every goal that used \texttt{exists} or \texttt{or} was rejected, because the planner configuration of LLM+P does not support the axioms such goals require (\NQuant{} of \NQuant). We hypothesise that the single in-context example influences this choice, depending on whether its scene contains several candidate objects and destinations and its goal commits to one of them. Adding one candidate object and one candidate destination to the example for cleaning tasks raises success with the original planner from \CleanOriginal{} to \CleanA. Removing the extra candidates from the examples for cooling and heating tasks lowers it from \CoolOriginal{} to \CoolA{} and from \HeatOriginal{} to \HeatA. Examples from other rooms shift success in the same directions. With an axiom-capable search as a fallback, \SwapFinal{} of \SwapTotal{} runs succeed, so nearly all failures arise from planner compatibility rather than from an unusable translation. For the model and environment tested, examples should show how the ambiguity expected at test time is to be resolved, and planner incompatibility should be reported separately from translation errors.
+\end{abstract}
+
+\section{Introduction}
+Combining LLMs with classical planners divides labour sensibly: the LLM turns language into a formal problem, and the planner searches that problem symbolically. LLM+P~\citep{liu2023llmp} realises this with a human-written domain, one in-context example, and the Fast Downward planner~\citep{helmert2006fast}. A failed run may therefore be interpreted as evidence that the LLM misunderstood the task.
+
+This paper examines failures for which that interpretation is wrong. Consider the instruction ``clean some bowl and put it in cabinet'' in a kitchen with several cabinets. Once a bowl has been chosen, an LLM may write either goal below.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Object-specific & \texttt{(and (isClean bowl\_1) (inReceptacle bowl\_1 cabinet\_1))}\\
+Underspecified & \texttt{(and (isClean bowl\_1) (exists (?c - receptacle)}\\
+ & \texttt{\ \ (and (receptacleType ?c cabinettype) (inReceptacle bowl\_1 ?c))))}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Provided that a suitable cabinet exists, both describe an acceptable outcome. When no particular cabinet is specified, the second represents the instruction more directly. Yet the planner configuration used by LLM+P solves the first and rejects the second. We ask: \emph{does the in-context example influence which form the LLM writes, and thereby whether the resulting problem is compatible with the planner?}
+
+Throughout, a goal is \emph{object-specific} if it refers to objects and destinations only by name, and \emph{underspecified} if it contains \texttt{exists} or \texttt{or}. This classification is syntactic and was applied automatically to all answers.
+
+We make three contributions. (1)~We show that, in our baseline data, goal form perfectly separates the answers the planner solves from those it rejects. (2)~We intervene on the example and shift success in both directions, as predicted by a simple hypothesis about the number of candidates. (3)~We compare three remedies that need no further LLM calls.
+
+\section{Related Work}
+\textbf{LLMs as translators for planning.} LLM+P~\citep{liu2023llmp} generates the problem file, and DELTA~\citep{liu2025delta} additionally generates the domain, prunes irrelevant items, and decomposes the goal into sub-goals. Planetarium~\citep{zuo2025planetarium} shows that parseable and solvable PDDL is often not semantically correct. We examine the converse gap: PDDL that describes the task adequately but that the chosen planner cannot process. \citet{balyo2026which} instruct the LLM to avoid quantifiers as part of a request for simple goals, but do not measure what makes quantifiers appear.
+
+\textbf{In-context examples.} Demonstrations convey format as well as content~\citep{min2022rethinking}. For goal translation, \citet{xie2023translating} observe that an LLM tends to copy the prompt example, and LoTa-Bench~\citep{choi2024lota} studies the number and selection of examples for LLM-based household planners. To our knowledge, the effect of the number of candidates in the example on the logical form of PDDL goals has not been reported.
+
+\textbf{Planner support for axioms.} Fast Downward's translator handles complex goal conditions by introducing axioms~\citep{helmert2009concise}. Many planners cannot process axioms, and support is rarest among those that guarantee optimal plans~\citep{ivankovic2015axioms}. This makes the logical form of a goal matter in practice.
+
+\section{Method}
+\label{sec:method}
+\textbf{Environment.} We use the text version of ALFWorld~\citep{shridhar2021alfworld}, built on ALFRED~\citep{shridhar2020alfred}, with its 134 \texttt{valid\_unseen} tasks. The scene description lists all objects, locations, and properties taken from the simulator state, so perception and exploration are outside our scope. A run succeeds only if the plan is executed in the game and the game reports a win; finding a plan is not enough.
+
+\textbf{Pipeline.} We reproduce LLM+P with the unmodified prompt function of its public code.\footnote{\url{https://github.com/Cranial-XIX/llm-pddl}, commit \texttt{f5f897c}, function \texttt{create\_llm\_ic\_pddl\_prompt}.} The prompt holds one worked example (description and PDDL problem) and the new description; the domain is not shown to the LLM. As ALFWorld has six task types, we use one example per type. The domain is ALFWorld's own. Its actions refer to five symbols that it never declares, such as \texttt{FridgeType} in \texttt{(receptacleType ?r FridgeType)}. These are named constants passed as predicate arguments, not PDDL types. Fast Downward requires them to be declared, so we list them under \texttt{:constants} (\texttt{SinkBasinType}, \texttt{MicrowaveType}, \texttt{FridgeType}, \texttt{KnifeType}, \texttt{ButterKnifeType}); no action is changed. All other such names, such as \texttt{cabinettype}, are declared by the LLM in the problem file. The LLM is GPT-6.2 (\texttt{gpt-6.2-sol}, medium reasoning effort), called through the Codex CLI (version 0.177.4) with tools disabled and a new conversation for each task. The CLI exposes neither temperature nor a random seed. Before planning, a script extracts the PDDL from the answer and drops repeated declarations of the five constants, which the LLM cannot know about; nothing else is repaired.
+
+\textbf{Planner.} We use Fast Downward (package \texttt{up-fast-downward} 1.0.0) with the configuration of LLM+P, \texttt{-{}-alias seq-opt-fdss-1 -{}-search-time-limit 200}. For an underspecified goal, the translator succeeds but introduces axioms, and the search component then stops with ``This configuration does not support axioms!'' (exit code 34). The PDDL is thus valid; the limitation lies in the search configuration. No problem file defines a cost metric, so plan cost is the number of actions.
+
+\textbf{Two success measures.} \emph{Own-planner success} uses only this configuration. \emph{Fallback success} allows a second attempt: if the planner exits with code 34, the same PDDL is solved with \texttt{-{}-search \textquotedbl astar(blind())\textquotedbl} under the same time limit. In this planner version, that configuration accepts axioms, and it returns plans with the fewest actions. The comparison identifies failures caused by the missing axiom support of the search configuration, while the translated PDDL stays unchanged. Problems that the translator rejects count as failures in both.
+
+\textbf{Hypothesis.} In the original examples, the scene of the cleaning example contains exactly one apple and one dining table. The scenes of the cooling and heating examples contain several apples and two countertops, and their goals simply commit to the first of each. We hypothesise that \emph{an example that resolves an ambiguity by commitment leads the LLM to commit, whereas an example without ambiguity leaves the LLM to express it with \texttt{exists} or \texttt{or}}.
+
+\textbf{Intervention.} We invert this property while keeping the task wording template of each type (Table~\ref{tab:examples}). In \emph{Set~A}, only the original example is edited. For cleaning, we add a second apple and a second, empty dining table. For cooling and heating, we remove all but one apple and merge the two countertops into one, keeping the other items. The example goal is unchanged. \emph{Sets~B and~C} use different example scenes, drawn from other rooms of the training split with seed~0. For cleaning, we drew scenes that already contain several candidates and used them without any edit. For cooling and heating, no training scene has a single candidate for both roles, so each drawn scene is reduced to one candidate per role by the same editing rule as in Set~A. Set~A is thus the more controlled manipulation. Sets~B and~C also differ from the original in room, object types, and scene size; they test whether the effect has the same direction in other scenes. Every example solution was checked by planning and executing it in the game, and no example goal contains \texttt{exists} or \texttt{or}.
+
+\begin{table}[t]
+\centering
+\caption{Candidate objects and destinations in the example scene of each set, that is, all objects and receptacles of the types named in the example task. The original cleaning example has one of each, and Sets~A--C have several; for cooling and heating this is reversed.}
+\label{tab:examples}
+\begin{tabular}{lllll}
+\toprule
+Task & Original & Set A & Set B & Set C \\
+\midrule
+\input{generated/table_examples}
+\end{tabular}
+\end{table}
+
+\textbf{Task samples.} The baseline contains one answer for each of the \NTasks{} tasks. A subset of 30 tasks, five per type, was run twice more, which gives \NAnswers{} answers. Repeated answers to one task are not independent, so we use them descriptively only. The intervention covers all 75 cleaning, cooling, and heating tasks, the types on which the hypothesis was formed. With four example sets, this gives \SwapTotal{} runs. Collection of the baseline was interrupted by the usage limit of the LLM service: the answers to 19 tasks (12 ``pick two'' and 7 heating tasks) were added three to four days later, with the same prompts and settings and after the hypothesis had been formed. The pattern reported in Section~\ref{sec:baseline} holds in these 19 answers as well.
+
+\textbf{Statistics.} For each of the three task types, each of the three sets is compared with the original example on the same tasks by a two-sided exact McNemar test on the discordant pairs. We report unadjusted $p$-values; after Holm correction for all nine comparisons, the largest is $\HolmMax$.
+
+\section{Experiments}
+\subsection{Goal form separates baseline success from failure}
+\label{sec:baseline}
+Table~\ref{tab:baseline} covers the \NAnswers{} baseline answers. In this sample, every object-specific goal is solved by the planner configuration of LLM+P, whereas every underspecified goal is rejected by it. The same holds for the first pass alone, with one answer per task: \FirstGround{} of \NTasks{} goals are object-specific and solved, and \FirstQuant{} are underspecified and rejected. Underspecified goals are concentrated in cleaning tasks.
+
+\begin{table}[t]
+\centering
+\caption{Own-planner success in the baseline by the form of the generated goal. Entries are solved answers out of all answers with that form, for all answers and for the first answer to each task.}
+\label{tab:baseline}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{All answers} & \multicolumn{3}{c}{First answer per task} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Task type & Answers & Object-specific & Underspecified & Tasks & Object-specific & Underspecified \\
+\midrule
+\input{generated/table_baseline}
+\end{tabular}
+\end{table}
+
+\subsection{Changing the example changes the outcome}
+Table~\ref{tab:swap} and Figure~\ref{fig:swap} report the intervention on all cleaning (31), cooling (21), and heating (23) tasks. With Set~A, success on cleaning tasks rises from \CleanOriginal{} to \CleanA{} ($p=\PCleanA$). It falls from \CoolOriginal{} to \CoolA{} for cooling ($p=\PCoolA$) and from \HeatOriginal{} to \HeatA{} for heating ($p=\PHeatA$). The examples from other rooms agree: success on cooling tasks is \CoolB{} with Set~B and \CoolC{} with Set~C, and on heating tasks \HeatB{} and \HeatC{} ($p\leq\PHeatB$ in all four cases). On cleaning tasks, Sets~B and~C reach \CleanB{} and \CleanC{} ($p=\PCleanB$ each). Relative to the original example, no task changed in the direction opposite to the hypothesis in any set.
+
+Each condition was run once per task. The repeated baseline runs provide a limited, descriptive check of output stability. With the original example, three passes over five tasks per type gave underspecified goals in \RepClean{} cleaning, \RepCool{} cooling, and \RepHeat{} heating answers. The generated goal form is thus not perfectly stable across repeated calls with the same prompt, although the variation is smaller than the shifts in Table~\ref{tab:swap}. With five tasks per type, these counts are not estimates of generation probabilities.
+
+\begin{table}[t]
+\centering
+\caption{Own-planner success by example set. ``Candidates'' gives the direction in which the numbers of objects and destinations in the example scene change (Table~\ref{tab:examples}). Parentheses: tasks gained and lost relative to the original example.}
+\label{tab:swap}
+\begin{tabular}{llrrrr}
+\toprule
+Task & Candidates & Original & Set A & Set B & Set C \\
+\midrule
+\input{generated/table_swap}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=9pt, width=0.72\linewidth, height=5.2cm, ymin=0, ymax=100, enlarge x limits=0.25,
+ ylabel={Own-planner success (\%)}, symbolic x coords={Clean,Cool,Heat}, xtick=data, axis lines*=left, ymajorgrids, grid style={black!12},
+ legend style={at={(1.02,1)},anchor=north west,draw=none}, legend image code/.code={\draw[#1,draw=none] (0cm,-0.08cm) rectangle (0.25cm,0.12cm);}]
+\input{generated/fig_swap}
+\end{axis}
+\end{tikzpicture}
+\caption{Effect of the in-context example. The original cleaning example has one candidate per role and the original cooling and heating examples have several; Sets A--C invert this.}
+\label{fig:swap}
+\end{figure}
+
+Goal form again separates success from failure in all \SwapTotal{} runs. All \SwapNamed{} object-specific goals are solved by the original planner, and all \SwapOpen{} underspecified goals fail with it. The fallback solves \SwapOpenSolved{} of the latter, so \SwapFinal/\SwapTotal{} runs succeed in the game. The two remaining answers, one heating task each in Sets~B and~C, are also underspecified, but they fail earlier: they use the constant \texttt{toastertype} without declaring it, and the translator rejects the file. These are genuine translation errors, which no change of search configuration repairs. Most of the observed failures therefore arise from planner compatibility rather than from an inability to describe a successful outcome.
+
+\subsection{Remedies without further LLM calls}
+We replanned the \NQuant{} rejected baseline answers in three ways (Table~\ref{tab:remedies}). Blind A* and \texttt{lama-first}~\citep{richter2010lama} receive the unchanged PDDL. \emph{Goal grounding} rewrites the goal and then uses the original planner. It enumerates the concrete alternatives, taking \texttt{or} branches in textual order and \texttt{exists} bindings in the order of object declaration, evaluates every condition whose predicate occurs in no action effect (such as an object's type) in the initial state, and keeps the first alternative that satisfies them. For example, ``some cabinet contains \texttt{bowl\_1}'' becomes ``\texttt{cabinet\_1} contains \texttt{bowl\_1}''. Any plan for the rewritten goal also achieves the original one, but not conversely. Grounding is therefore a heuristic commitment, not an equivalent translation: it discards the other acceptable outcomes and could select one that is costly or unreachable.
+
+All three remedies solve all \NQuant{} instances when the plans are executed in the game. Blind A* returns shortest plans but has a higher maximum runtime than \texttt{lama-first}, which usually returns longer plans. Grounding keeps the original planner and lengthened nine plans by one step each, but it has the highest median runtime. The slowest blind search took \BlindMax~s, so blind search is adequate at this problem size but unlikely to scale to much larger scenes.
+
+\begin{table}[t]
+\centering
+\caption{Remedies on the same \NQuant{} rejected answers. Runtime is the wall-clock time of one planner call per answer, including translation but not goal rewriting or game execution, on a laptop (AMD Ryzen 5 7535HS). ``Longer plans'' counts answers whose plan is longer than the shortest plan for the original goal, as found by \texttt{astar(blind())}; ``extra steps'' is the sum of the differences.}
+\label{tab:remedies}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Success & Median (s) & Max (s) & Longer plans & Extra steps \\
+\midrule
+\input{generated/table_remedies}
+\end{tabular}
+\end{table}
+
+\textbf{Decomposition as an implicit remedy.} We also ran DELTA~\citep{liu2025delta} three times on the 30-task subset with its own planner setting (\texttt{seq-opt-lmcut}~\citep{helmert2009landmarks}). It reaches \DeltaOwn{}, against \LlmpOwn{} for LLM+P, but only \DeltaWhole{} when its undecomposed goal is planned directly. Each rate covers the same 30 tasks in three runs, and success requires a win in the game; the LLM+P runs are those of the baseline. Sub-goals tend to name concrete objects, which avoids the unsupported form. Summed over these runs and all calls, DELTA used \TokenRatio{} times as many input tokens as LLM+P, as reported by the Codex CLI. Because the two pipelines differ in prompts, domain, and planner configuration, this comparison is descriptive and does not isolate the effect of decomposition.
+
+\section{Limitations}
+We test one LLM, one environment, and one prompt format. The hypothesis was formed after inspecting baseline answers to the same tasks; the intervention uses new LLM calls but not new tasks. Most baseline answers were collected on 16 December 2026, and the intervention was run on 19 and 20 December, so a change of the hosted model in between cannot be excluded, although the opposite shifts for cleaning and for cooling and heating make a general drift an unlikely explanation. Each example set was run once per task, and the variation between runs was estimated only for the original example on a small subset.
+
+The intervention is bundled. We vary the numbers of candidate objects and destinations together and cannot say which matters more, and the edits also change the size of the scene slightly. The results support the candidate hypothesis but do not show that it is the only mechanism. The intervention covers three of six task types and does not explain the \texttt{or} goals in ``examine in light'' tasks. Finally, the scene description is complete and error-free, which is easier than a real robot setting.
+
+\section{Conclusion}
+In our experiments with LLM+P, a single in-context example strongly influenced whether the LLM expressed a task in a form that the planner accepts. Example selection for such pipelines should therefore consider the kinds of ambiguity expected at test time and show how they are to be resolved. Evaluations should report unsupported PDDL separately from wrong PDDL, since a fallback search recovered the former with modest runtime at the problem sizes studied here.
+
+\section*{AI Usage Statement}
+Two AI tools were used. GPT-6.2 is the system under study and produced all PDDL analysed in this paper. Claude Code (Claude Opus 5.5) was used to help search the literature, write the code, analyse the experiment logs, and draft the manuscript.
+
+The author chose to build on their earlier ALFWorld study and set the experimental rules: prompts and steps follow the official code of each method, and each method uses its own official planner setting. The author reviewed and approved the research question and the experimental design before the experiments were run. The author checked the full text and takes responsibility for all content of this paper.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

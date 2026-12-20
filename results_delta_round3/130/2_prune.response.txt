@@ -1,0 +1,1 @@
+['soapbar_1', 'soapbar_2']

@@ -1,0 +1,4 @@
+llmp  指令=template  gpt-6.2-sol（medium）  seq-opt-fdss-1 200s（不支援時改用 blind）
+pick_cool_then_place_in_recep       21/21  success=21   只用自己的規劃器 3/21
+pick_heat_then_place_in_recep       23/23  success=23   只用自己的規劃器 5/23
+全部                                  44/44  success=44   只用自己的規劃器 8/44

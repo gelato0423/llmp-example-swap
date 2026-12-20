@@ -1,0 +1,29 @@
+1. Go to the cabinet containing `mug_1`.
+```pddl
+(:goal (agent_at agent1 loc_3))
+```
+
+2. Pick up `mug_1`.
+```pddl
+(:goal (agent_has_item agent1 mug_1))
+```
+
+3. Carry `mug_1` to the fridge.
+```pddl
+(:goal (agent_at agent1 loc_13))
+```
+
+4. Cool `mug_1` while holding it.
+```pddl
+(:goal (item_cool mug_1))
+```
+
+5. Carry the cooled `mug_1` to the coffee machine.
+```pddl
+(:goal (agent_at agent1 loc_7))
+```
+
+6. Put `mug_1` in the coffee machine. This does not change its temperature.
+```pddl
+(:goal (item_in_receptacle mug_1 coffeemachine_1))
+```

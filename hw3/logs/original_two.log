@@ -1,0 +1,16 @@
+[1/12] 120 pick_two_obj_and_place own=success final=success
+[2/12] 119 pick_two_obj_and_place own=success final=success
+[3/12] 121 pick_two_obj_and_place own=success final=success
+[4/12] 118 pick_two_obj_and_place own=planner_unsupported final=success
+[5/12] 126 pick_two_obj_and_place own=success final=success
+[6/12] 127 pick_two_obj_and_place own=success final=success
+[7/12] 129 pick_two_obj_and_place own=planner_unsupported final=success
+[8/12] 128 pick_two_obj_and_place own=success final=success
+[9/12] 123 pick_two_obj_and_place own=planner_unsupported final=success
+[10/12] 124 pick_two_obj_and_place own=planner_unsupported final=success
+[11/12] 131 pick_two_obj_and_place own=success final=success
+[12/12] 132 pick_two_obj_and_place own=planner_unsupported final=success
+
+llmp  指令=template  gpt-6.2-sol（medium）  seq-opt-fdss-1 200s（不支援時改用 blind）
+pick_two_obj_and_place              12/12  success=12   只用自己的規劃器 7/12
+全部                                  12/12  success=12   只用自己的規劃器 7/12

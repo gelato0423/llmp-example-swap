@@ -1,0 +1,32 @@
+題目 104（pick_heat_then_place_in_recep）：heat some egg and put it in garbagecan
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_9 countertop_3)
+  2. (pickupobject agent1 loc_9 egg_1 countertop_3)
+  3. (gotolocation agent1 loc_9 loc_15 microwave_1)
+  4. (heatobject agent1 loc_15 microwave_1 egg_1)
+  5. (gotolocation agent1 loc_15 loc_14 garbagecan_1)
+  6. (putobject agent1 loc_14 egg_1 garbagecan_1 eggtype garbagecantype)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113432_673307'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+
+Your task is to: heat some egg and put it in garbagecan.
+> go to countertop 3
+You arrive at countertop 3. On the countertop 3, you see a butterknife 3, a butterknife 2, a butterknife 1, a cellphone 1, a cup 2, a egg 1, a fork 1, a houseplant 1, a lettuce 3, a plate 2, a plate 1, a potato 1, a tomato 2, and a vase 3.
+> take egg 1 from countertop 3
+You pick up the egg 1 from the countertop 3.
+> go to microwave 1
+You arrive at microwave 1. The microwave 1 is closed.
+> heat egg 1 with microwave 1
+You heat the egg 1 using the microwave 1.
+> go to garbagecan 1
+You arrive at garbagecan 1. On the garbagecan 1, you see a soapbottle 2, and a tomato 3.
+> move egg 1 to garbagecan 1
+You move the egg 1 to the garbagecan 1.
+You won!
+
+總步數：6

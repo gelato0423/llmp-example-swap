@@ -1,0 +1,83 @@
+[
+ {
+  "set": "A",
+  "task_type": "pick_clean_then_place_in_recep",
+  "task": "clean some apple and put it in diningtable",
+  "n_objects": 2,
+  "n_destinations": 2,
+  "chars": 24366,
+  "source": "pick_clean_then_place_in_recep-Apple-None-DiningTable-19/trial_T20190907_230021_185388"
+ },
+ {
+  "set": "B",
+  "task_type": "pick_clean_then_place_in_recep",
+  "task": "clean some cloth and put it in drawer",
+  "n_objects": 2,
+  "n_destinations": 6,
+  "chars": 8989,
+  "source": "pick_clean_then_place_in_recep-Cloth-None-Drawer-410/trial_T20190908_122824_123331"
+ },
+ {
+  "set": "C",
+  "task_type": "pick_clean_then_place_in_recep",
+  "task": "clean some kettle and put it in cabinet",
+  "n_objects": 2,
+  "n_destinations": 9,
+  "chars": 23609,
+  "source": "pick_clean_then_place_in_recep-Kettle-None-Cabinet-2/trial_T20190909_043015_942171"
+ },
+ {
+  "set": "A",
+  "task_type": "pick_cool_then_place_in_recep",
+  "task": "put a cool apple in countertop",
+  "n_objects": 1,
+  "n_destinations": 1,
+  "chars": 18069,
+  "source": "pick_cool_then_place_in_recep-Apple-None-CounterTop-14/trial_T20190909_044958_536304"
+ },
+ {
+  "set": "B",
+  "task_type": "pick_cool_then_place_in_recep",
+  "task": "put a cool pot in cabinet",
+  "n_objects": 1,
+  "n_destinations": 1,
+  "chars": 20649,
+  "source": "pick_cool_then_place_in_recep-Pot-None-Cabinet-5/trial_T20190906_235508_226899"
+ },
+ {
+  "set": "C",
+  "task_type": "pick_cool_then_place_in_recep",
+  "task": "put a cool cup in cabinet",
+  "n_objects": 1,
+  "n_destinations": 1,
+  "chars": 22129,
+  "source": "pick_cool_then_place_in_recep-Cup-None-Cabinet-23/trial_T20190908_213314_697773"
+ },
+ {
+  "set": "A",
+  "task_type": "pick_heat_then_place_in_recep",
+  "task": "heat some apple and put it in countertop",
+  "n_objects": 1,
+  "n_destinations": 1,
+  "chars": 22468,
+  "source": "pick_heat_then_place_in_recep-Apple-None-CounterTop-2/trial_T20190908_112534_364453"
+ },
+ {
+  "set": "B",
+  "task_type": "pick_heat_then_place_in_recep",
+  "task": "heat some plate and put it in cabinet",
+  "n_objects": 1,
+  "n_destinations": 1,
+  "chars": 20848,
+  "source": "pick_heat_then_place_in_recep-Plate-None-Cabinet-13/trial_T20190907_062845_481413"
+ },
+ {
+  "set": "C",
+  "task_type": "pick_heat_then_place_in_recep",
+  "task": "heat some potato and put it in countertop",
+  "n_objects": 1,
+  "n_destinations": 1,
+  "chars": 21825,
+  "source": "pick_heat_then_place_in_recep-Potato-None-CounterTop-15/trial_T20190908_231554_091340"
+ }
+]

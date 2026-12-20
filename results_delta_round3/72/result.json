@@ -1,0 +1,152 @@
+{
+ "status": "success",
+ "plan": [
+  "gotolocation agent1 loc_0 loc_9 countertop_3",
+  "pickupobject agent1 loc_9 spatula_1 countertop_3",
+  "gotolocation agent1 loc_9 loc_19 sinkbasin_1",
+  "cleanobject agent1 loc_19 sinkbasin_1 spatula_1",
+  "gotolocation agent1 loc_19 loc_10 drawer_1",
+  "openobject agent1 loc_10 drawer_1",
+  "putobject agent1 loc_10 spatula_1 drawer_1 spatulatype drawertype"
+ ],
+ "time": 2.887852430343628,
+ "search_time": 0.0,
+ "nodes": 14,
+ "error": null,
+ "done": 7,
+ "sub": [
+  {
+   "goal": "(:goal (agent_at agent1 loc_9))",
+   "plan": [
+    "gotolocation agent1 loc_0 loc_9 countertop_3"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_holds agent1 spatula_1))",
+   "plan": [
+    "pickupobject agent1 loc_9 spatula_1 countertop_3"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_19))",
+   "plan": [
+    "gotolocation agent1 loc_9 loc_19 sinkbasin_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (item_clean spatula_1))",
+   "plan": [
+    "cleanobject agent1 loc_19 sinkbasin_1 spatula_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_10))",
+   "plan": [
+    "gotolocation agent1 loc_19 loc_10 drawer_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (receptacle_opened drawer_1))",
+   "plan": [
+    "openobject agent1 loc_10 drawer_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (item_in_receptacle spatula_1 drawer_1))",
+   "plan": [
+    "putobject agent1 loc_10 spatula_1 drawer_1 spatulatype drawertype"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  }
+ ],
+ "planner": "seq-opt-lmcut",
+ "log": [
+  {
+   "cmd": "go to countertop 3",
+   "legal": true,
+   "obs": "You arrive at countertop 3. On the countertop 3, you see a bowl 2, a bread 1, a butterknife 2, a cellphone 1, a houseplant 1, a knife 2, a soapbottle 2, a spatula 1, a tomato 2, a vase 3, and a vase 2."
+  },
+  {
+   "cmd": "take spatula 1 from countertop 3",
+   "legal": true,
+   "obs": "You pick up the spatula 1 from the countertop 3."
+  },
+  {
+   "cmd": "go to sinkbasin 1",
+   "legal": true,
+   "obs": "You arrive at sinkbasin 1. On the sinkbasin 1, you see a spoon 1, and a tomato 3."
+  },
+  {
+   "cmd": "clean spatula 1 with sinkbasin 1",
+   "legal": true,
+   "obs": "You clean the spatula 1 using the sinkbasin 1."
+  },
+  {
+   "cmd": "go to drawer 1",
+   "legal": true,
+   "obs": "You arrive at drawer 1. The drawer 1 is closed."
+  },
+  {
+   "cmd": "open drawer 1",
+   "legal": true,
+   "obs": "You open the drawer 1. The drawer 1 is open. In it, you see a fork 1."
+  },
+  {
+   "cmd": "move spatula 1 to drawer 1",
+   "legal": true,
+   "obs": "You move the spatula 1 to the drawer 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: clean some spatula and put it in drawer.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Spatula-None-Drawer-10/trial_T20190907_080800_275989",
+ "steps": 7,
+ "plan_len": 7,
+ "keep": [
+  "spatula_1"
+ ],
+ "items_before": 51,
+ "whole": {
+  "status": "success",
+  "plan": [
+   "gotolocation agent1 loc_0 loc_9 countertop_3",
+   "pickupobject agent1 loc_9 spatula_1 countertop_3",
+   "gotolocation agent1 loc_9 loc_19 sinkbasin_1",
+   "cleanobject agent1 loc_19 sinkbasin_1 spatula_1",
+   "gotolocation agent1 loc_19 loc_10 drawer_1",
+   "openobject agent1 loc_10 drawer_1",
+   "putobject agent1 loc_10 spatula_1 drawer_1 spatulatype drawertype"
+  ],
+  "plan_len": 7,
+  "time": 0.39317941665649414,
+  "search_time": 0.003957,
+  "nodes": 13,
+  "fail_step": null,
+  "error": null,
+  "planner": "seq-opt-lmcut"
+ },
+ "id": "72",
+ "goal_text": "clean some spatula and put it in drawer",
+ "llm_calls": 4,
+ "llm_time": 78.48813962936401,
+ "usage": {
+  "input_tokens": 47042,
+  "cached_input_tokens": 30171,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3028,
+  "reasoning_output_tokens": 212
+ }
+}

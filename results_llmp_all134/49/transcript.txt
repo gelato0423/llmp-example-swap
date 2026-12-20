@@ -1,0 +1,35 @@
+題目 49（pick_clean_then_place_in_recep）：clean some cloth and put it in countertop
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_1 cabinet_1)
+  2. (openobject agent1 loc_1 cabinet_1)
+  3. (pickupobject agent1 loc_1 cloth_2 cabinet_1)
+  4. (gotolocation agent1 loc_1 loc_10 sinkbasin_2)
+  5. (cleanobject agent1 loc_10 sinkbasin_2 cloth_2)
+  6. (gotolocation agent1 loc_10 loc_5 countertop_1)
+  7. (putobject agent1 loc_5 cloth_2 countertop_1 clothtype countertoptype)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Cloth-None-CounterTop-424/trial_T20190908_114340_674467'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.
+
+Your task is to: clean some cloth and put it in countertop.
+> go to cabinet 1
+You arrive at cabinet 1. The cabinet 1 is closed.
+> open cabinet 1
+You open the cabinet 1. The cabinet 1 is open. In it, you see a cloth 2.
+> take cloth 2 from cabinet 1
+You pick up the cloth 2 from the cabinet 1.
+> go to sinkbasin 2
+You arrive at sinkbasin 2. On the sinkbasin 2, you see nothing.
+> clean cloth 2 with sinkbasin 2
+You clean the cloth 2 using the sinkbasin 2.
+> go to countertop 1
+You arrive at countertop 1. On the countertop 1, you see a soapbottle 1, and a spraybottle 1.
+> move cloth 2 to countertop 1
+You move the cloth 2 to the countertop 1.
+You won!
+
+總步數：7

@@ -1,0 +1,212 @@
+[SYSTEM]
+You are an excellent assistant in decomposing long-term tasks. Given a task goal description and a corresponding PDDL problem file, you can decompose the task into multiple sub-tasks, and generate multiple PDDL sub-problem files correspondingly.
+
+[USER]
+
+    For example, given a goal description: Launder the clothes and bring them to bedroom_1., and the following PDDL problem file:
+    ```
+(define (problem kemblesville)
+    (:domain laundry)
+
+    ; Begin objects
+    (:objects
+        robot - agent
+        bathroom closet_1 closet_2 corridor_1 corridor_2 bedroom_1 bedroom_2 living_room kitchen - room
+        detergent clothes wash_machine - item
+    )
+    ; End objects
+
+    ; Begin init
+    (:init
+        ; Connections
+        (neighbor bathroom corridor_1)
+        (neighbor bathroom closet_1)
+        (neighbor closet_1 bathroom)
+        (neighbor closet_1 bedroom_1)
+        (neighbor closet_2 corridor_2)
+        (neighbor closet_2 kitchen)
+        (neighbor corridor_1 bedroom_1)
+        (neighbor corridor_1 bedroom_2)
+        (neighbor corridor_1 bathroom)
+        (neighbor corridor_1 living_room)
+        (neighbor corridor_2 closet_2)
+        (neighbor corridor_2 kitchen)
+        (neighbor corridor_2 living_room)
+        (neighbor bedroom_1 corridor_1)
+        (neighbor bedroom_1 closet_1)
+        (neighbor bedroom_2 corridor_1)
+        (neighbor living_room corridor_1)
+        (neighbor living_room corridor_2)
+        (neighbor kitchen corridor_2)
+        (neighbor kitchen closet_2)
+
+        ; Positions
+        (agent_at robot living_room)
+        (item_at detergent bathroom)
+        (item_at clothes closet_1)
+        (item_at wash_machine kitchen)
+
+        ; Attributes
+        (item_is_cloth clothes)
+        (item_is_detergent detergent)
+        (item_is_wash_machine wash_machine)
+        (item_pickable clothes)
+        (item_accessible clothes)
+        (item_turnable wash_machine)
+        (item_accessible wash_machine)
+        (item_pickable detergent)
+        (item_accessible detergent)
+        (not(cloth_clean clothes))
+    )
+    ; End init
+
+    ; Begin goal
+    (:goal
+        (and
+            (cloth_clean clothes)
+            (item_at clothes bedroom_1)
+        )
+    )
+    ; End goal
+)
+```
+    
+    The task goal can first be broken down into multiple sub-goals: ['launder the clothes', 'bring clothes to bedroom_1'].
+    The corresponding sub-goal descriptions in PDDL can be formulated as: 
+```
+    (:goal
+        (cloth_clean clothes)
+    )
+```, 
+```
+    (:goal
+        (and
+            (cloth_clean clothes)
+            (item_at clothes bedroom_1)
+        )
+    )
+```
+    
+    Now given a new goal description: clean some soapbar and put it in cabinet,
+    and a corresponding new PDDL problem file:
+    ```
+```pddl
+(define (problem scene_67)
+    (:domain alfworld)
+
+    ; Begin objects
+    (:objects
+        agent1 - agent
+        loc_0 loc_1 loc_2 loc_3 loc_4 loc_5 loc_6 loc_7
+        loc_8 loc_9 loc_10 loc_11 loc_12 loc_13 - location
+        cabinet_1 cabinet_2 cabinet_3 cabinet_4 countertop_1
+        garbagecan_1 handtowelholder_1 handtowelholder_2
+        sinkbasin_1 sinkbasin_2 toilet_1 toiletpaperhanger_1
+        towelholder_1 - receptacle
+        soapbar_1 - item
+        cabinettype countertoptype garbagecantype handtowelholdertype
+        toilettype toiletpaperhangertype towelholdertype - rtype
+        soapbartype - otype
+    )
+    ; End objects
+
+    ; Begin init
+    (:init
+        ; Connections
+        ; Travel does not require adjacency facts.
+
+        ; Positions
+        (agent_at agent1 loc_0)
+        (receptacle_at cabinet_1 loc_1)
+        (receptacle_at cabinet_2 loc_2)
+        (receptacle_at cabinet_3 loc_3)
+        (receptacle_at cabinet_4 loc_4)
+        (receptacle_at countertop_1 loc_5)
+        (receptacle_at garbagecan_1 loc_6)
+        (receptacle_at handtowelholder_1 loc_7)
+        (receptacle_at handtowelholder_2 loc_8)
+        (receptacle_at sinkbasin_1 loc_9)
+        (receptacle_at sinkbasin_2 loc_10)
+        (receptacle_at toilet_1 loc_11)
+        (receptacle_at toiletpaperhanger_1 loc_12)
+        (receptacle_at towelholder_1 loc_13)
+        (item_in_receptacle soapbar_1 toilet_1)
+
+        ; Attributes
+        (receptacle_type cabinet_1 cabinettype)
+        (receptacle_type cabinet_2 cabinettype)
+        (receptacle_type cabinet_3 cabinettype)
+        (receptacle_type cabinet_4 cabinettype)
+        (receptacle_type countertop_1 countertoptype)
+        (receptacle_type garbagecan_1 garbagecantype)
+        (receptacle_type handtowelholder_1 handtowelholdertype)
+        (receptacle_type handtowelholder_2 handtowelholdertype)
+        (receptacle_type sinkbasin_1 sinkbasintype)
+        (receptacle_type sinkbasin_2 sinkbasintype)
+        (receptacle_type toilet_1 toilettype)
+        (receptacle_type toiletpaperhanger_1 toiletpaperhangertype)
+        (receptacle_type towelholder_1 towelholdertype)
+        (receptacle_openable cabinet_1)
+        (receptacle_openable cabinet_2)
+        (receptacle_openable cabinet_3)
+        (receptacle_openable cabinet_4)
+        (item_type soapbar_1 soapbartype)
+        (item_pickupable soapbar_1)
+        (item_cleanable soapbar_1)
+        (can_contain cabinettype soapbartype)
+        (can_contain countertoptype soapbartype)
+        (can_contain garbagecantype soapbartype)
+        (can_contain sinkbasintype soapbartype)
+        (can_contain toilettype soapbartype)
+    )
+    ; End init
+
+    ; Begin goal
+    (:goal
+        (and
+            (item_clean soapbar_1)
+            (or
+                (item_in_receptacle soapbar_1 cabinet_1)
+                (item_in_receptacle soapbar_1 cabinet_2)
+                (item_in_receptacle soapbar_1 cabinet_3)
+                (item_in_receptacle soapbar_1 cabinet_4)
+            )
+        )
+    )
+    ; End goal
+)
+```
+```
+    and solely using the following predicates:
+    ```
+    (:predicates
+        (agent_at ?a - agent ?l - location)
+        (receptacle_at ?r - receptacle ?l - location)
+        (item_in_receptacle ?i - item ?r - receptacle)
+        (item_type ?i - item ?ot - otype)
+        (receptacle_type ?r - receptacle ?rt - rtype)
+        (can_contain ?rt - rtype ?ot - otype)
+
+        (receptacle_openable ?r - receptacle)
+        (receptacle_opened ?r - receptacle)
+        (agent_loaded ?a - agent)
+        (agent_holds ?a - agent ?i - item)
+
+        (item_pickupable ?i - item)
+        (item_cleanable ?i - item)
+        (item_heatable ?i - item)
+        (item_coolable ?i - item)
+        (item_toggleable ?i - item)
+
+        (item_clean ?i - item)
+        (item_hot ?i - item)
+        (item_cool ?i - item)
+        (item_on ?i - item)
+        (item_toggled ?i - item)
+    )
+```
+    
+    Note that the robot can only transport one item at a time.
+    And the following item(s) are relevant for accomplishing the goal ['soapbar_1'].
+    Please break down the new goal into a list of sub-goals as many as possible, and formulate them in PDDL (where each sub-goal only consists of one predicate). Use ``` to wrap each sub-goal in PDDL.
+    

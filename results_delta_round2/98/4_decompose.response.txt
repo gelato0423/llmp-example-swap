@@ -1,0 +1,29 @@
+1. Go to the countertop holding `apple_1`.
+```pddl
+(:goal (agent_at agent1 loc_7))
+```
+
+2. Pick up `apple_1`.
+```pddl
+(:goal (agent_has_item agent1 apple_1))
+```
+
+3. Carry `apple_1` to the microwave.
+```pddl
+(:goal (agent_at agent1 loc_15))
+```
+
+4. Heat `apple_1`.
+```pddl
+(:goal (item_hot apple_1))
+```
+
+5. Carry the hot apple to the garbage can.
+```pddl
+(:goal (agent_at agent1 loc_14))
+```
+
+6. Put `apple_1` in the garbage can.
+```pddl
+(:goal (item_in_receptacle apple_1 garbagecan_1))
+```

@@ -1,0 +1,64 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_5 countertop_1",
+  "pickupobject agent1 loc_5 cloth_3 countertop_1",
+  "gotolocation agent1 loc_5 loc_10 sinkbasin_2",
+  "cleanobject agent1 loc_10 sinkbasin_2 cloth_3",
+  "gotolocation agent1 loc_10 loc_5 countertop_1",
+  "putobject agent1 loc_5 cloth_3 countertop_1 clothtype countertoptype"
+ ],
+ "time": 1.0945069789886475,
+ "search_time": 0.01196,
+ "nodes": 955,
+ "error": null,
+ "planner": "blind",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to countertop 1",
+   "legal": true,
+   "obs": "You arrive at countertop 1. On the countertop 1, you see a candle 1, a cloth 3, and a spraybottle 1."
+  },
+  {
+   "cmd": "take cloth 3 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the cloth 3 from the countertop 1."
+  },
+  {
+   "cmd": "go to sinkbasin 2",
+   "legal": true,
+   "obs": "You arrive at sinkbasin 2. On the sinkbasin 2, you see nothing."
+  },
+  {
+   "cmd": "clean cloth 3 with sinkbasin 2",
+   "legal": true,
+   "obs": "You clean the cloth 3 using the sinkbasin 2."
+  },
+  {
+   "cmd": "go to countertop 1",
+   "legal": true,
+   "obs": "You arrive at countertop 1. On the countertop 1, you see a candle 1, and a spraybottle 1."
+  },
+  {
+   "cmd": "move cloth 3 to countertop 1",
+   "legal": true,
+   "obs": "You move the cloth 3 to the countertop 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\n\nYour task is to: put a clean cloth in countertop.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Cloth-None-CounterTop-424/trial_T20190908_100632_546757",
+ "steps": 6,
+ "plan_len": 6,
+ "id": "48",
+ "goal_text": "put a clean cloth in countertop",
+ "llm_calls": 1,
+ "llm_time": 37.33382177352905,
+ "usage": {
+  "input_tokens": 12578,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1627,
+  "reasoning_output_tokens": 48
+ }
+}

@@ -1,0 +1,24 @@
+1. Go to `desk_2`, where `cd_3` is located.
+```
+(:goal (agent_at agent1 loc_3))
+```
+
+2. Pick up `cd_3`.
+```
+(:goal (agent_holds agent1 cd_3))
+```
+
+3. Carry `cd_3` to `desk_1`, where the desklamp is located.
+```
+(:goal (agent_at agent1 loc_2))
+```
+
+4. Toggle the desklamp while holding the CD.
+```
+(:goal (item_toggled desklamp_1))
+```
+
+5. Examine `cd_3` with the desklamp.
+```
+(:goal (examining_with_lamp agent1 cd_3 desklamp_1))
+```

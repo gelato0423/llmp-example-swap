@@ -1,0 +1,64 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_7 coffeemachine_1",
+  "pickupobject agent1 loc_7 mug_2 countertop_1",
+  "gotolocation agent1 loc_7 loc_15 microwave_1",
+  "heatobject agent1 loc_15 microwave_1 mug_2",
+  "gotolocation agent1 loc_15 loc_7 coffeemachine_1",
+  "putobject agent1 loc_7 mug_2 coffeemachine_1 mugtype coffeemachinetype"
+ ],
+ "time": 1.7642860412597656,
+ "search_time": 0.359998,
+ "nodes": 13180,
+ "error": null,
+ "planner": "blind",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to coffeemachine 1",
+   "legal": true,
+   "obs": "You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing."
+  },
+  {
+   "cmd": "take mug 2 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the mug 2 from the countertop 1."
+  },
+  {
+   "cmd": "go to microwave 1",
+   "legal": true,
+   "obs": "You arrive at microwave 1. The microwave 1 is closed."
+  },
+  {
+   "cmd": "heat mug 2 with microwave 1",
+   "legal": true,
+   "obs": "You heat the mug 2 using the microwave 1."
+  },
+  {
+   "cmd": "go to coffeemachine 1",
+   "legal": true,
+   "obs": "You arrive at coffeemachine 1. On the coffeemachine 1, you see nothing."
+  },
+  {
+   "cmd": "move mug 2 to coffeemachine 1",
+   "legal": true,
+   "obs": "You move the mug 2 to the coffeemachine 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: heat some mug and put it in coffeemachine.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_171850_960211",
+ "steps": 6,
+ "plan_len": 6,
+ "id": "111",
+ "goal_text": "heat some mug and put it in coffeemachine",
+ "llm_calls": 1,
+ "llm_time": 100.57598304748535,
+ "usage": {
+  "input_tokens": 13116,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 4838,
+  "reasoning_output_tokens": 66
+ }
+}

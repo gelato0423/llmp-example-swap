@@ -1,0 +1,1 @@
+['alarmclock_1', 'desklamp_1']

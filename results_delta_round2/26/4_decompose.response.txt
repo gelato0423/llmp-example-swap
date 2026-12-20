@@ -1,0 +1,24 @@
+1. Go to `countertop_1`.
+```pddl
+(:goal (agent_at agent1 loc_7))
+```
+
+2. Pick up `peppershaker_1`.
+```pddl
+(:goal (agent_has_item agent1 peppershaker_1))
+```
+
+3. Carry the peppershaker to `drawer_1`.
+```pddl
+(:goal (agent_at agent1 loc_10))
+```
+
+4. Open `drawer_1`.
+```pddl
+(:goal (receptacle_opened drawer_1))
+```
+
+5. Put the peppershaker in `drawer_1`.
+```pddl
+(:goal (item_in_receptacle peppershaker_1 drawer_1))
+```

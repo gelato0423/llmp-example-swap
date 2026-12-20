@@ -1,0 +1,27 @@
+```pddl
+(:goal (agent-at agent1 loc_7))
+```
+
+```pddl
+(:goal (holds agent1 potato_1))
+```
+
+```pddl
+(:goal (agent-at agent1 loc_13))
+```
+
+```pddl
+(:goal (cool potato_1))
+```
+
+```pddl
+(:goal (agent-at agent1 loc_15))
+```
+
+```pddl
+(:goal (opened microwave_1))
+```
+
+```pddl
+(:goal (in-receptacle potato_1 microwave_1))
+```

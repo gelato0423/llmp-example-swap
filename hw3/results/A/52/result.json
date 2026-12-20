@@ -1,0 +1,76 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_13 fridge_1",
+  "openobject agent1 loc_13 fridge_1",
+  "pickupobject agent1 loc_13 egg_1 fridge_1",
+  "gotolocation agent1 loc_13 loc_19 sinkbasin_1",
+  "cleanobject agent1 loc_19 sinkbasin_1 egg_1",
+  "gotolocation agent1 loc_19 loc_15 microwave_1",
+  "openobject agent1 loc_15 microwave_1",
+  "putobject agent1 loc_15 egg_1 microwave_1 eggtype microwavetype"
+ ],
+ "time": 7.155961275100708,
+ "search_time": 0.054852,
+ "nodes": 2257,
+ "error": null,
+ "planner": "seq-opt-fdss-1",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to fridge 1",
+   "legal": true,
+   "obs": "You arrive at fridge 1. The fridge 1 is closed."
+  },
+  {
+   "cmd": "open fridge 1",
+   "legal": true,
+   "obs": "You open the fridge 1. The fridge 1 is open. In it, you see a apple 2, a egg 1, a lettuce 1, a pan 2, a plate 1, and a tomato 1."
+  },
+  {
+   "cmd": "take egg 1 from fridge 1",
+   "legal": true,
+   "obs": "You pick up the egg 1 from the fridge 1."
+  },
+  {
+   "cmd": "go to sinkbasin 1",
+   "legal": true,
+   "obs": "You arrive at sinkbasin 1. On the sinkbasin 1, you see a butterknife 3, a potato 2, a spoon 3, and a tomato 2."
+  },
+  {
+   "cmd": "clean egg 1 with sinkbasin 1",
+   "legal": true,
+   "obs": "You clean the egg 1 using the sinkbasin 1."
+  },
+  {
+   "cmd": "go to microwave 1",
+   "legal": true,
+   "obs": "You arrive at microwave 1. The microwave 1 is closed."
+  },
+  {
+   "cmd": "open microwave 1",
+   "legal": true,
+   "obs": "You open the microwave 1. The microwave 1 is open. In it, you see a apple 1, and a potato 1."
+  },
+  {
+   "cmd": "move egg 1 to microwave 1",
+   "legal": true,
+   "obs": "You move the egg 1 to the microwave 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a clean egg in microwave.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120712_273910",
+ "steps": 8,
+ "plan_len": 8,
+ "id": "52",
+ "goal_text": "put a clean egg in microwave",
+ "llm_calls": 1,
+ "llm_time": 101.36864185333252,
+ "usage": {
+  "input_tokens": 14137,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 4825,
+  "reasoning_output_tokens": 30
+ }
+}

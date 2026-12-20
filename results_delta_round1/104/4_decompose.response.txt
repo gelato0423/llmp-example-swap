@@ -1,0 +1,29 @@
+1. Go to the countertop holding the egg.
+```pddl
+(:goal (agent_at agent1 loc_9))
+```
+
+2. Pick up the egg.
+```pddl
+(:goal (agent_has_item agent1 egg_1))
+```
+
+3. Carry the egg to the microwave.
+```pddl
+(:goal (agent_at agent1 loc_15))
+```
+
+4. Heat the egg.
+```pddl
+(:goal (item_hot egg_1))
+```
+
+5. Carry the hot egg to the garbage can.
+```pddl
+(:goal (agent_at agent1 loc_14))
+```
+
+6. Put the egg in the garbage can.
+```pddl
+(:goal (item_in_receptacle egg_1 garbagecan_1))
+```

@@ -1,0 +1,64 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_8 countertop_2",
+  "pickupobject agent1 loc_8 tomato_1 countertop_2",
+  "gotolocation agent1 loc_8 loc_15 microwave_1",
+  "heatobject agent1 loc_15 microwave_1 tomato_1",
+  "gotolocation agent1 loc_15 loc_14 garbagecan_1",
+  "putobject agent1 loc_14 tomato_1 garbagecan_1 tomatotype garbagecantype"
+ ],
+ "time": 1.7229225635528564,
+ "search_time": 0.335953,
+ "nodes": 13537,
+ "error": null,
+ "planner": "blind",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to countertop 2",
+   "legal": true,
+   "obs": "You arrive at countertop 2. On the countertop 2, you see a bread 1, a creditcard 1, a fork 1, a lettuce 2, a peppershaker 2, a spatula 1, a statue 1, and a tomato 1."
+  },
+  {
+   "cmd": "take tomato 1 from countertop 2",
+   "legal": true,
+   "obs": "You pick up the tomato 1 from the countertop 2."
+  },
+  {
+   "cmd": "go to microwave 1",
+   "legal": true,
+   "obs": "You arrive at microwave 1. The microwave 1 is closed."
+  },
+  {
+   "cmd": "heat tomato 1 with microwave 1",
+   "legal": true,
+   "obs": "You heat the tomato 1 using the microwave 1."
+  },
+  {
+   "cmd": "go to garbagecan 1",
+   "legal": true,
+   "obs": "You arrive at garbagecan 1. On the garbagecan 1, you see nothing."
+  },
+  {
+   "cmd": "move tomato 1 to garbagecan 1",
+   "legal": true,
+   "obs": "You move the tomato 1 to the garbagecan 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a hot tomato in garbagecan.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225453_272533",
+ "steps": 6,
+ "plan_len": 6,
+ "id": "117",
+ "goal_text": "put a hot tomato in garbagecan",
+ "llm_calls": 1,
+ "llm_time": 104.25489687919617,
+ "usage": {
+  "input_tokens": 13153,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 4899,
+  "reasoning_output_tokens": 44
+ }
+}

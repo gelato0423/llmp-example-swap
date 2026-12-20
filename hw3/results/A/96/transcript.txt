@@ -1,0 +1,35 @@
+題目 96（pick_heat_then_place_in_recep）：put a hot apple in fridge
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_14 garbagecan_1)
+  2. (pickupobject agent1 loc_14 apple_3 garbagecan_1)
+  3. (gotolocation agent1 loc_14 loc_15 microwave_1)
+  4. (heatobject agent1 loc_15 microwave_1 apple_3)
+  5. (gotolocation agent1 loc_15 loc_13 fridge_1)
+  6. (openobject agent1 loc_13 fridge_1)
+  7. (putobject agent1 loc_13 apple_3 fridge_1 appletype fridgetype)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182353_418140'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+
+Your task is to: put a hot apple in fridge.
+> go to garbagecan 1
+You arrive at garbagecan 1. On the garbagecan 1, you see a apple 3.
+> take apple 3 from garbagecan 1
+You pick up the apple 3 from the garbagecan 1.
+> go to microwave 1
+You arrive at microwave 1. The microwave 1 is closed.
+> heat apple 3 with microwave 1
+You heat the apple 3 using the microwave 1.
+> go to fridge 1
+You arrive at fridge 1. The fridge 1 is closed.
+> open fridge 1
+You open the fridge 1. The fridge 1 is open. In it, you see a bowl 1, a cup 2, a cup 1, a egg 1, a lettuce 1, a mug 2, a plate 2, a potato 2, a potato 1, and a tomato 1.
+> move apple 3 to fridge 1
+You move the apple 3 to the fridge 1.
+You won!
+
+總步數：7

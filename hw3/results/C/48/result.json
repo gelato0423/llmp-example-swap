@@ -1,0 +1,70 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_1 cabinet_1",
+  "openobject agent1 loc_1 cabinet_1",
+  "pickupobject agent1 loc_1 cloth_1 cabinet_1",
+  "gotolocation agent1 loc_1 loc_10 sinkbasin_2",
+  "cleanobject agent1 loc_10 sinkbasin_2 cloth_1",
+  "gotolocation agent1 loc_10 loc_5 countertop_1",
+  "putobject agent1 loc_5 cloth_1 countertop_1 clothtype countertoptype"
+ ],
+ "time": 0.5236320495605469,
+ "search_time": 0.0,
+ "nodes": 198,
+ "error": null,
+ "planner": "seq-opt-fdss-1",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to cabinet 1",
+   "legal": true,
+   "obs": "You arrive at cabinet 1. The cabinet 1 is closed."
+  },
+  {
+   "cmd": "open cabinet 1",
+   "legal": true,
+   "obs": "You open the cabinet 1. The cabinet 1 is open. In it, you see a cloth 1."
+  },
+  {
+   "cmd": "take cloth 1 from cabinet 1",
+   "legal": true,
+   "obs": "You pick up the cloth 1 from the cabinet 1."
+  },
+  {
+   "cmd": "go to sinkbasin 2",
+   "legal": true,
+   "obs": "You arrive at sinkbasin 2. On the sinkbasin 2, you see nothing."
+  },
+  {
+   "cmd": "clean cloth 1 with sinkbasin 2",
+   "legal": true,
+   "obs": "You clean the cloth 1 using the sinkbasin 2."
+  },
+  {
+   "cmd": "go to countertop 1",
+   "legal": true,
+   "obs": "You arrive at countertop 1. On the countertop 1, you see a candle 1, a cloth 3, and a spraybottle 1."
+  },
+  {
+   "cmd": "move cloth 1 to countertop 1",
+   "legal": true,
+   "obs": "You move the cloth 1 to the countertop 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\n\nYour task is to: put a clean cloth in countertop.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Cloth-None-CounterTop-424/trial_T20190908_100632_546757",
+ "steps": 7,
+ "plan_len": 7,
+ "id": "48",
+ "goal_text": "put a clean cloth in countertop",
+ "llm_calls": 1,
+ "llm_time": 36.84547233581543,
+ "usage": {
+  "input_tokens": 12518,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1636,
+  "reasoning_output_tokens": 79
+ }
+}

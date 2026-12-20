@@ -1,0 +1,24 @@
+1. Go to the alarm clock at `desk_2`.
+```pddl
+(:goal (agent_at agent1 loc_3))
+```
+
+2. Pick up the alarm clock.
+```pddl
+(:goal (agent_holds agent1 alarmclock_1))
+```
+
+3. Carry the alarm clock to the desk lamp at `desk_1`.
+```pddl
+(:goal (agent_at agent1 loc_2))
+```
+
+4. Toggle the desk lamp while still holding the alarm clock.
+```pddl
+(:goal (item_toggled desklamp_1))
+```
+
+5. Verify that the alarm clock is being examined with the desk lamp.
+```pddl
+(:goal (examining_with_lamp agent1 alarmclock_1 desklamp_1))
+```

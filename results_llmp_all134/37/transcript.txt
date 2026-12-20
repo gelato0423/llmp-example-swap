@@ -1,0 +1,29 @@
+題目 37（pick_and_place_simple）：put a vase in safe
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_20 shelf_10)
+  2. (pickupobject agent1 loc_20 vase_1 shelf_10)
+  3. (gotolocation agent1 loc_20 loc_11 safe_1)
+  4. (openobject agent1 loc_11 safe_1)
+  5. (putobject agent1 loc_11 vase_1 safe_1 vasetype safetype)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205204_244321'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a armchair 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a dresser 1, a garbagecan 1, a safe 1, a shelf 12, a shelf 11, a shelf 10, a shelf 9, a shelf 8, a shelf 7, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sidetable 1, and a sofa 1.
+
+Your task is to: put a vase in safe.
+> go to shelf 10
+You arrive at shelf 10. On the shelf 10, you see a vase 1.
+> take vase 1 from shelf 10
+You pick up the vase 1 from the shelf 10.
+> go to safe 1
+You arrive at safe 1. The safe 1 is closed.
+> open safe 1
+You open the safe 1. The safe 1 is open. In it, you see a watch 2.
+> move vase 1 to safe 1
+You move the vase 1 to the safe 1.
+You won!
+
+總步數：5

@@ -1,0 +1,19 @@
+1. Go to `shelf_2`, where `mug_1` is.
+```
+(:goal (agent_at agent1 loc_13))
+```
+
+2. Pick up `mug_1`.
+```
+(:goal (agent_has_item agent1 mug_1))
+```
+
+3. Go to `desk_1` while carrying `mug_1`.
+```
+(:goal (agent_at agent1 loc_2))
+```
+
+4. Put `mug_1` in `desk_1`.
+```
+(:goal (item_in_receptacle mug_1 desk_1))
+```

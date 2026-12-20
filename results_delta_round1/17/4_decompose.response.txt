@@ -1,0 +1,19 @@
+1. Go to `desk_1`, where `pencil_3` and `desklamp_1` are located.
+   ```pddl
+   (:goal (agent_at agent1 loc_2))
+   ```
+
+2. Pick up `pencil_3`.
+   ```pddl
+   (:goal (agent_has_item agent1 pencil_3))
+   ```
+
+3. Toggle `desklamp_1` while holding `pencil_3`.
+   ```pddl
+   (:goal (item_toggled desklamp_1))
+   ```
+
+4. Examine `pencil_3` with `desklamp_1`.
+   ```pddl
+   (:goal (examining agent1 pencil_3 desklamp_1))
+   ```

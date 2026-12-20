@@ -1,0 +1,58 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_1 cabinet_1",
+  "pickupobject agent1 loc_1 saltshaker_1 cabinet_1",
+  "gotolocation agent1 loc_1 loc_10 drawer_1",
+  "openobject agent1 loc_10 drawer_1",
+  "putobject agent1 loc_10 saltshaker_1 drawer_1 saltshakertype drawertype"
+ ],
+ "time": 7.000033617019653,
+ "search_time": 0.004,
+ "nodes": 87,
+ "error": null,
+ "planner": "seq-opt-fdss-1",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to cabinet 1",
+   "legal": true,
+   "obs": "You arrive at cabinet 1. On the cabinet 1, you see a plate 1, and a saltshaker 1."
+  },
+  {
+   "cmd": "take saltshaker 1 from cabinet 1",
+   "legal": true,
+   "obs": "You pick up the saltshaker 1 from the cabinet 1."
+  },
+  {
+   "cmd": "go to drawer 1",
+   "legal": true,
+   "obs": "You arrive at drawer 1. The drawer 1 is closed."
+  },
+  {
+   "cmd": "open drawer 1",
+   "legal": true,
+   "obs": "You open the drawer 1. The drawer 1 is open. In it, you see a creditcard 1."
+  },
+  {
+   "cmd": "move saltshaker 1 to drawer 1",
+   "legal": true,
+   "obs": "You move the saltshaker 1 to the drawer 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a saltshaker in drawer.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_and_place_simple-SaltShaker-None-Drawer-10/trial_T20190909_021650_880235",
+ "steps": 5,
+ "plan_len": 5,
+ "id": "32",
+ "goal_text": "put a saltshaker in drawer",
+ "llm_calls": 1,
+ "llm_time": 108.30021238327026,
+ "usage": {
+  "input_tokens": 9567,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 5050,
+  "reasoning_output_tokens": 0
+ }
+}

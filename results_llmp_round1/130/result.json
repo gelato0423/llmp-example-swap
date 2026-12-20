@@ -1,0 +1,82 @@
+{
+ "plan": [
+  "gotolocation agent1 loc_0 loc_5 countertop_1",
+  "pickupobject agent1 loc_5 soapbar_1 countertop_1",
+  "gotolocation agent1 loc_5 loc_1 cabinet_1",
+  "openobject agent1 loc_1 cabinet_1",
+  "putobject agent1 loc_1 soapbar_1 cabinet_1 soapbartype cabinettype",
+  "gotolocation agent1 loc_1 loc_5 countertop_1",
+  "pickupobject agent1 loc_5 soapbar_2 countertop_1",
+  "gotolocation agent1 loc_5 loc_1 cabinet_1",
+  "putobject agent1 loc_1 soapbar_2 cabinet_1 soapbartype cabinettype"
+ ],
+ "time": 1.2044403553009033,
+ "search_time": 0.248,
+ "nodes": 31870,
+ "error": null,
+ "planner": "blind",
+ "status": "success",
+ "log": [
+  {
+   "cmd": "go to countertop 1",
+   "legal": true,
+   "obs": "You arrive at countertop 1. On the countertop 1, you see a soapbar 2, a soapbar 1, a soapbottle 2, a soapbottle 1, a spraybottle 2, a spraybottle 1, and a toiletpaper 2."
+  },
+  {
+   "cmd": "take soapbar 1 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the soapbar 1 from the countertop 1."
+  },
+  {
+   "cmd": "go to cabinet 1",
+   "legal": true,
+   "obs": "You arrive at cabinet 1. The cabinet 1 is closed."
+  },
+  {
+   "cmd": "open cabinet 1",
+   "legal": true,
+   "obs": "You open the cabinet 1. The cabinet 1 is open. In it, you see a cloth 1."
+  },
+  {
+   "cmd": "move soapbar 1 to cabinet 1",
+   "legal": true,
+   "obs": "You move the soapbar 1 to the cabinet 1."
+  },
+  {
+   "cmd": "go to countertop 1",
+   "legal": true,
+   "obs": "You arrive at countertop 1. On the countertop 1, you see a soapbar 2, a soapbottle 2, a soapbottle 1, a spraybottle 2, a spraybottle 1, and a toiletpaper 2."
+  },
+  {
+   "cmd": "take soapbar 2 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the soapbar 2 from the countertop 1."
+  },
+  {
+   "cmd": "go to cabinet 1",
+   "legal": true,
+   "obs": "You arrive at cabinet 1. The cabinet 1 is open. In it, you see a cloth 1, and a soapbar 1."
+  },
+  {
+   "cmd": "move soapbar 2 to cabinet 1",
+   "legal": true,
+   "obs": "You move the soapbar 2 to the cabinet 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\n\nYour task is to: find two soapbar and put them in cabinet.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+ "steps": 9,
+ "plan_len": 9,
+ "id": "130",
+ "goal_text": "find two soapbar and put them in cabinet",
+ "llm_calls": 1,
+ "llm_time": 46.73168063163757,
+ "usage": {
+  "input_tokens": 8064,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2081,
+  "reasoning_output_tokens": 303
+ }
+}

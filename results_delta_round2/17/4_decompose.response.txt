@@ -1,0 +1,19 @@
+1. Go to `shelf_2`, where `pencil_1` is located.
+```pddl
+(:goal (agent_at agent1 loc_13))
+```
+
+2. Pick up `pencil_1`.
+```pddl
+(:goal (agent_holds agent1 pencil_1))
+```
+
+3. Go to `desk_1` while still holding the pencil.
+```pddl
+(:goal (agent_at agent1 loc_2))
+```
+
+4. Toggle `desklamp_1` while still holding the pencil.
+```pddl
+(:goal (item_toggled desklamp_1))
+```

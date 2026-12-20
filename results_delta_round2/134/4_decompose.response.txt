@@ -1,0 +1,44 @@
+1. Go to the countertop.
+```pddl
+(:goal (agent_at agent1 loc_5))
+```
+
+2. Pick up the first roll.
+```pddl
+(:goal (agent_has_item agent1 toiletpaper_1))
+```
+
+3. Carry the first roll to the cabinet.
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+4. Open the cabinet.
+```pddl
+(:goal (receptacle_opened cabinet_1))
+```
+
+5. Put the first roll in the cabinet.
+```pddl
+(:goal (item_in_receptacle toiletpaper_1 cabinet_1))
+```
+
+6. Go to the toilet.
+```pddl
+(:goal (agent_at agent1 loc_11))
+```
+
+7. Pick up the second roll.
+```pddl
+(:goal (agent_has_item agent1 toiletpaper_3))
+```
+
+8. Carry the second roll to the cabinet.
+```pddl
+(:goal (agent_at agent1 loc_1))
+```
+
+9. Put the second roll in the cabinet.
+```pddl
+(:goal (item_in_receptacle toiletpaper_3 cabinet_1))
+```

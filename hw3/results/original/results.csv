@@ -1,0 +1,13 @@
+﻿id,task_type,goal,status,status_own_planner,status_no_decomp,plan_len,plan_len_no_decomp,nodes,nodes_no_decomp,plan_time,plan_time_no_decomp,planner,planner_no_decomp,subgoals,items_before,items_kept,llm_calls,llm_time,input_tokens,output_tokens,error
+118,pick_two_obj_and_place,put two cd in safe,success,planner_unsupported,,9,,258199,,6.249,,blind,,,,,1,56.2,8274,2519,
+119,pick_two_obj_and_place,find two cd and put them in safe,success,success,,9,,1153,,1.133,,seq-opt-fdss-1,,,,,1,54.1,8258,2412,
+120,pick_two_obj_and_place,put two cd in safe,success,success,,9,,1107,,1.039,,seq-opt-fdss-1,,,,,1,49.0,8208,2139,
+121,pick_two_obj_and_place,put two keychain in safe,success,success,,9,,1881,,1.217,,seq-opt-fdss-1,,,,,1,56.4,8462,2544,
+123,pick_two_obj_and_place,put two peppershaker in drawer,success,planner_unsupported,,9,,492918,,19.977,,blind,,,,,1,113.8,9539,5418,
+124,pick_two_obj_and_place,put two peppershaker in drawer,success,planner_unsupported,,9,,1038856,,35.666,,blind,,,,,1,108.6,9471,5167,
+126,pick_two_obj_and_place,find two pillow and put them in sofa,success,success,,8,,716,,1.016,,seq-opt-fdss-1,,,,,1,56.9,8478,2609,
+127,pick_two_obj_and_place,put two pillow in sofa,success,success,,8,,741,,1.023,,seq-opt-fdss-1,,,,,1,56.1,8450,2547,
+128,pick_two_obj_and_place,put two pillow in sofa,success,success,,8,,813,,1.229,,seq-opt-fdss-1,,,,,1,59.1,8529,2709,
+129,pick_two_obj_and_place,find two soapbar and put them in cabinet,success,planner_unsupported,,9,,15827,,1.11,,blind,,,,,1,42.0,8021,1834,
+131,pick_two_obj_and_place,put two soapbar in garbagecan,success,success,,8,,242,,0.499,,seq-opt-fdss-1,,,,,1,39.6,8024,1674,
+132,pick_two_obj_and_place,put two soapbar in garbagecan,success,planner_unsupported,,8,,9775,,1.035,,blind,,,,,1,48.1,8055,2146,

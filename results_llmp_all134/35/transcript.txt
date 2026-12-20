@@ -1,0 +1,29 @@
+題目 35（pick_and_place_simple）：put a soapbottle in toilet
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_4 cabinet_4)
+  2. (openobject agent1 loc_4 cabinet_4)
+  3. (pickupobject agent1 loc_4 soapbottle_1 cabinet_4)
+  4. (gotolocation agent1 loc_4 loc_11 toilet_1)
+  5. (putobject agent1 loc_11 soapbottle_1 toilet_1 soapbottletype toilettype)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004351_281384'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.
+
+Your task is to: put a soapbottle in toilet.
+> go to cabinet 4
+You arrive at cabinet 4. The cabinet 4 is closed.
+> open cabinet 4
+You open the cabinet 4. The cabinet 4 is open. In it, you see a soapbar 1, and a soapbottle 1.
+> take soapbottle 1 from cabinet 4
+You pick up the soapbottle 1 from the cabinet 4.
+> go to toilet 1
+You arrive at toilet 1. On the toilet 1, you see a spraybottle 1.
+> move soapbottle 1 to toilet 1
+You move the soapbottle 1 to the toilet 1.
+You won!
+
+總步數：5

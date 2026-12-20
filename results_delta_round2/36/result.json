@@ -1,0 +1,107 @@
+{
+ "status": "success",
+ "plan": [
+  "gotolocation agent1 loc_0 loc_5 countertop_1",
+  "pickupobject agent1 loc_5 soapbottle_1 countertop_1",
+  "gotolocation agent1 loc_5 loc_11 toilet_1",
+  "putobject agent1 loc_11 soapbottle_1 toilet_1 soapbottletype toilettype"
+ ],
+ "time": 1.5115468502044678,
+ "search_time": 0.008157000000000001,
+ "nodes": 8,
+ "error": null,
+ "done": 4,
+ "sub": [
+  {
+   "goal": "(:goal (agent_at agent1 loc_5))",
+   "plan": [
+    "gotolocation agent1 loc_0 loc_5 countertop_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_holds agent1 soapbottle_1))",
+   "plan": [
+    "pickupobject agent1 loc_5 soapbottle_1 countertop_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (agent_at agent1 loc_11))",
+   "plan": [
+    "gotolocation agent1 loc_5 loc_11 toilet_1"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  },
+  {
+   "goal": "(:goal (item_in_receptacle soapbottle_1 toilet_1))",
+   "plan": [
+    "putobject agent1 loc_11 soapbottle_1 toilet_1 soapbottletype toilettype"
+   ],
+   "nodes": 2,
+   "planner": "seq-opt-lmcut"
+  }
+ ],
+ "planner": "seq-opt-lmcut",
+ "log": [
+  {
+   "cmd": "go to countertop 1",
+   "legal": true,
+   "obs": "You arrive at countertop 1. On the countertop 1, you see a soapbottle 1, and a spraybottle 2."
+  },
+  {
+   "cmd": "take soapbottle 1 from countertop 1",
+   "legal": true,
+   "obs": "You pick up the soapbottle 1 from the countertop 1."
+  },
+  {
+   "cmd": "go to toilet 1",
+   "legal": true,
+   "obs": "You arrive at toilet 1. On the toilet 1, you see a soapbar 2, and a toiletpaper 2."
+  },
+  {
+   "cmd": "move soapbottle 1 to toilet 1",
+   "legal": true,
+   "obs": "You move the soapbottle 1 to the toilet 1."
+  }
+ ],
+ "intro": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\n\nYour task is to: put a soapbottle in toilet.",
+ "fail_step": null,
+ "trial": "alfdata/json_2.1.1/valid_unseen/pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004404_604165",
+ "steps": 4,
+ "plan_len": 4,
+ "keep": [
+  "soapbottle_1"
+ ],
+ "items_before": 13,
+ "whole": {
+  "status": "success",
+  "plan": [
+   "gotolocation agent1 loc_0 loc_5 countertop_1",
+   "pickupobject agent1 loc_5 soapbottle_1 countertop_1",
+   "gotolocation agent1 loc_5 loc_11 toilet_1",
+   "putobject agent1 loc_11 soapbottle_1 toilet_1 soapbottletype toilettype"
+  ],
+  "plan_len": 4,
+  "time": 0.3720371723175049,
+  "search_time": 0.0,
+  "nodes": 6,
+  "fail_step": null,
+  "error": null,
+  "planner": "seq-opt-lmcut"
+ },
+ "id": "36",
+ "goal_text": "put a soapbottle in toilet",
+ "llm_calls": 4,
+ "llm_time": 70.84627199172974,
+ "usage": {
+  "input_tokens": 45224,
+  "cached_input_tokens": 29728,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2656,
+  "reasoning_output_tokens": 298
+ }
+}

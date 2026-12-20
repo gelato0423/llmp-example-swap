@@ -1,0 +1,4 @@
+alfworld==0.4.2
+textworld==1.8.0
+fast-downward-textworld==20.6.4
+numpy==2.5.5

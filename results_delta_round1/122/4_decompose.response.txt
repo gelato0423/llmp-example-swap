@@ -1,0 +1,44 @@
+1. Go to the dresser.
+   ```pddl
+   (:goal (agent_at agent1 loc_9))
+   ```
+
+2. Pick up the first keychain.
+   ```pddl
+   (:goal (agent_has_item agent1 keychain_1))
+   ```
+
+3. Carry the first keychain to the safe.
+   ```pddl
+   (:goal (agent_at agent1 loc_11))
+   ```
+
+4. Open the safe.
+   ```pddl
+   (:goal (receptacle_opened safe_1))
+   ```
+
+5. Put the first keychain in the safe.
+   ```pddl
+   (:goal (item_in_receptacle keychain_1 safe_1))
+   ```
+
+6. Return to the dresser.
+   ```pddl
+   (:goal (agent_at agent1 loc_9))
+   ```
+
+7. Pick up the second keychain.
+   ```pddl
+   (:goal (agent_has_item agent1 keychain_2))
+   ```
+
+8. Carry the second keychain to the safe.
+   ```pddl
+   (:goal (agent_at agent1 loc_11))
+   ```
+
+9. Put the second keychain in the safe, leaving the first inside.
+   ```pddl
+   (:goal (item_in_receptacle keychain_2 safe_1))
+   ```

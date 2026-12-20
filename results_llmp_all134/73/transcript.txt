@@ -1,0 +1,35 @@
+題目 73（pick_clean_then_place_in_recep）：clean some spatula and put it in drawer
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_8 countertop_2)
+  2. (pickupobject agent1 loc_8 spatula_1 countertop_2)
+  3. (gotolocation agent1 loc_8 loc_19 sinkbasin_1)
+  4. (cleanobject agent1 loc_19 sinkbasin_1 spatula_1)
+  5. (gotolocation agent1 loc_19 loc_10 drawer_1)
+  6. (openobject agent1 loc_10 drawer_1)
+  7. (putobject agent1 loc_10 spatula_1 drawer_1 spatulatype drawertype)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Spatula-None-Drawer-10/trial_T20190907_080825_222432'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.
+
+Your task is to: clean some spatula and put it in drawer.
+> go to countertop 2
+You arrive at countertop 2. On the countertop 2, you see a bread 2, a bread 1, a butterknife 2, a butterknife 1, a fork 1, a spatula 1, a spoon 1, a statue 1, and a tomato 1.
+> take spatula 1 from countertop 2
+You pick up the spatula 1 from the countertop 2.
+> go to sinkbasin 1
+You arrive at sinkbasin 1. On the sinkbasin 1, you see a plate 2, a potato 2, and a tomato 2.
+> clean spatula 1 with sinkbasin 1
+You clean the spatula 1 using the sinkbasin 1.
+> go to drawer 1
+You arrive at drawer 1. The drawer 1 is closed.
+> open drawer 1
+You open the drawer 1. The drawer 1 is open. In it, you see nothing.
+> move spatula 1 to drawer 1
+You move the spatula 1 to the drawer 1.
+You won!
+
+總步數：7

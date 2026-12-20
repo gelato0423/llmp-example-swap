@@ -1,0 +1,26 @@
+題目 2（look_at_obj_in_light）：examine the alarmclock with the desklamp
+結果：success
+
+計畫：
+  1. (gotolocation agent1 loc_0 loc_3 desk_2)
+  2. (pickupobject agent1 loc_3 alarmclock_1 desk_2)
+  3. (gotolocation agent1 loc_3 loc_2 desk_1)
+  4. (toggleobject agent1 loc_2 desklamp_1 desk_1)
+
+Playing 'alfdata/json_2.1.1/valid_unseen/look_at_obj_in_light-AlarmClock-None-DeskLamp-308/trial_T20190908_222933_607649'.
+-= Welcome to TextWorld, ALFRED! =-
+
+You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.
+
+Your task is to: examine the alarmclock with the desklamp.
+> go to desk 2
+You arrive at desk 2. On the desk 2, you see a alarmclock 1, a keychain 2, and a mug 1.
+> take alarmclock 1 from desk 2
+You pick up the alarmclock 1 from the desk 2.
+> go to desk 1
+You arrive at desk 1. On the desk 1, you see a bowl 1, a desklamp 1, and a laptop 2.
+> use desklamp 1
+You turn on the desklamp 1.
+You won!
+
+總步數：4

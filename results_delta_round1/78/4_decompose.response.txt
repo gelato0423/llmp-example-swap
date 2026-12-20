@@ -1,0 +1,29 @@
+1. Go to `countertop_1`.
+```pddl
+(:goal (agent_at agent1 loc_7))
+```
+
+2. Pick up `lettuce_1`.
+```pddl
+(:goal (agent_has_item agent1 lettuce_1))
+```
+
+3. Carry `lettuce_1` to `fridge_1`.
+```pddl
+(:goal (agent_at agent1 loc_13))
+```
+
+4. Cool `lettuce_1`.
+```pddl
+(:goal (item_cool lettuce_1))
+```
+
+5. Carry the cooled lettuce to `countertop_2`.
+```pddl
+(:goal (agent_at agent1 loc_8))
+```
+
+6. Put the cooled lettuce on `countertop_2`.
+```pddl
+(:goal (item_in lettuce_1 countertop_2))
+```
