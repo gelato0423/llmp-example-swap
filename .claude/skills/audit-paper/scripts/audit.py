@@ -47,18 +47,23 @@ undeclared = lambda f: (lambda t: "toastertype" in t and not re.search(r"toaster
 goals = [t[t.find("(:goal"):] for t in (open(f).read().lower() for f in glob.glob(ROOT + "/delta_kit/alfred_examples/*.pddl") + glob.glob(HW + "/examples/?/*.pddl"))]
 rem = rows("hw3/results/remedies.csv")
 done = {r["id"] for r in rows("results_llmp_all134/results.csv")}; skipped = lambda k: sum(t["task_type"] == k and t["id"] not in done for t in tasks)
+decomp = [json.load(open(f))["text"] for f in glob.glob(ROOT + "/results_delta_round?/*/4_decompose.json")]
 answers = baseline(); late = [x for x in answers if x["source"] == "hw3/results/original"]
 NUMBERS = [  # (pattern with one group, value from the logs)
     (r"with its (\d+) \\texttt\{valid", len(tasks)), (r"covers the same (\d+) tasks in three runs", len(rows("results_delta_round1/results.csv"))),
+    (r"contribute (\d+) new answers", 3 * sum(map(len, ids.values()))), (r"None of the (\d+) decompositions", len(decomp)), (r"with a new (\d+)-second limit", int(re.search(r'"llmp": \("seq-opt-fdss-1", (\d+)\)', open(ROOT + "/delta_kit/run.py").read())[1])),
     (r"answers to (\d+) tasks \(", len(late)), (r"in these (\d+) answers", len(late)), (r"\((\d+) ``pick two''", skipped("pick_two_obj_and_place")), (r"and (\d+) heating tasks\) were added", skipped("pick_heat_then_place_in_recep")),
     (r"covers all (\d+) cleaning, cooling, and heating", sum(map(len, ids.values()))),
-    (r"drawn from other rooms of the training split with seed~(\d+)", int(re.search(r"^SEED = (\d+)", open(HW + "/make_examples.py").read(), re.M)[1])),
+    (r"visited in a random order with seed~(\d+)", int(re.search(r"^SEED = (\d+)", open(HW + "/make_examples.py").read(), re.M)[1])),
     (r"subset of (\d+) tasks, five per type", len(rows("results_llmp_round2/results.csv"))),
     (r"three times on the (\d+)-task subset", len(rows("results_delta_round1/results.csv"))),
     (r"all cleaning \((\d+)\)", len(ids["clean"])), (r"cooling \((\d+)\)", len(ids["cool"])), (r"heating \((\d+)\)", len(ids["heat"])),
     (r"search-time-limit (\d+)", int(re.search(r'"llmp": \("seq-opt-fdss-1", (\d+)\)', open(ROOT + "/delta_kit/run.py").read())[1])),
 ]
-CLAIMS = [  # (phrase in the paper, condition from the logs)
+CLAIMS = [
+    ("decompositions contains \\texttt{exists} or \\texttt{or}", lambda: not any(re.search(r"\((exists|or)\b", x, re.I) for x in decomp)),
+    ("come from three different tasks, each of which was object-specific in the other two passes", lambda: sorted(sum(x["quant"] for x in answers if x["id"] == i) for i in {x["id"] for x in answers if not x["first"]} if i in ids["cool"] + ids["heat"]) == [0] * 7 + [1] * 3),
+    # (phrase in the paper, condition from the logs)
     ("no task changed in the direction opposite to the hypothesis in any set",
      lambda: not any(moved("clean", s, -1) or moved("cool", s, 1) or moved("heat", s, 1) for s in "ABC")),
     ("Goal form again separates success from failure in all", lambda: all(r["own"] != r["quant"] for *_, r in runs)),

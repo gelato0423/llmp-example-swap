@@ -19,7 +19,7 @@ for x in base_all:
 rows = []
 def cols(c, k=None):
     n = lambda f, s=(0, 1): sum(v for (a, b, o), v in c.items() if k in (None, a) and b == f and o in s)
-    return f"{n(False) + n(True)} & {n(False, (1,))}/{n(False)} & {n(True, (1,))}/{n(True)}"
+    return f"{n(False) + n(True)} & {n(False, (1,))}/{n(False)} & " + (f"{n(True, (1,))}/{n(True)}" if n(True) else "--")
 for k, n in NAMES.items():
     g, q = [sum(C[k, f, s] for s in (0, 1)) for f in (False, True)]
     rows.append(f"{n} & {g+q} & {C[k, False, True]}/{g} & {C[k, True, True]}/{q} & " + cols(F, k) + r" \\")
@@ -37,7 +37,8 @@ for k in ("clean", "cool", "heat"):
         x = open(glob.glob(f"{e}/pick_{k}_*.pddl")[0]).read()
         pair = re.search(r"\(inReceptacle (\w+?)_\d+ (\w+?)_\d+\)", x[x.find("(:goal"):], re.I).groups()
         n = [len(set(re.findall(rf"\b{w}_\d+\b", x, re.I))) for w in pair]
-        cells.append(f"{n[0]} {pair[0]}, {n[1]} {pair[1].replace('diningtable', 'table').replace('countertop', 'counter')}")
+        w = [pair[0], pair[1].replace("diningtable", "table").replace("countertop", "counter")]
+        cells.append(", ".join(f"{k_} {x_}{('es' if x_.endswith('o') else 's') if k_ > 1 else ''}" for k_, x_ in zip(n, w)))
     lines.append(f"{k.capitalize()} & " + " & ".join(cells) + r" \\")
 put("table_examples", "\n".join(lines))
 
